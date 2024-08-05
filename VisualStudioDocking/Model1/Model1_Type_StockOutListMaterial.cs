@@ -1,0 +1,46 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace VisualStudioDocking
+{
+    using PropertyChanged;
+    using System;
+    using System.Collections.ObjectModel;
+    using System.ComponentModel;
+    using System.Runtime.CompilerServices;
+
+    [AddINotifyPropertyChangedInterface]
+    public partial class  StockOutListMaterial : INotifyPropertyChanged, ICloneable
+    {
+        public event PropertyChangedEventHandler PropertyChanged;
+        public void NotifyPropertyChanged([CallerMemberName] String propertyName = "")
+        {
+            if (PropertyChanged != null)
+            {
+                PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+            }
+        }
+        private string _Str數量;
+        public String Str數量
+        {
+            get { return _Str數量; }
+            set
+            {
+                if (double.TryParse(value, out double a))
+                {
+                    數量 = a;
+                    _Str數量 = value;
+                    NotifyPropertyChanged("Str數量");
+                }
+            }
+        }
+        public object Clone()
+        {
+            return MemberwiseClone();
+
+        }
+    }
+}

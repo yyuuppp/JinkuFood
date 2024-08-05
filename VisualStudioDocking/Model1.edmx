@@ -1,0 +1,2982 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="TaiJinnModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="_Child">
+          <Key>
+            <PropertyRef Name="GroupID" />
+            <PropertyRef Name="ChildId" />
+          </Key>
+          <Property Name="id_num" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GroupID" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="ChildId" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="ParentId" Type="nvarchar" MaxLength="20" />
+          <Property Name="TheName" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="TheStatus" Type="bit" />
+        </EntityType>
+        <EntityType Name="ChgLocList">
+          <Key>
+            <PropertyRef Name="單號" />
+          </Key>
+          <Property Name="識別元" Type="nvarchar" MaxLength="36" Nullable="false" />
+          <Property Name="作業別" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="單號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="入庫編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="派送人員" Type="nvarchar" MaxLength="10" />
+          <Property Name="執行人員" Type="nvarchar" MaxLength="10" />
+          <Property Name="客戶編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="客戶名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="物料編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="物料品名" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="管制碼" Type="nvarchar" MaxLength="50" />
+          <Property Name="數量" Type="float" />
+          <Property Name="規格" Type="nvarchar" MaxLength="50" />
+          <Property Name="備註1" Type="nvarchar" MaxLength="50" />
+          <Property Name="備註2" Type="nvarchar" MaxLength="50" />
+          <Property Name="備註3" Type="nvarchar" MaxLength="50" />
+          <Property Name="入庫日期" Type="datetime" />
+          <Property Name="變更前位置" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="變更後位置" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="說明" Type="nvarchar" MaxLength="50" />
+          <Property Name="派送日期" Type="datetime" />
+          <Property Name="執行日期" Type="datetime" />
+          <Property Name="狀態" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="ChgLocListHistory">
+          <Key>
+            <PropertyRef Name="單號" />
+          </Key>
+          <Property Name="識別元" Type="nvarchar" MaxLength="36" Nullable="false" />
+          <Property Name="作業別" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="單號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="入庫編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="派送人員" Type="nvarchar" MaxLength="10" />
+          <Property Name="執行人員" Type="nvarchar" MaxLength="10" />
+          <Property Name="客戶編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="客戶名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="物料編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="物料品名" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="管制碼" Type="nvarchar" MaxLength="50" />
+          <Property Name="數量" Type="float" />
+          <Property Name="規格" Type="nvarchar" MaxLength="50" />
+          <Property Name="備註1" Type="nvarchar" MaxLength="50" />
+          <Property Name="備註2" Type="nvarchar" MaxLength="50" />
+          <Property Name="備註3" Type="nvarchar" MaxLength="50" />
+          <Property Name="入庫日期" Type="datetime" />
+          <Property Name="變更前位置" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="變更後位置" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="說明" Type="nvarchar" MaxLength="50" />
+          <Property Name="派送日期" Type="datetime" />
+          <Property Name="執行日期" Type="datetime" />
+          <Property Name="狀態" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'TaiJinn.dbo.CompanyHistory' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="CompanyHistory">
+          <Key>
+            <PropertyRef Name="作業" />
+            <PropertyRef Name="修改日期" />
+            <PropertyRef Name="修改人姓名" />
+            <PropertyRef Name="公司名" />
+          </Key>
+          <Property Name="作業" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="修改日期" Type="datetime" Nullable="false" />
+          <Property Name="修改人姓名" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="公司名" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ContractGoods">
+          <Key>
+            <PropertyRef Name="合約編號" />
+            <PropertyRef Name="合約明細名稱" />
+            <PropertyRef Name="物料編號" />
+          </Key>
+          <Property Name="客戶編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="合約編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="合約名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="合約明細名稱" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="物料編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="物料品名" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ContractList">
+          <Key>
+            <PropertyRef Name="合約編號" />
+          </Key>
+          <Property Name="合約編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="合約名稱" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="合約描述" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="合約狀態" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="稅額計算方式" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="客戶編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="客戶簡稱" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="業務人員" Type="nvarchar" MaxLength="50" />
+          <Property Name="合約起始日" Type="datetime" />
+          <Property Name="合約結束日" Type="datetime" />
+          <Property Name="預估數量" Type="int" />
+          <Property Name="預估放置天數" Type="int" />
+          <Property Name="備註" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="ContractListDetail">
+          <Key>
+            <PropertyRef Name="合約編號" />
+            <PropertyRef Name="合約明細名稱" />
+          </Key>
+          <Property Name="合約編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="合約名稱" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="合約明細名稱" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="合約明細描述" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="倉租單價" Type="float" />
+          <Property Name="倉租計價單位" Type="nvarchar" MaxLength="50" />
+          <Property Name="倉租類型" Type="nvarchar" MaxLength="50" />
+          <Property Name="入庫單價" Type="float" />
+          <Property Name="出庫單價" Type="float" />
+          <Property Name="入出庫計價單位" Type="nvarchar" MaxLength="50" />
+          <Property Name="貨幣編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="備註" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Customer">
+          <Key>
+            <PropertyRef Name="客戶編號" />
+          </Key>
+          <Property Name="客戶編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="客戶名" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="登入帳號" Type="nvarchar" MaxLength="50" />
+          <Property Name="登入密碼" Type="nvarchar" MaxLength="50" />
+          <Property Name="統一編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="聯絡人" Type="nvarchar" MaxLength="50" />
+          <Property Name="地址" Type="nvarchar" MaxLength="50" />
+          <Property Name="電話" Type="nvarchar" MaxLength="50" />
+          <Property Name="傳真" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Documents">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="fileName" Type="nvarchar" MaxLength="250" />
+          <Property Name="fileSize" Type="int" />
+          <Property Name="createTime" Type="datetime" />
+          <Property Name="attachment" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="Employee">
+          <Key>
+            <PropertyRef Name="工號" />
+          </Key>
+          <Property Name="工號" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="姓名" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="密碼" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="權限" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="employee_child">
+          <Key>
+            <PropertyRef Name="GroupID" />
+            <PropertyRef Name="ChildId" />
+          </Key>
+          <Property Name="id_num" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GroupID" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="ChildId" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="ParentId" Type="nvarchar" MaxLength="20" />
+          <Property Name="TheName" Type="bit" Nullable="false" />
+          <Property Name="TheStatus" Type="bit" />
+        </EntityType>
+        <EntityType Name="EmployeeGroup">
+          <Key>
+            <PropertyRef Name="群組名稱" />
+          </Key>
+          <Property Name="群組名稱" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="員工管理" Type="bit" />
+          <Property Name="客戶管理" Type="bit" />
+          <Property Name="廠商管理" Type="bit" />
+          <Property Name="物料管理" Type="bit" />
+          <Property Name="儲位管理" Type="bit" />
+          <Property Name="資料庫設定" Type="bit" />
+          <Property Name="建立入庫單" Type="bit" />
+          <Property Name="入庫單狀態" Type="bit" />
+          <Property Name="入庫單歷史資料" Type="bit" />
+          <Property Name="建立出庫單" Type="bit" />
+          <Property Name="出庫單狀態" Type="bit" />
+          <Property Name="出庫單歷史資料" Type="bit" />
+          <Property Name="挪位單作業" Type="bit" />
+          <Property Name="挪位單狀態" Type="bit" />
+          <Property Name="挪位單歷史資料" Type="bit" />
+          <Property Name="查詢庫存物料" Type="bit" />
+          <Property Name="進出庫總表" Type="bit" />
+          <Property Name="儲位總表" Type="bit" />
+        </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'TaiJinn.dbo.EmployeeHistory' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="EmployeeHistory">
+          <Key>
+            <PropertyRef Name="作業" />
+            <PropertyRef Name="修改日期" />
+            <PropertyRef Name="修改人姓名" />
+            <PropertyRef Name="工號" />
+            <PropertyRef Name="姓名" />
+            <PropertyRef Name="密碼" />
+          </Key>
+          <Property Name="作業" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="修改日期" Type="datetime" Nullable="false" />
+          <Property Name="修改人姓名" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="工號" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="姓名" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="密碼" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="權限" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'TaiJinn.dbo.InventoryList' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="InventoryList">
+          <Key>
+            <PropertyRef Name="識別元" />
+            <PropertyRef Name="作業別" />
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="倉別" />
+            <PropertyRef Name="盤點編號" />
+            <PropertyRef Name="入庫編號" />
+            <PropertyRef Name="派送人員" />
+            <PropertyRef Name="執行人員" />
+            <PropertyRef Name="商品品號" />
+            <PropertyRef Name="商品名稱" />
+            <PropertyRef Name="英文名稱" />
+            <PropertyRef Name="單位" />
+            <PropertyRef Name="容量" />
+            <PropertyRef Name="位置" />
+            <PropertyRef Name="公司名" />
+            <PropertyRef Name="狀態" />
+            <PropertyRef Name="進度" />
+          </Key>
+          <Property Name="識別元" Type="nvarchar" MaxLength="36" Nullable="false" />
+          <Property Name="作業別" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="單號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="倉別" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="盤點編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="入庫編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="派送人員" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="執行人員" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="商品品號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="商品名稱" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="英文名稱" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="數量" Type="float" />
+          <Property Name="盤點數量" Type="float" />
+          <Property Name="原料名" Type="nvarchar" MaxLength="100" />
+          <Property Name="單位" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="容量" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="位置" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="公司名" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="說明" Type="nvarchar" MaxLength="50" />
+          <Property Name="備註" Type="nvarchar" MaxLength="50" />
+          <Property Name="入庫日期" Type="datetime" />
+          <Property Name="收貨日期" Type="datetime" />
+          <Property Name="有效期限" Type="datetime" />
+          <Property Name="預定日期" Type="datetime" />
+          <Property Name="執行日期" Type="datetime" />
+          <Property Name="派送日期" Type="datetime" />
+          <Property Name="製造日期" Type="datetime" />
+          <Property Name="製成方式" Type="nvarchar" MaxLength="50" />
+          <Property Name="通路廠商" Type="nvarchar" MaxLength="50" />
+          <Property Name="通路單號" Type="nvarchar" MaxLength="50" />
+          <Property Name="採購單號" Type="nvarchar" MaxLength="20" />
+          <Property Name="發票號碼" Type="nvarchar" MaxLength="20" />
+          <Property Name="商品批號" Type="nvarchar" MaxLength="50" />
+          <Property Name="批號準則" Type="nvarchar" MaxLength="50" />
+          <Property Name="狀態" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="進度" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'TaiJinn.dbo.InventoryListHistory' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="InventoryListHistory">
+          <Key>
+            <PropertyRef Name="識別元" />
+            <PropertyRef Name="作業別" />
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="倉別" />
+            <PropertyRef Name="盤點編號" />
+            <PropertyRef Name="入庫編號" />
+            <PropertyRef Name="派送人員" />
+            <PropertyRef Name="執行人員" />
+            <PropertyRef Name="商品品號" />
+            <PropertyRef Name="商品名稱" />
+            <PropertyRef Name="英文名稱" />
+            <PropertyRef Name="單位" />
+            <PropertyRef Name="容量" />
+            <PropertyRef Name="位置" />
+            <PropertyRef Name="公司名" />
+            <PropertyRef Name="狀態" />
+            <PropertyRef Name="進度" />
+          </Key>
+          <Property Name="識別元" Type="nvarchar" MaxLength="36" Nullable="false" />
+          <Property Name="作業別" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="單號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="倉別" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="盤點編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="入庫編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="派送人員" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="執行人員" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="商品品號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="商品名稱" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="英文名稱" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="數量" Type="float" />
+          <Property Name="盤點數量" Type="float" />
+          <Property Name="原料名" Type="nvarchar" MaxLength="100" />
+          <Property Name="單位" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="容量" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="位置" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="公司名" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="說明" Type="nvarchar" MaxLength="50" />
+          <Property Name="備註" Type="nvarchar" MaxLength="50" />
+          <Property Name="入庫日期" Type="datetime" />
+          <Property Name="收貨日期" Type="datetime" />
+          <Property Name="有效期限" Type="datetime" />
+          <Property Name="預定日期" Type="datetime" />
+          <Property Name="執行日期" Type="datetime" />
+          <Property Name="派送日期" Type="datetime" />
+          <Property Name="製造日期" Type="datetime" />
+          <Property Name="製成方式" Type="nvarchar" MaxLength="50" />
+          <Property Name="通路廠商" Type="nvarchar" MaxLength="50" />
+          <Property Name="通路單號" Type="nvarchar" MaxLength="50" />
+          <Property Name="採購單號" Type="nvarchar" MaxLength="20" />
+          <Property Name="發票號碼" Type="nvarchar" MaxLength="20" />
+          <Property Name="商品批號" Type="nvarchar" MaxLength="50" />
+          <Property Name="批號準則" Type="nvarchar" MaxLength="50" />
+          <Property Name="狀態" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="進度" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Loc">
+          <Key>
+            <PropertyRef Name="位置" />
+          </Key>
+          <Property Name="位置" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="標籤" Type="nvarchar" MaxLength="50" />
+          <Property Name="idROW" Type="int" />
+          <Property Name="idCOL" Type="int" />
+          <Property Name="背景色" Type="int" />
+          <Property Name="狀態" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'TaiJinn.dbo.LocationTableLock' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="LocationTableLock">
+          <Key>
+            <PropertyRef Name="LockKey" />
+            <PropertyRef Name="LockTime" />
+          </Key>
+          <Property Name="LockKey" Type="bit" Nullable="false" />
+          <Property Name="LockTime" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="LogMessage">
+          <Key>
+            <PropertyRef Name="編號" />
+          </Key>
+          <Property Name="編號" Type="float" Nullable="false" />
+          <Property Name="訊息" Type="nvarchar" MaxLength="250" />
+          <Property Name="日期" Type="datetime" />
+        </EntityType>
+        <EntityType Name="MappingListCombination">
+          <Key>
+            <PropertyRef Name="通路" />
+            <PropertyRef Name="通路品號" />
+            <PropertyRef Name="成品品號" />
+          </Key>
+          <Property Name="通路" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="通路品號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="組合名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="成品品號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="數量" Type="float" />
+        </EntityType>
+        <EntityType Name="Material">
+          <Key>
+            <PropertyRef Name="入庫編號" />
+          </Key>
+          <Property Name="入庫編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="物料編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="物料品名" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="合約編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="合約明細名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="棧板類型" Type="nvarchar" MaxLength="50" />
+          <Property Name="位置" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="客戶編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="客戶名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="廠商編號" Type="nvarchar" MaxLength="20" />
+          <Property Name="廠商名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="數量" Type="float" />
+          <Property Name="總重" Type="float" />
+          <Property Name="單位" Type="nvarchar" MaxLength="50" />
+          <Property Name="規格" Type="nvarchar" MaxLength="50" />
+          <Property Name="收貨日期" Type="datetime" />
+          <Property Name="入庫日期" Type="datetime" />
+          <Property Name="製造日期" Type="datetime" />
+          <Property Name="有效期限" Type="datetime" />
+          <Property Name="到期通知" Type="int" />
+          <Property Name="說明" Type="nvarchar" MaxLength="50" />
+          <Property Name="備註1" Type="nvarchar" MaxLength="50" />
+          <Property Name="備註2" Type="nvarchar" MaxLength="50" />
+          <Property Name="管制碼" Type="nvarchar" MaxLength="50" />
+          <Property Name="租賃棧板" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="MaterialChangeLog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="物料編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="物料編號延伸1" Type="int" />
+          <Property Name="物料編號延伸2" Type="nvarchar" MaxLength="50" />
+          <Property Name="物料品名" Type="nvarchar" MaxLength="50" />
+          <Property Name="客戶編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="客戶名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="廠商編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="廠商名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="備註" Type="nvarchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="MaterialInfo">
+          <Key>
+            <PropertyRef Name="物料編號" />
+          </Key>
+          <Property Name="物料編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="物料編號延伸1" Type="int" />
+          <Property Name="物料編號延伸2" Type="nvarchar" MaxLength="50" />
+          <Property Name="物料品名" Type="nvarchar" MaxLength="50" />
+          <Property Name="客戶編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="客戶名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="廠商編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="廠商名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="成分" Type="nvarchar" MaxLength="50" />
+          <Property Name="原料分類" Type="nvarchar" MaxLength="50" />
+          <Property Name="貨品分類" Type="nvarchar" MaxLength="50" />
+          <Property Name="保存天數" Type="int" />
+          <Property Name="到期通知" Type="int" />
+          <Property Name="商品周轉率" Type="nvarchar" MaxLength="50" />
+          <Property Name="單位" Type="nvarchar" MaxLength="50" />
+          <Property Name="備註" Type="nvarchar" MaxLength="50" />
+          <Property Name="停用" Type="bit" />
+        </EntityType>
+        <EntityType Name="PalletQuantity">
+          <Key>
+            <PropertyRef Name="客戶編號" />
+            <PropertyRef Name="物料編號" />
+            <PropertyRef Name="棧板類型" />
+            <PropertyRef Name="商品數量" />
+          </Key>
+          <Property Name="客戶編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="物料編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="物料品名" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="棧板類型" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="商品數量" Type="float" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PalletRentContract">
+          <Key>
+            <PropertyRef Name="合約單號" />
+          </Key>
+          <Property Name="合約單號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="客戶編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="客戶名" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="板租單價" Type="float" />
+          <Property Name="合約起始日" Type="datetime" />
+          <Property Name="合約結束日" Type="datetime" />
+          <Property Name="狀態" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SerialNo">
+          <Key>
+            <PropertyRef Name="種類" />
+          </Key>
+          <Property Name="LockKey" Type="bit" Nullable="false" />
+          <Property Name="LockTime" Type="datetime" Nullable="false" />
+          <Property Name="種類" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="序號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="日期" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SeriesName">
+          <Key>
+            <PropertyRef Name="序號" />
+          </Key>
+          <Property Name="序號" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="系列別名" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="StockInList">
+          <Key>
+            <PropertyRef Name="單號" />
+          </Key>
+          <Property Name="單號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="客戶編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="客戶名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="合約編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="創建人員" Type="nvarchar" MaxLength="10" />
+          <Property Name="狀態" Type="nvarchar" MaxLength="20" />
+          <Property Name="備註" Type="nvarchar" MaxLength="50" />
+          <Property Name="管制碼" Type="nvarchar" MaxLength="50" />
+          <Property Name="流水號" Type="int" />
+          <Property Name="LockKey" Type="bit" />
+          <Property Name="LockTime" Type="datetime" />
+        </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'TaiJinn.dbo.StockInListChgLog' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="StockInListChgLog">
+          <Key>
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="入庫編號" />
+            <PropertyRef Name="執行人員" />
+            <PropertyRef Name="物料編號" />
+            <PropertyRef Name="物料品名" />
+            <PropertyRef Name="合約編號" />
+            <PropertyRef Name="合約明細名稱" />
+            <PropertyRef Name="客戶編號" />
+          </Key>
+          <Property Name="單號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="入庫編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="執行人員" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="物料編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="物料品名" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="合約編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="合約明細名稱" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="客戶編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="執行日期" Type="datetime" />
+          <Property Name="說明" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="StockInListHistory">
+          <Key>
+            <PropertyRef Name="單號" />
+          </Key>
+          <Property Name="單號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="客戶編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="客戶名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="合約編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="創建人員" Type="nvarchar" MaxLength="10" />
+          <Property Name="狀態" Type="nvarchar" MaxLength="20" />
+          <Property Name="備註" Type="nvarchar" MaxLength="50" />
+          <Property Name="管制碼" Type="nvarchar" MaxLength="50" />
+          <Property Name="流水號" Type="int" />
+        </EntityType>
+        <EntityType Name="StockInListMaterial">
+          <Key>
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="序號" />
+          </Key>
+          <Property Name="單號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="序號" Type="int" Nullable="false" />
+          <Property Name="廠商編號" Type="nvarchar" MaxLength="20" />
+          <Property Name="廠商名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="物料編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="物料品名" Type="nvarchar" MaxLength="50" />
+          <Property Name="英文名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="總數量" Type="float" />
+          <Property Name="總板數" Type="int" />
+          <Property Name="工令數量" Type="float" />
+          <Property Name="預設單板數量" Type="float" />
+          <Property Name="預設儲位位置" Type="nvarchar" MaxLength="50" />
+          <Property Name="備註" Type="nvarchar" MaxLength="50" />
+          <Property Name="列印備註" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="StockInListMaterialHistory">
+          <Key>
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="序號" />
+          </Key>
+          <Property Name="單號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="序號" Type="int" Nullable="false" />
+          <Property Name="廠商編號" Type="nvarchar" MaxLength="20" />
+          <Property Name="廠商名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="物料編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="物料品名" Type="nvarchar" MaxLength="50" />
+          <Property Name="英文名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="總數量" Type="float" />
+          <Property Name="總板數" Type="int" />
+          <Property Name="工令數量" Type="float" />
+          <Property Name="預設單板數量" Type="float" />
+          <Property Name="預設儲位位置" Type="nvarchar" MaxLength="50" />
+          <Property Name="備註" Type="nvarchar" MaxLength="50" />
+          <Property Name="列印備註" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="StockInListPallet">
+          <Key>
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="序號" />
+            <PropertyRef Name="次序號" />
+          </Key>
+          <Property Name="單號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="序號" Type="int" Nullable="false" />
+          <Property Name="次序號" Type="int" Nullable="false" />
+          <Property Name="入庫編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="物料編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="物料品名" Type="nvarchar" MaxLength="50" />
+          <Property Name="位置" Type="nvarchar" MaxLength="50" />
+          <Property Name="單位" Type="nvarchar" MaxLength="50" />
+          <Property Name="數量" Type="float" />
+          <Property Name="棧板類型" Type="nvarchar" MaxLength="50" />
+          <Property Name="租賃棧板" Type="nvarchar" MaxLength="50" />
+          <Property Name="客戶編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="客戶名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="廠商編號" Type="nvarchar" MaxLength="20" />
+          <Property Name="廠商名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="合約編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="合約明細名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="有效期限" Type="datetime" />
+          <Property Name="到期通知" Type="int" />
+          <Property Name="製造日期" Type="datetime" />
+          <Property Name="管制碼" Type="nvarchar" MaxLength="50" />
+          <Property Name="說明" Type="nvarchar" MaxLength="50" />
+          <Property Name="狀態" Type="nvarchar" MaxLength="50" />
+          <Property Name="派送日期" Type="datetime" />
+          <Property Name="執行入庫人員" Type="nvarchar" MaxLength="50" />
+          <Property Name="入庫日期" Type="datetime" />
+          <Property Name="規格" Type="nvarchar" MaxLength="50" />
+          <Property Name="顏色" Type="nvarchar" MaxLength="50" />
+          <Property Name="列印次數" Type="int" />
+        </EntityType>
+        <EntityType Name="StockInListPalletHistory">
+          <Key>
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="序號" />
+            <PropertyRef Name="次序號" />
+          </Key>
+          <Property Name="單號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="序號" Type="int" Nullable="false" />
+          <Property Name="次序號" Type="int" Nullable="false" />
+          <Property Name="入庫編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="物料編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="物料品名" Type="nvarchar" MaxLength="50" />
+          <Property Name="位置" Type="nvarchar" MaxLength="50" />
+          <Property Name="單位" Type="nvarchar" MaxLength="50" />
+          <Property Name="數量" Type="float" />
+          <Property Name="棧板類型" Type="nvarchar" MaxLength="50" />
+          <Property Name="租賃棧板" Type="nvarchar" MaxLength="50" />
+          <Property Name="客戶編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="客戶名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="廠商編號" Type="nvarchar" MaxLength="20" />
+          <Property Name="廠商名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="合約編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="合約明細名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="有效期限" Type="datetime" />
+          <Property Name="到期通知" Type="int" />
+          <Property Name="製造日期" Type="datetime" />
+          <Property Name="管制碼" Type="nvarchar" MaxLength="50" />
+          <Property Name="說明" Type="nvarchar" MaxLength="50" />
+          <Property Name="狀態" Type="nvarchar" MaxLength="50" />
+          <Property Name="派送日期" Type="datetime" />
+          <Property Name="執行入庫人員" Type="nvarchar" MaxLength="50" />
+          <Property Name="入庫日期" Type="datetime" />
+          <Property Name="規格" Type="nvarchar" MaxLength="50" />
+          <Property Name="顏色" Type="nvarchar" MaxLength="50" />
+          <Property Name="列印次數" Type="int" />
+        </EntityType>
+        <EntityType Name="StockOutList">
+          <Key>
+            <PropertyRef Name="單號" />
+          </Key>
+          <Property Name="單號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="客戶編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="客戶名" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="創建人員" Type="nvarchar" MaxLength="10" />
+          <Property Name="出庫日期" Type="datetime" />
+          <Property Name="狀態" Type="nvarchar" MaxLength="20" />
+          <Property Name="備註" Type="nvarchar" MaxLength="50" />
+          <Property Name="管制碼" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'TaiJinn.dbo.StockOutListChgLog' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="StockOutListChgLog">
+          <Key>
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="出庫編號" />
+            <PropertyRef Name="入庫編號" />
+            <PropertyRef Name="執行人員" />
+            <PropertyRef Name="物料編號" />
+            <PropertyRef Name="物料品名" />
+            <PropertyRef Name="合約編號" />
+            <PropertyRef Name="合約明細名稱" />
+            <PropertyRef Name="客戶編號" />
+          </Key>
+          <Property Name="單號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="出庫編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="入庫編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="執行人員" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="物料編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="物料品名" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="合約編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="合約明細名稱" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="客戶編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="執行日期" Type="datetime" />
+          <Property Name="說明" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="StockOutListHistory">
+          <Key>
+            <PropertyRef Name="單號" />
+          </Key>
+          <Property Name="單號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="客戶編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="客戶名" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="創建人員" Type="nvarchar" MaxLength="10" />
+          <Property Name="出庫日期" Type="datetime" />
+          <Property Name="狀態" Type="nvarchar" MaxLength="20" />
+          <Property Name="備註" Type="nvarchar" MaxLength="50" />
+          <Property Name="管制碼" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="StockOutListMaterial">
+          <Key>
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="序號" />
+          </Key>
+          <Property Name="單號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="序號" Type="int" Nullable="false" />
+          <Property Name="物料編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="物料品名" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="管制碼" Type="nvarchar" MaxLength="50" />
+          <Property Name="數量" Type="float" />
+          <Property Name="備註" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="StockOutListMaterialHistory">
+          <Key>
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="序號" />
+          </Key>
+          <Property Name="單號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="序號" Type="int" Nullable="false" />
+          <Property Name="物料編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="物料品名" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="管制碼" Type="nvarchar" MaxLength="50" />
+          <Property Name="數量" Type="float" />
+          <Property Name="備註" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="StockOutListPallet">
+          <Key>
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="序號" />
+            <PropertyRef Name="次序號" />
+          </Key>
+          <Property Name="單號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="序號" Type="int" Nullable="false" />
+          <Property Name="次序號" Type="int" Nullable="false" />
+          <Property Name="出庫編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="入庫編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="物料編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="物料品名" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="位置" Type="nvarchar" MaxLength="50" />
+          <Property Name="單位" Type="nvarchar" MaxLength="50" />
+          <Property Name="規格" Type="nvarchar" MaxLength="50" />
+          <Property Name="數量" Type="float" />
+          <Property Name="板數" Type="int" />
+          <Property Name="棧板類型" Type="nvarchar" MaxLength="50" />
+          <Property Name="租賃棧板" Type="nvarchar" MaxLength="50" />
+          <Property Name="客戶編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="合約編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="合約明細名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="入庫日期" Type="datetime" />
+          <Property Name="收貨日期" Type="datetime" />
+          <Property Name="有效期限" Type="datetime" />
+          <Property Name="管制碼" Type="nvarchar" MaxLength="50" />
+          <Property Name="備註1" Type="nvarchar" MaxLength="50" />
+          <Property Name="備註2" Type="nvarchar" MaxLength="50" />
+          <Property Name="備註3" Type="nvarchar" MaxLength="50" />
+          <Property Name="說明" Type="nvarchar" MaxLength="50" />
+          <Property Name="狀態" Type="nvarchar" MaxLength="50" />
+          <Property Name="派送日期" Type="datetime" />
+          <Property Name="執行出庫人員" Type="nvarchar" MaxLength="50" />
+          <Property Name="出庫日期" Type="datetime" />
+          <Property Name="PDA掃描上傳" Type="bit" />
+          <Property Name="全部棧板數量" Type="int" />
+          <Property Name="客戶名稱" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="StockOutListPalletHistory">
+          <Key>
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="序號" />
+            <PropertyRef Name="次序號" />
+          </Key>
+          <Property Name="單號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="序號" Type="int" Nullable="false" />
+          <Property Name="次序號" Type="int" Nullable="false" />
+          <Property Name="出庫編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="入庫編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="物料編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="物料品名" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="位置" Type="nvarchar" MaxLength="50" />
+          <Property Name="單位" Type="nvarchar" MaxLength="50" />
+          <Property Name="規格" Type="nvarchar" MaxLength="50" />
+          <Property Name="數量" Type="float" />
+          <Property Name="板數" Type="int" />
+          <Property Name="棧板類型" Type="nvarchar" MaxLength="50" />
+          <Property Name="租賃棧板" Type="nvarchar" MaxLength="50" />
+          <Property Name="客戶編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="合約編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="合約明細名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="入庫日期" Type="datetime" />
+          <Property Name="收貨日期" Type="datetime" />
+          <Property Name="有效期限" Type="datetime" />
+          <Property Name="管制碼" Type="nvarchar" MaxLength="50" />
+          <Property Name="備註1" Type="nvarchar" MaxLength="50" />
+          <Property Name="備註2" Type="nvarchar" MaxLength="50" />
+          <Property Name="備註3" Type="nvarchar" MaxLength="50" />
+          <Property Name="說明" Type="nvarchar" MaxLength="50" />
+          <Property Name="狀態" Type="nvarchar" MaxLength="50" />
+          <Property Name="派送日期" Type="datetime" />
+          <Property Name="執行出庫人員" Type="nvarchar" MaxLength="50" />
+          <Property Name="出庫日期" Type="datetime" />
+          <Property Name="PDA掃描上傳" Type="bit" />
+          <Property Name="全部棧板數量" Type="int" />
+          <Property Name="客戶名稱" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'TaiJinn.dbo.SystemStatus' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="SystemStatus">
+          <Key>
+            <PropertyRef Name="MQ狀態" />
+          </Key>
+          <Property Name="MQ狀態" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'TaiJinn.dbo.TableLock' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="TableLock">
+          <Key>
+            <PropertyRef Name="LockKey" />
+            <PropertyRef Name="LockTime" />
+          </Key>
+          <Property Name="LockKey" Type="bit" Nullable="false" />
+          <Property Name="LockTime" Type="datetime" Nullable="false" />
+        </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'TaiJinn.dbo.Tools' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="Tools">
+          <Key>
+            <PropertyRef Name="編號" />
+          </Key>
+          <Property Name="編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="日期" Type="datetime" />
+          <Property Name="使用者登入" Type="nvarchar" MaxLength="50" />
+          <Property Name="備註" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'TaiJinn.dbo.ToolsHistory' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="ToolsHistory">
+          <Key>
+            <PropertyRef Name="作業" />
+            <PropertyRef Name="修改日期" />
+            <PropertyRef Name="修改人姓名" />
+            <PropertyRef Name="設備編號" />
+          </Key>
+          <Property Name="作業" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="修改日期" Type="datetime" Nullable="false" />
+          <Property Name="修改人姓名" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="設備編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'TaiJinn.dbo.TrxInList' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="TrxInList">
+          <Key>
+            <PropertyRef Name="交易內容" />
+            <PropertyRef Name="派送人員" />
+            <PropertyRef Name="執行人員" />
+          </Key>
+          <Property Name="TrxID" Type="nvarchar" MaxLength="10" />
+          <Property Name="單號" Type="nvarchar" MaxLength="10" />
+          <Property Name="交易內容" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="派送人員" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="執行人員" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="執行日期" Type="datetime" />
+          <Property Name="傳送日期" Type="datetime" />
+        </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'TaiJinn.dbo.TrxM2P' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="TrxM2P">
+          <Key>
+            <PropertyRef Name="狀態" />
+            <PropertyRef Name="訊息" />
+          </Key>
+          <Property Name="TrxID" Type="nvarchar" MaxLength="10" />
+          <Property Name="單號" Type="nvarchar" MaxLength="50" />
+          <Property Name="創建時間" Type="datetime" />
+          <Property Name="執行員工" Type="nvarchar" MaxLength="50" />
+          <Property Name="狀態" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="訊息" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="已記錄" Type="bit" />
+        </EntityType>
+        <!--產生期間發現錯誤:
+警告 6002: 資料表/檢視 'TaiJinn.dbo.TrxP2M' 未定義主索引鍵。已推斷此索引鍵，並將定義建立成唯讀的資料表/檢視。-->
+        <EntityType Name="TrxP2M">
+          <Key>
+            <PropertyRef Name="交易內容" />
+            <PropertyRef Name="派送人員" />
+            <PropertyRef Name="執行人員" />
+          </Key>
+          <Property Name="TrxID" Type="nvarchar" MaxLength="10" />
+          <Property Name="單號" Type="nvarchar" MaxLength="50" />
+          <Property Name="交易內容" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="派送人員" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="執行人員" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="執行日期" Type="datetime" />
+          <Property Name="傳送日期" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Unit">
+          <Key>
+            <PropertyRef Name="單位" />
+            <PropertyRef Name="單位總重" />
+          </Key>
+          <Property Name="單位" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="單位總重" Type="float" Nullable="false" />
+          <Property Name="最小庫存單位" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Vendor">
+          <Key>
+            <PropertyRef Name="廠商編號" />
+          </Key>
+          <Property Name="廠商編號" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="廠商名稱" Type="nvarchar" MaxLength="50" />
+          <Property Name="地址" Type="nvarchar" MaxLength="50" />
+          <Property Name="電話" Type="nvarchar" MaxLength="50" />
+          <Property Name="傳真" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityContainer Name="TaiJinnModelStoreContainer">
+          <EntitySet Name="_Child" EntityType="Self._Child" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ChgLocList" EntityType="Self.ChgLocList" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ChgLocListHistory" EntityType="Self.ChgLocListHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ContractGoods" EntityType="Self.ContractGoods" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ContractList" EntityType="Self.ContractList" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ContractListDetail" EntityType="Self.ContractListDetail" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Customer" EntityType="Self.Customer" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Documents" EntityType="Self.Documents" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Employee" EntityType="Self.Employee" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="employee_child" EntityType="Self.employee_child" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EmployeeGroup" EntityType="Self.EmployeeGroup" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Loc" EntityType="Self.Loc" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LogMessage" EntityType="Self.LogMessage" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MappingListCombination" EntityType="Self.MappingListCombination" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Material" EntityType="Self.Material" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MaterialChangeLog" EntityType="Self.MaterialChangeLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MaterialInfo" EntityType="Self.MaterialInfo" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PalletQuantity" EntityType="Self.PalletQuantity" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PalletRentContract" EntityType="Self.PalletRentContract" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SerialNo" EntityType="Self.SerialNo" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SeriesName" EntityType="Self.SeriesName" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StockInList" EntityType="Self.StockInList" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StockInListHistory" EntityType="Self.StockInListHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StockInListMaterial" EntityType="Self.StockInListMaterial" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StockInListMaterialHistory" EntityType="Self.StockInListMaterialHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StockInListPallet" EntityType="Self.StockInListPallet" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StockInListPalletHistory" EntityType="Self.StockInListPalletHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StockOutList" EntityType="Self.StockOutList" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StockOutListHistory" EntityType="Self.StockOutListHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StockOutListMaterial" EntityType="Self.StockOutListMaterial" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StockOutListMaterialHistory" EntityType="Self.StockOutListMaterialHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StockOutListPallet" EntityType="Self.StockOutListPallet" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="StockOutListPalletHistory" EntityType="Self.StockOutListPalletHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Unit" EntityType="Self.Unit" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Vendor" EntityType="Self.Vendor" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CompanyHistory" EntityType="Self.CompanyHistory" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [CompanyHistory].[作業] AS [作業], 
+    [CompanyHistory].[修改日期] AS [修改日期], 
+    [CompanyHistory].[修改人姓名] AS [修改人姓名], 
+    [CompanyHistory].[公司名] AS [公司名]
+    FROM [dbo].[CompanyHistory] AS [CompanyHistory]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="EmployeeHistory" EntityType="Self.EmployeeHistory" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [EmployeeHistory].[作業] AS [作業], 
+    [EmployeeHistory].[修改日期] AS [修改日期], 
+    [EmployeeHistory].[修改人姓名] AS [修改人姓名], 
+    [EmployeeHistory].[工號] AS [工號], 
+    [EmployeeHistory].[姓名] AS [姓名], 
+    [EmployeeHistory].[密碼] AS [密碼], 
+    [EmployeeHistory].[權限] AS [權限]
+    FROM [dbo].[EmployeeHistory] AS [EmployeeHistory]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="InventoryList" EntityType="Self.InventoryList" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [InventoryList].[識別元] AS [識別元], 
+    [InventoryList].[作業別] AS [作業別], 
+    [InventoryList].[單號] AS [單號], 
+    [InventoryList].[倉別] AS [倉別], 
+    [InventoryList].[盤點編號] AS [盤點編號], 
+    [InventoryList].[入庫編號] AS [入庫編號], 
+    [InventoryList].[派送人員] AS [派送人員], 
+    [InventoryList].[執行人員] AS [執行人員], 
+    [InventoryList].[商品品號] AS [商品品號], 
+    [InventoryList].[商品名稱] AS [商品名稱], 
+    [InventoryList].[英文名稱] AS [英文名稱], 
+    [InventoryList].[數量] AS [數量], 
+    [InventoryList].[盤點數量] AS [盤點數量], 
+    [InventoryList].[原料名] AS [原料名], 
+    [InventoryList].[單位] AS [單位], 
+    [InventoryList].[容量] AS [容量], 
+    [InventoryList].[位置] AS [位置], 
+    [InventoryList].[公司名] AS [公司名], 
+    [InventoryList].[說明] AS [說明], 
+    [InventoryList].[備註] AS [備註], 
+    [InventoryList].[入庫日期] AS [入庫日期], 
+    [InventoryList].[收貨日期] AS [收貨日期], 
+    [InventoryList].[有效期限] AS [有效期限], 
+    [InventoryList].[預定日期] AS [預定日期], 
+    [InventoryList].[執行日期] AS [執行日期], 
+    [InventoryList].[派送日期] AS [派送日期], 
+    [InventoryList].[製造日期] AS [製造日期], 
+    [InventoryList].[製成方式] AS [製成方式], 
+    [InventoryList].[通路廠商] AS [通路廠商], 
+    [InventoryList].[通路單號] AS [通路單號], 
+    [InventoryList].[採購單號] AS [採購單號], 
+    [InventoryList].[發票號碼] AS [發票號碼], 
+    [InventoryList].[商品批號] AS [商品批號], 
+    [InventoryList].[批號準則] AS [批號準則], 
+    [InventoryList].[狀態] AS [狀態], 
+    [InventoryList].[進度] AS [進度]
+    FROM [dbo].[InventoryList] AS [InventoryList]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="InventoryListHistory" EntityType="Self.InventoryListHistory" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [InventoryListHistory].[識別元] AS [識別元], 
+    [InventoryListHistory].[作業別] AS [作業別], 
+    [InventoryListHistory].[單號] AS [單號], 
+    [InventoryListHistory].[倉別] AS [倉別], 
+    [InventoryListHistory].[盤點編號] AS [盤點編號], 
+    [InventoryListHistory].[入庫編號] AS [入庫編號], 
+    [InventoryListHistory].[派送人員] AS [派送人員], 
+    [InventoryListHistory].[執行人員] AS [執行人員], 
+    [InventoryListHistory].[商品品號] AS [商品品號], 
+    [InventoryListHistory].[商品名稱] AS [商品名稱], 
+    [InventoryListHistory].[英文名稱] AS [英文名稱], 
+    [InventoryListHistory].[數量] AS [數量], 
+    [InventoryListHistory].[盤點數量] AS [盤點數量], 
+    [InventoryListHistory].[原料名] AS [原料名], 
+    [InventoryListHistory].[單位] AS [單位], 
+    [InventoryListHistory].[容量] AS [容量], 
+    [InventoryListHistory].[位置] AS [位置], 
+    [InventoryListHistory].[公司名] AS [公司名], 
+    [InventoryListHistory].[說明] AS [說明], 
+    [InventoryListHistory].[備註] AS [備註], 
+    [InventoryListHistory].[入庫日期] AS [入庫日期], 
+    [InventoryListHistory].[收貨日期] AS [收貨日期], 
+    [InventoryListHistory].[有效期限] AS [有效期限], 
+    [InventoryListHistory].[預定日期] AS [預定日期], 
+    [InventoryListHistory].[執行日期] AS [執行日期], 
+    [InventoryListHistory].[派送日期] AS [派送日期], 
+    [InventoryListHistory].[製造日期] AS [製造日期], 
+    [InventoryListHistory].[製成方式] AS [製成方式], 
+    [InventoryListHistory].[通路廠商] AS [通路廠商], 
+    [InventoryListHistory].[通路單號] AS [通路單號], 
+    [InventoryListHistory].[採購單號] AS [採購單號], 
+    [InventoryListHistory].[發票號碼] AS [發票號碼], 
+    [InventoryListHistory].[商品批號] AS [商品批號], 
+    [InventoryListHistory].[批號準則] AS [批號準則], 
+    [InventoryListHistory].[狀態] AS [狀態], 
+    [InventoryListHistory].[進度] AS [進度]
+    FROM [dbo].[InventoryListHistory] AS [InventoryListHistory]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="LocationTableLock" EntityType="Self.LocationTableLock" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [LocationTableLock].[LockKey] AS [LockKey], 
+    [LocationTableLock].[LockTime] AS [LockTime]
+    FROM [dbo].[LocationTableLock] AS [LocationTableLock]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="StockInListChgLog" EntityType="Self.StockInListChgLog" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [StockInListChgLog].[單號] AS [單號], 
+    [StockInListChgLog].[入庫編號] AS [入庫編號], 
+    [StockInListChgLog].[執行人員] AS [執行人員], 
+    [StockInListChgLog].[物料編號] AS [物料編號], 
+    [StockInListChgLog].[物料品名] AS [物料品名], 
+    [StockInListChgLog].[合約編號] AS [合約編號], 
+    [StockInListChgLog].[合約明細名稱] AS [合約明細名稱], 
+    [StockInListChgLog].[客戶編號] AS [客戶編號], 
+    [StockInListChgLog].[執行日期] AS [執行日期], 
+    [StockInListChgLog].[說明] AS [說明]
+    FROM [dbo].[StockInListChgLog] AS [StockInListChgLog]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="StockOutListChgLog" EntityType="Self.StockOutListChgLog" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [StockOutListChgLog].[單號] AS [單號], 
+    [StockOutListChgLog].[出庫編號] AS [出庫編號], 
+    [StockOutListChgLog].[入庫編號] AS [入庫編號], 
+    [StockOutListChgLog].[執行人員] AS [執行人員], 
+    [StockOutListChgLog].[物料編號] AS [物料編號], 
+    [StockOutListChgLog].[物料品名] AS [物料品名], 
+    [StockOutListChgLog].[合約編號] AS [合約編號], 
+    [StockOutListChgLog].[合約明細名稱] AS [合約明細名稱], 
+    [StockOutListChgLog].[客戶編號] AS [客戶編號], 
+    [StockOutListChgLog].[執行日期] AS [執行日期], 
+    [StockOutListChgLog].[說明] AS [說明]
+    FROM [dbo].[StockOutListChgLog] AS [StockOutListChgLog]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="SystemStatus" EntityType="Self.SystemStatus" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [SystemStatus].[MQ狀態] AS [MQ狀態]
+    FROM [dbo].[SystemStatus] AS [SystemStatus]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="TableLock" EntityType="Self.TableLock" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [TableLock].[LockKey] AS [LockKey], 
+    [TableLock].[LockTime] AS [LockTime]
+    FROM [dbo].[TableLock] AS [TableLock]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="Tools" EntityType="Self.Tools" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [Tools].[編號] AS [編號], 
+    [Tools].[日期] AS [日期], 
+    [Tools].[使用者登入] AS [使用者登入], 
+    [Tools].[備註] AS [備註]
+    FROM [dbo].[Tools] AS [Tools]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="ToolsHistory" EntityType="Self.ToolsHistory" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [ToolsHistory].[作業] AS [作業], 
+    [ToolsHistory].[修改日期] AS [修改日期], 
+    [ToolsHistory].[修改人姓名] AS [修改人姓名], 
+    [ToolsHistory].[設備編號] AS [設備編號]
+    FROM [dbo].[ToolsHistory] AS [ToolsHistory]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="TrxInList" EntityType="Self.TrxInList" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [TrxInList].[TrxID] AS [TrxID], 
+    [TrxInList].[單號] AS [單號], 
+    [TrxInList].[交易內容] AS [交易內容], 
+    [TrxInList].[派送人員] AS [派送人員], 
+    [TrxInList].[執行人員] AS [執行人員], 
+    [TrxInList].[執行日期] AS [執行日期], 
+    [TrxInList].[傳送日期] AS [傳送日期]
+    FROM [dbo].[TrxInList] AS [TrxInList]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="TrxM2P" EntityType="Self.TrxM2P" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [TrxM2P].[TrxID] AS [TrxID], 
+    [TrxM2P].[單號] AS [單號], 
+    [TrxM2P].[創建時間] AS [創建時間], 
+    [TrxM2P].[執行員工] AS [執行員工], 
+    [TrxM2P].[狀態] AS [狀態], 
+    [TrxM2P].[訊息] AS [訊息], 
+    [TrxM2P].[已記錄] AS [已記錄]
+    FROM [dbo].[TrxM2P] AS [TrxM2P]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="TrxP2M" EntityType="Self.TrxP2M" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [TrxP2M].[TrxID] AS [TrxID], 
+    [TrxP2M].[單號] AS [單號], 
+    [TrxP2M].[交易內容] AS [交易內容], 
+    [TrxP2M].[派送人員] AS [派送人員], 
+    [TrxP2M].[執行人員] AS [執行人員], 
+    [TrxP2M].[執行日期] AS [執行日期], 
+    [TrxP2M].[傳送日期] AS [傳送日期]
+    FROM [dbo].[TrxP2M] AS [TrxP2M]</DefiningQuery>
+          </EntitySet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="TaiJinnModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="TaiJinnEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="C_Child" EntityType="TaiJinnModel.C_Child" />
+          <EntitySet Name="ChgLocLists" EntityType="TaiJinnModel.ChgLocList" />
+          <EntitySet Name="ChgLocListHistories" EntityType="TaiJinnModel.ChgLocListHistory" />
+          <EntitySet Name="ContractGoods" EntityType="TaiJinnModel.ContractGood" />
+          <EntitySet Name="ContractLists" EntityType="TaiJinnModel.ContractList" />
+          <EntitySet Name="ContractListDetails" EntityType="TaiJinnModel.ContractListDetail" />
+          <EntitySet Name="Customers" EntityType="TaiJinnModel.Customer" />
+          <EntitySet Name="Documents" EntityType="TaiJinnModel.Document" />
+          <EntitySet Name="Employees" EntityType="TaiJinnModel.Employee" />
+          <EntitySet Name="employee_child" EntityType="TaiJinnModel.employee_child" />
+          <EntitySet Name="EmployeeGroups" EntityType="TaiJinnModel.EmployeeGroup" />
+          <EntitySet Name="Locs" EntityType="TaiJinnModel.Loc" />
+          <EntitySet Name="LogMessages" EntityType="TaiJinnModel.LogMessage" />
+          <EntitySet Name="MappingListCombinations" EntityType="TaiJinnModel.MappingListCombination" />
+          <EntitySet Name="MaterialChangeLogs" EntityType="TaiJinnModel.MaterialChangeLog" />
+          <EntitySet Name="MaterialInfoes" EntityType="TaiJinnModel.MaterialInfo" />
+          <EntitySet Name="PalletQuantities" EntityType="TaiJinnModel.PalletQuantity" />
+          <EntitySet Name="PalletRentContracts" EntityType="TaiJinnModel.PalletRentContract" />
+          <EntitySet Name="SerialNoes" EntityType="TaiJinnModel.SerialNo" />
+          <EntitySet Name="SeriesNames" EntityType="TaiJinnModel.SeriesName" />
+          <EntitySet Name="StockInListHistories" EntityType="TaiJinnModel.StockInListHistory" />
+          <EntitySet Name="StockInListMaterials" EntityType="TaiJinnModel.StockInListMaterial" />
+          <EntitySet Name="StockInListMaterialHistories" EntityType="TaiJinnModel.StockInListMaterialHistory" />
+          <EntitySet Name="StockInListPallets" EntityType="TaiJinnModel.StockInListPallet" />
+          <EntitySet Name="StockInListPalletHistories" EntityType="TaiJinnModel.StockInListPalletHistory" />
+          <EntitySet Name="StockOutLists" EntityType="TaiJinnModel.StockOutList" />
+          <EntitySet Name="StockOutListHistories" EntityType="TaiJinnModel.StockOutListHistory" />
+          <EntitySet Name="StockOutListMaterials" EntityType="TaiJinnModel.StockOutListMaterial" />
+          <EntitySet Name="StockOutListMaterialHistories" EntityType="TaiJinnModel.StockOutListMaterialHistory" />
+          <EntitySet Name="Units" EntityType="TaiJinnModel.Unit" />
+          <EntitySet Name="Vendors" EntityType="TaiJinnModel.Vendor" />
+          <EntitySet Name="CompanyHistories" EntityType="TaiJinnModel.CompanyHistory" />
+          <EntitySet Name="EmployeeHistories" EntityType="TaiJinnModel.EmployeeHistory" />
+          <EntitySet Name="InventoryLists" EntityType="TaiJinnModel.InventoryList" />
+          <EntitySet Name="InventoryListHistories" EntityType="TaiJinnModel.InventoryListHistory" />
+          <EntitySet Name="LocationTableLocks" EntityType="TaiJinnModel.LocationTableLock" />
+          <EntitySet Name="StockInListChgLogs" EntityType="TaiJinnModel.StockInListChgLog" />
+          <EntitySet Name="StockOutListChgLogs" EntityType="TaiJinnModel.StockOutListChgLog" />
+          <EntitySet Name="SystemStatus" EntityType="TaiJinnModel.SystemStatu" />
+          <EntitySet Name="TableLocks" EntityType="TaiJinnModel.TableLock" />
+          <EntitySet Name="Tools" EntityType="TaiJinnModel.Tool" />
+          <EntitySet Name="ToolsHistories" EntityType="TaiJinnModel.ToolsHistory" />
+          <EntitySet Name="TrxInLists" EntityType="TaiJinnModel.TrxInList" />
+          <EntitySet Name="TrxM2P" EntityType="TaiJinnModel.TrxM2P" />
+          <EntitySet Name="TrxP2M" EntityType="TaiJinnModel.TrxP2M" />
+          <EntitySet Name="StockInLists" EntityType="TaiJinnModel.StockInList" />
+          <EntitySet Name="StockOutListPallets" EntityType="TaiJinnModel.StockOutListPallet" />
+          <EntitySet Name="StockOutListPalletHistories" EntityType="TaiJinnModel.StockOutListPalletHistory" />
+          <EntitySet Name="Materials" EntityType="TaiJinnModel.Material" />
+        </EntityContainer>
+        <EntityType Name="C_Child">
+          <Key>
+            <PropertyRef Name="GroupID" />
+            <PropertyRef Name="ChildId" />
+          </Key>
+          <Property Name="id_num" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GroupID" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="ChildId" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="ParentId" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="TheName" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="TheStatus" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="ChgLocList">
+          <Key>
+            <PropertyRef Name="單號" />
+          </Key>
+          <Property Name="識別元" Type="String" Nullable="false" MaxLength="36" FixedLength="false" Unicode="true" />
+          <Property Name="作業別" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="單號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="入庫編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="派送人員" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="執行人員" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="客戶編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料品名" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="管制碼" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="數量" Type="Double" />
+          <Property Name="規格" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="備註1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="備註2" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="備註3" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="入庫日期" Type="DateTime" Precision="3" />
+          <Property Name="變更前位置" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="變更後位置" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="說明" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="派送日期" Type="DateTime" Precision="3" />
+          <Property Name="執行日期" Type="DateTime" Precision="3" />
+          <Property Name="狀態" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="ChgLocListHistory">
+          <Key>
+            <PropertyRef Name="單號" />
+          </Key>
+          <Property Name="識別元" Type="String" Nullable="false" MaxLength="36" FixedLength="false" Unicode="true" />
+          <Property Name="作業別" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="單號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="入庫編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="派送人員" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="執行人員" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="客戶編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料品名" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="管制碼" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="數量" Type="Double" />
+          <Property Name="規格" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="備註1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="備註2" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="備註3" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="入庫日期" Type="DateTime" Precision="3" />
+          <Property Name="變更前位置" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="變更後位置" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="說明" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="派送日期" Type="DateTime" Precision="3" />
+          <Property Name="執行日期" Type="DateTime" Precision="3" />
+          <Property Name="狀態" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="ContractGood">
+          <Key>
+            <PropertyRef Name="合約編號" />
+            <PropertyRef Name="合約明細名稱" />
+            <PropertyRef Name="物料編號" />
+          </Key>
+          <Property Name="客戶編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約明細名稱" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料品名" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="ContractList">
+          <Key>
+            <PropertyRef Name="合約編號" />
+          </Key>
+          <Property Name="合約編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約名稱" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約描述" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約狀態" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="稅額計算方式" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶簡稱" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="業務人員" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約起始日" Type="DateTime" Precision="3" />
+          <Property Name="合約結束日" Type="DateTime" Precision="3" />
+          <Property Name="預估數量" Type="Int32" />
+          <Property Name="預估放置天數" Type="Int32" />
+          <Property Name="備註" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="ContractListDetail">
+          <Key>
+            <PropertyRef Name="合約編號" />
+            <PropertyRef Name="合約明細名稱" />
+          </Key>
+          <Property Name="合約編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約名稱" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約明細名稱" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約明細描述" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="倉租單價" Type="Double" />
+          <Property Name="倉租計價單位" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="倉租類型" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="入庫單價" Type="Double" />
+          <Property Name="出庫單價" Type="Double" />
+          <Property Name="入出庫計價單位" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="貨幣編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="備註" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Customer">
+          <Key>
+            <PropertyRef Name="客戶編號" />
+          </Key>
+          <Property Name="客戶編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶名" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="登入帳號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="登入密碼" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="統一編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="聯絡人" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="地址" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="電話" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="傳真" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Document">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="fileName" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="fileSize" Type="Int32" />
+          <Property Name="createTime" Type="DateTime" Precision="3" />
+          <Property Name="attachment" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="Employee">
+          <Key>
+            <PropertyRef Name="工號" />
+          </Key>
+          <Property Name="工號" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="姓名" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="密碼" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="權限" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="employee_child">
+          <Key>
+            <PropertyRef Name="GroupID" />
+            <PropertyRef Name="ChildId" />
+          </Key>
+          <Property Name="id_num" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GroupID" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="ChildId" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="ParentId" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="TheName" Type="Boolean" Nullable="false" />
+          <Property Name="TheStatus" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="EmployeeGroup">
+          <Key>
+            <PropertyRef Name="群組名稱" />
+          </Key>
+          <Property Name="群組名稱" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="員工管理" Type="Boolean" />
+          <Property Name="客戶管理" Type="Boolean" />
+          <Property Name="廠商管理" Type="Boolean" />
+          <Property Name="物料管理" Type="Boolean" />
+          <Property Name="儲位管理" Type="Boolean" />
+          <Property Name="資料庫設定" Type="Boolean" />
+          <Property Name="建立入庫單" Type="Boolean" />
+          <Property Name="入庫單狀態" Type="Boolean" />
+          <Property Name="入庫單歷史資料" Type="Boolean" />
+          <Property Name="建立出庫單" Type="Boolean" />
+          <Property Name="出庫單狀態" Type="Boolean" />
+          <Property Name="出庫單歷史資料" Type="Boolean" />
+          <Property Name="挪位單作業" Type="Boolean" />
+          <Property Name="挪位單狀態" Type="Boolean" />
+          <Property Name="挪位單歷史資料" Type="Boolean" />
+          <Property Name="查詢庫存物料" Type="Boolean" />
+          <Property Name="進出庫總表" Type="Boolean" />
+          <Property Name="儲位總表" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="Loc">
+          <Key>
+            <PropertyRef Name="位置" />
+          </Key>
+          <Property Name="位置" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="標籤" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="idROW" Type="Int32" />
+          <Property Name="idCOL" Type="Int32" />
+          <Property Name="背景色" Type="Int32" />
+          <Property Name="狀態" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="LogMessage">
+          <Key>
+            <PropertyRef Name="編號" />
+          </Key>
+          <Property Name="編號" Type="Double" Nullable="false" />
+          <Property Name="訊息" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="日期" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="MappingListCombination">
+          <Key>
+            <PropertyRef Name="通路" />
+            <PropertyRef Name="通路品號" />
+            <PropertyRef Name="成品品號" />
+          </Key>
+          <Property Name="通路" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="通路品號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="組合名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="成品品號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="數量" Type="Double" />
+        </EntityType>
+        <EntityType Name="MaterialChangeLog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="物料編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料編號延伸1" Type="Int32" />
+          <Property Name="物料編號延伸2" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料品名" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="廠商編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="廠商名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="備註" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="MaterialInfo">
+          <Key>
+            <PropertyRef Name="物料編號" />
+          </Key>
+          <Property Name="物料編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料編號延伸1" Type="Int32" />
+          <Property Name="物料編號延伸2" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料品名" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="廠商編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="廠商名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="成分" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="原料分類" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="貨品分類" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="保存天數" Type="Int32" />
+          <Property Name="到期通知" Type="Int32" />
+          <Property Name="商品周轉率" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="單位" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="備註" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="停用" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="PalletQuantity">
+          <Key>
+            <PropertyRef Name="客戶編號" />
+            <PropertyRef Name="物料編號" />
+            <PropertyRef Name="棧板類型" />
+            <PropertyRef Name="商品數量" />
+          </Key>
+          <Property Name="客戶編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料品名" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="棧板類型" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="商品數量" Type="Double" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PalletRentContract">
+          <Key>
+            <PropertyRef Name="合約單號" />
+          </Key>
+          <Property Name="合約單號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶名" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="板租單價" Type="Double" />
+          <Property Name="合約起始日" Type="DateTime" Precision="3" />
+          <Property Name="合約結束日" Type="DateTime" Precision="3" />
+          <Property Name="狀態" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="SerialNo">
+          <Key>
+            <PropertyRef Name="種類" />
+          </Key>
+          <Property Name="LockKey" Type="Boolean" Nullable="false" />
+          <Property Name="LockTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="種類" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="序號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="日期" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="SeriesName">
+          <Key>
+            <PropertyRef Name="序號" />
+          </Key>
+          <Property Name="序號" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="系列別名" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="StockInListHistory">
+          <Key>
+            <PropertyRef Name="單號" />
+          </Key>
+          <Property Name="單號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="創建人員" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="狀態" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="備註" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="管制碼" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="流水號" Type="Int32" />
+        </EntityType>
+        <EntityType Name="StockInListMaterial">
+          <Key>
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="序號" />
+          </Key>
+          <Property Name="單號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="序號" Type="Int32" Nullable="false" />
+          <Property Name="廠商編號" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="廠商名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料品名" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="英文名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="總數量" Type="Double" />
+          <Property Name="總板數" Type="Int32" />
+          <Property Name="工令數量" Type="Double" />
+          <Property Name="預設單板數量" Type="Double" />
+          <Property Name="預設儲位位置" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="備註" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="列印備註" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="StockInListMaterialHistory">
+          <Key>
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="序號" />
+          </Key>
+          <Property Name="單號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="序號" Type="Int32" Nullable="false" />
+          <Property Name="廠商編號" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="廠商名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料品名" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="英文名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="總數量" Type="Double" />
+          <Property Name="總板數" Type="Int32" />
+          <Property Name="工令數量" Type="Double" />
+          <Property Name="預設單板數量" Type="Double" />
+          <Property Name="預設儲位位置" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="備註" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="列印備註" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="StockInListPallet">
+          <Key>
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="序號" />
+            <PropertyRef Name="次序號" />
+          </Key>
+          <Property Name="單號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="序號" Type="Int32" Nullable="false" />
+          <Property Name="次序號" Type="Int32" Nullable="false" />
+          <Property Name="入庫編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料品名" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="位置" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="單位" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="數量" Type="Double" />
+          <Property Name="棧板類型" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="租賃棧板" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="廠商編號" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="廠商名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約明細名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="有效期限" Type="DateTime" Precision="3" />
+          <Property Name="到期通知" Type="Int32" />
+          <Property Name="製造日期" Type="DateTime" Precision="3" />
+          <Property Name="管制碼" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="說明" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="狀態" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="派送日期" Type="DateTime" Precision="3" />
+          <Property Name="執行入庫人員" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="入庫日期" Type="DateTime" Precision="3" />
+          <Property Name="規格" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="顏色" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="列印次數" Type="Int32" />
+        </EntityType>
+        <EntityType Name="StockInListPalletHistory">
+          <Key>
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="序號" />
+            <PropertyRef Name="次序號" />
+          </Key>
+          <Property Name="單號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="序號" Type="Int32" Nullable="false" />
+          <Property Name="次序號" Type="Int32" Nullable="false" />
+          <Property Name="入庫編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料品名" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="位置" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="單位" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="數量" Type="Double" />
+          <Property Name="棧板類型" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="租賃棧板" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="廠商編號" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="廠商名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約明細名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="有效期限" Type="DateTime" Precision="3" />
+          <Property Name="到期通知" Type="Int32" />
+          <Property Name="製造日期" Type="DateTime" Precision="3" />
+          <Property Name="管制碼" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="說明" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="狀態" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="派送日期" Type="DateTime" Precision="3" />
+          <Property Name="執行入庫人員" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="入庫日期" Type="DateTime" Precision="3" />
+          <Property Name="規格" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="顏色" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="列印次數" Type="Int32" />
+        </EntityType>
+        <EntityType Name="StockOutList">
+          <Key>
+            <PropertyRef Name="單號" />
+          </Key>
+          <Property Name="單號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶名" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="創建人員" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="出庫日期" Type="DateTime" Precision="3" />
+          <Property Name="狀態" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="備註" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="管制碼" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="StockOutListHistory">
+          <Key>
+            <PropertyRef Name="單號" />
+          </Key>
+          <Property Name="單號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶名" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="創建人員" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="出庫日期" Type="DateTime" Precision="3" />
+          <Property Name="狀態" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="備註" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="管制碼" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="StockOutListMaterial">
+          <Key>
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="序號" />
+          </Key>
+          <Property Name="單號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="序號" Type="Int32" Nullable="false" />
+          <Property Name="物料編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料品名" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="管制碼" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="數量" Type="Double" />
+          <Property Name="備註" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="StockOutListMaterialHistory">
+          <Key>
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="序號" />
+          </Key>
+          <Property Name="單號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="序號" Type="Int32" Nullable="false" />
+          <Property Name="物料編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料品名" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="管制碼" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="數量" Type="Double" />
+          <Property Name="備註" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Unit">
+          <Key>
+            <PropertyRef Name="單位" />
+            <PropertyRef Name="單位總重" />
+          </Key>
+          <Property Name="單位" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="單位總重" Type="Double" Nullable="false" />
+          <Property Name="最小庫存單位" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Vendor">
+          <Key>
+            <PropertyRef Name="廠商編號" />
+          </Key>
+          <Property Name="廠商編號" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="廠商名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="地址" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="電話" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="傳真" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="CompanyHistory">
+          <Key>
+            <PropertyRef Name="作業" />
+            <PropertyRef Name="修改日期" />
+            <PropertyRef Name="修改人姓名" />
+            <PropertyRef Name="公司名" />
+          </Key>
+          <Property Name="作業" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="修改日期" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="修改人姓名" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="公司名" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="EmployeeHistory">
+          <Key>
+            <PropertyRef Name="作業" />
+            <PropertyRef Name="修改日期" />
+            <PropertyRef Name="修改人姓名" />
+            <PropertyRef Name="工號" />
+            <PropertyRef Name="姓名" />
+            <PropertyRef Name="密碼" />
+          </Key>
+          <Property Name="作業" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="修改日期" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="修改人姓名" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="工號" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="姓名" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="密碼" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="權限" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="InventoryList">
+          <Key>
+            <PropertyRef Name="識別元" />
+            <PropertyRef Name="作業別" />
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="倉別" />
+            <PropertyRef Name="盤點編號" />
+            <PropertyRef Name="入庫編號" />
+            <PropertyRef Name="派送人員" />
+            <PropertyRef Name="執行人員" />
+            <PropertyRef Name="商品品號" />
+            <PropertyRef Name="商品名稱" />
+            <PropertyRef Name="英文名稱" />
+            <PropertyRef Name="單位" />
+            <PropertyRef Name="容量" />
+            <PropertyRef Name="位置" />
+            <PropertyRef Name="公司名" />
+            <PropertyRef Name="狀態" />
+            <PropertyRef Name="進度" />
+          </Key>
+          <Property Name="識別元" Type="String" Nullable="false" MaxLength="36" FixedLength="false" Unicode="true" />
+          <Property Name="作業別" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="單號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="倉別" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="盤點編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="入庫編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="派送人員" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="執行人員" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="商品品號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="商品名稱" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="英文名稱" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="數量" Type="Double" />
+          <Property Name="盤點數量" Type="Double" />
+          <Property Name="原料名" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="單位" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="容量" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="位置" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="公司名" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="說明" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="備註" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="入庫日期" Type="DateTime" Precision="3" />
+          <Property Name="收貨日期" Type="DateTime" Precision="3" />
+          <Property Name="有效期限" Type="DateTime" Precision="3" />
+          <Property Name="預定日期" Type="DateTime" Precision="3" />
+          <Property Name="執行日期" Type="DateTime" Precision="3" />
+          <Property Name="派送日期" Type="DateTime" Precision="3" />
+          <Property Name="製造日期" Type="DateTime" Precision="3" />
+          <Property Name="製成方式" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="通路廠商" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="通路單號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="採購單號" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="發票號碼" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="商品批號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="批號準則" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="狀態" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="進度" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="InventoryListHistory">
+          <Key>
+            <PropertyRef Name="識別元" />
+            <PropertyRef Name="作業別" />
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="倉別" />
+            <PropertyRef Name="盤點編號" />
+            <PropertyRef Name="入庫編號" />
+            <PropertyRef Name="派送人員" />
+            <PropertyRef Name="執行人員" />
+            <PropertyRef Name="商品品號" />
+            <PropertyRef Name="商品名稱" />
+            <PropertyRef Name="英文名稱" />
+            <PropertyRef Name="單位" />
+            <PropertyRef Name="容量" />
+            <PropertyRef Name="位置" />
+            <PropertyRef Name="公司名" />
+            <PropertyRef Name="狀態" />
+            <PropertyRef Name="進度" />
+          </Key>
+          <Property Name="識別元" Type="String" Nullable="false" MaxLength="36" FixedLength="false" Unicode="true" />
+          <Property Name="作業別" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="單號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="倉別" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="盤點編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="入庫編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="派送人員" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="執行人員" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="商品品號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="商品名稱" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="英文名稱" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="數量" Type="Double" />
+          <Property Name="盤點數量" Type="Double" />
+          <Property Name="原料名" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="單位" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="容量" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="位置" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="公司名" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="說明" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="備註" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="入庫日期" Type="DateTime" Precision="3" />
+          <Property Name="收貨日期" Type="DateTime" Precision="3" />
+          <Property Name="有效期限" Type="DateTime" Precision="3" />
+          <Property Name="預定日期" Type="DateTime" Precision="3" />
+          <Property Name="執行日期" Type="DateTime" Precision="3" />
+          <Property Name="派送日期" Type="DateTime" Precision="3" />
+          <Property Name="製造日期" Type="DateTime" Precision="3" />
+          <Property Name="製成方式" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="通路廠商" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="通路單號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="採購單號" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="發票號碼" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="商品批號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="批號準則" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="狀態" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="進度" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="LocationTableLock">
+          <Key>
+            <PropertyRef Name="LockKey" />
+            <PropertyRef Name="LockTime" />
+          </Key>
+          <Property Name="LockKey" Type="Boolean" Nullable="false" />
+          <Property Name="LockTime" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="StockInListChgLog">
+          <Key>
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="入庫編號" />
+            <PropertyRef Name="執行人員" />
+            <PropertyRef Name="物料編號" />
+            <PropertyRef Name="物料品名" />
+            <PropertyRef Name="合約編號" />
+            <PropertyRef Name="合約明細名稱" />
+            <PropertyRef Name="客戶編號" />
+          </Key>
+          <Property Name="單號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="入庫編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="執行人員" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="物料編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料品名" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約明細名稱" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="執行日期" Type="DateTime" Precision="3" />
+          <Property Name="說明" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="StockOutListChgLog">
+          <Key>
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="出庫編號" />
+            <PropertyRef Name="入庫編號" />
+            <PropertyRef Name="執行人員" />
+            <PropertyRef Name="物料編號" />
+            <PropertyRef Name="物料品名" />
+            <PropertyRef Name="合約編號" />
+            <PropertyRef Name="合約明細名稱" />
+            <PropertyRef Name="客戶編號" />
+          </Key>
+          <Property Name="單號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="出庫編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="入庫編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="執行人員" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="物料編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料品名" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約明細名稱" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="執行日期" Type="DateTime" Precision="3" />
+          <Property Name="說明" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="SystemStatu">
+          <Key>
+            <PropertyRef Name="MQ狀態" />
+          </Key>
+          <Property Name="MQ狀態" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TableLock">
+          <Key>
+            <PropertyRef Name="LockKey" />
+            <PropertyRef Name="LockTime" />
+          </Key>
+          <Property Name="LockKey" Type="Boolean" Nullable="false" />
+          <Property Name="LockTime" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="Tool">
+          <Key>
+            <PropertyRef Name="編號" />
+          </Key>
+          <Property Name="編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="日期" Type="DateTime" Precision="3" />
+          <Property Name="使用者登入" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="備註" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="ToolsHistory">
+          <Key>
+            <PropertyRef Name="作業" />
+            <PropertyRef Name="修改日期" />
+            <PropertyRef Name="修改人姓名" />
+            <PropertyRef Name="設備編號" />
+          </Key>
+          <Property Name="作業" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="修改日期" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="修改人姓名" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="設備編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TrxInList">
+          <Key>
+            <PropertyRef Name="交易內容" />
+            <PropertyRef Name="派送人員" />
+            <PropertyRef Name="執行人員" />
+          </Key>
+          <Property Name="TrxID" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="單號" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="交易內容" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="派送人員" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="執行人員" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="執行日期" Type="DateTime" Precision="3" />
+          <Property Name="傳送日期" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="TrxM2P">
+          <Key>
+            <PropertyRef Name="狀態" />
+            <PropertyRef Name="訊息" />
+          </Key>
+          <Property Name="TrxID" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="單號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="創建時間" Type="DateTime" Precision="3" />
+          <Property Name="執行員工" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="狀態" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="訊息" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="已記錄" Type="Boolean" />
+        </EntityType>
+        <EntityType Name="TrxP2M">
+          <Key>
+            <PropertyRef Name="交易內容" />
+            <PropertyRef Name="派送人員" />
+            <PropertyRef Name="執行人員" />
+          </Key>
+          <Property Name="TrxID" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="單號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="交易內容" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="派送人員" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="執行人員" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="執行日期" Type="DateTime" Precision="3" />
+          <Property Name="傳送日期" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="StockInList">
+          <Key>
+            <PropertyRef Name="單號" />
+          </Key>
+          <Property Name="單號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="創建人員" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="狀態" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="備註" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="管制碼" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="流水號" Type="Int32" />
+          <Property Name="LockKey" Type="Boolean" />
+          <Property Name="LockTime" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="StockOutListPallet">
+          <Key>
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="序號" />
+            <PropertyRef Name="次序號" />
+          </Key>
+          <Property Name="單號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="序號" Type="Int32" Nullable="false" />
+          <Property Name="次序號" Type="Int32" Nullable="false" />
+          <Property Name="出庫編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="入庫編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料品名" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="位置" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="單位" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="規格" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="數量" Type="Double" />
+          <Property Name="板數" Type="Int32" />
+          <Property Name="棧板類型" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="租賃棧板" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約明細名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="入庫日期" Type="DateTime" Precision="3" />
+          <Property Name="收貨日期" Type="DateTime" Precision="3" />
+          <Property Name="有效期限" Type="DateTime" Precision="3" />
+          <Property Name="管制碼" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="備註1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="備註2" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="備註3" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="說明" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="狀態" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="派送日期" Type="DateTime" Precision="3" />
+          <Property Name="執行出庫人員" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="出庫日期" Type="DateTime" Precision="3" />
+          <Property Name="PDA掃描上傳" Type="Boolean" />
+          <Property Name="全部棧板數量" Type="Int32" />
+        </EntityType>
+        <EntityType Name="StockOutListPalletHistory">
+          <Key>
+            <PropertyRef Name="單號" />
+            <PropertyRef Name="序號" />
+            <PropertyRef Name="次序號" />
+          </Key>
+          <Property Name="單號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="序號" Type="Int32" Nullable="false" />
+          <Property Name="次序號" Type="Int32" Nullable="false" />
+          <Property Name="出庫編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="入庫編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料品名" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="位置" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="單位" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="規格" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="數量" Type="Double" />
+          <Property Name="板數" Type="Int32" />
+          <Property Name="棧板類型" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="租賃棧板" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約明細名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="入庫日期" Type="DateTime" Precision="3" />
+          <Property Name="收貨日期" Type="DateTime" Precision="3" />
+          <Property Name="有效期限" Type="DateTime" Precision="3" />
+          <Property Name="管制碼" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="備註1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="備註2" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="備註3" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="說明" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="狀態" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="派送日期" Type="DateTime" Precision="3" />
+          <Property Name="執行出庫人員" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="出庫日期" Type="DateTime" Precision="3" />
+          <Property Name="PDA掃描上傳" Type="Boolean" />
+          <Property Name="全部棧板數量" Type="Int32" />
+        </EntityType>
+        <EntityType Name="Material">
+          <Key>
+            <PropertyRef Name="入庫編號" />
+          </Key>
+          <Property Name="入庫編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料品名" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約明細名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="棧板類型" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="位置" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="廠商編號" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="廠商名稱" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="數量" Type="Double" />
+          <Property Name="總重" Type="Double" />
+          <Property Name="單位" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="規格" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="收貨日期" Type="DateTime" Precision="3" />
+          <Property Name="入庫日期" Type="DateTime" Precision="3" />
+          <Property Name="製造日期" Type="DateTime" Precision="3" />
+          <Property Name="有效期限" Type="DateTime" Precision="3" />
+          <Property Name="到期通知" Type="Int32" />
+          <Property Name="說明" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="備註1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="備註2" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="管制碼" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="租賃棧板" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="TaiJinnModelStoreContainer" CdmEntityContainer="TaiJinnEntities">
+          <EntitySetMapping Name="C_Child">
+            <EntityTypeMapping TypeName="TaiJinnModel.C_Child">
+              <MappingFragment StoreEntitySet="_Child">
+                <ScalarProperty Name="TheStatus" ColumnName="TheStatus" />
+                <ScalarProperty Name="TheName" ColumnName="TheName" />
+                <ScalarProperty Name="ParentId" ColumnName="ParentId" />
+                <ScalarProperty Name="ChildId" ColumnName="ChildId" />
+                <ScalarProperty Name="GroupID" ColumnName="GroupID" />
+                <ScalarProperty Name="id_num" ColumnName="id_num" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ChgLocLists">
+            <EntityTypeMapping TypeName="TaiJinnModel.ChgLocList">
+              <MappingFragment StoreEntitySet="ChgLocList">
+                <ScalarProperty Name="狀態" ColumnName="狀態" />
+                <ScalarProperty Name="執行日期" ColumnName="執行日期" />
+                <ScalarProperty Name="派送日期" ColumnName="派送日期" />
+                <ScalarProperty Name="說明" ColumnName="說明" />
+                <ScalarProperty Name="變更後位置" ColumnName="變更後位置" />
+                <ScalarProperty Name="變更前位置" ColumnName="變更前位置" />
+                <ScalarProperty Name="入庫日期" ColumnName="入庫日期" />
+                <ScalarProperty Name="備註3" ColumnName="備註3" />
+                <ScalarProperty Name="備註2" ColumnName="備註2" />
+                <ScalarProperty Name="備註1" ColumnName="備註1" />
+                <ScalarProperty Name="規格" ColumnName="規格" />
+                <ScalarProperty Name="數量" ColumnName="數量" />
+                <ScalarProperty Name="管制碼" ColumnName="管制碼" />
+                <ScalarProperty Name="物料品名" ColumnName="物料品名" />
+                <ScalarProperty Name="物料編號" ColumnName="物料編號" />
+                <ScalarProperty Name="客戶名稱" ColumnName="客戶名稱" />
+                <ScalarProperty Name="客戶編號" ColumnName="客戶編號" />
+                <ScalarProperty Name="執行人員" ColumnName="執行人員" />
+                <ScalarProperty Name="派送人員" ColumnName="派送人員" />
+                <ScalarProperty Name="入庫編號" ColumnName="入庫編號" />
+                <ScalarProperty Name="單號" ColumnName="單號" />
+                <ScalarProperty Name="作業別" ColumnName="作業別" />
+                <ScalarProperty Name="識別元" ColumnName="識別元" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ChgLocListHistories">
+            <EntityTypeMapping TypeName="TaiJinnModel.ChgLocListHistory">
+              <MappingFragment StoreEntitySet="ChgLocListHistory">
+                <ScalarProperty Name="狀態" ColumnName="狀態" />
+                <ScalarProperty Name="執行日期" ColumnName="執行日期" />
+                <ScalarProperty Name="派送日期" ColumnName="派送日期" />
+                <ScalarProperty Name="說明" ColumnName="說明" />
+                <ScalarProperty Name="變更後位置" ColumnName="變更後位置" />
+                <ScalarProperty Name="變更前位置" ColumnName="變更前位置" />
+                <ScalarProperty Name="入庫日期" ColumnName="入庫日期" />
+                <ScalarProperty Name="備註3" ColumnName="備註3" />
+                <ScalarProperty Name="備註2" ColumnName="備註2" />
+                <ScalarProperty Name="備註1" ColumnName="備註1" />
+                <ScalarProperty Name="規格" ColumnName="規格" />
+                <ScalarProperty Name="數量" ColumnName="數量" />
+                <ScalarProperty Name="管制碼" ColumnName="管制碼" />
+                <ScalarProperty Name="物料品名" ColumnName="物料品名" />
+                <ScalarProperty Name="物料編號" ColumnName="物料編號" />
+                <ScalarProperty Name="客戶名稱" ColumnName="客戶名稱" />
+                <ScalarProperty Name="客戶編號" ColumnName="客戶編號" />
+                <ScalarProperty Name="執行人員" ColumnName="執行人員" />
+                <ScalarProperty Name="派送人員" ColumnName="派送人員" />
+                <ScalarProperty Name="入庫編號" ColumnName="入庫編號" />
+                <ScalarProperty Name="單號" ColumnName="單號" />
+                <ScalarProperty Name="作業別" ColumnName="作業別" />
+                <ScalarProperty Name="識別元" ColumnName="識別元" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ContractGoods">
+            <EntityTypeMapping TypeName="TaiJinnModel.ContractGood">
+              <MappingFragment StoreEntitySet="ContractGoods">
+                <ScalarProperty Name="物料品名" ColumnName="物料品名" />
+                <ScalarProperty Name="物料編號" ColumnName="物料編號" />
+                <ScalarProperty Name="合約明細名稱" ColumnName="合約明細名稱" />
+                <ScalarProperty Name="合約名稱" ColumnName="合約名稱" />
+                <ScalarProperty Name="合約編號" ColumnName="合約編號" />
+                <ScalarProperty Name="客戶編號" ColumnName="客戶編號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ContractLists">
+            <EntityTypeMapping TypeName="TaiJinnModel.ContractList">
+              <MappingFragment StoreEntitySet="ContractList">
+                <ScalarProperty Name="備註" ColumnName="備註" />
+                <ScalarProperty Name="預估放置天數" ColumnName="預估放置天數" />
+                <ScalarProperty Name="預估數量" ColumnName="預估數量" />
+                <ScalarProperty Name="合約結束日" ColumnName="合約結束日" />
+                <ScalarProperty Name="合約起始日" ColumnName="合約起始日" />
+                <ScalarProperty Name="業務人員" ColumnName="業務人員" />
+                <ScalarProperty Name="客戶簡稱" ColumnName="客戶簡稱" />
+                <ScalarProperty Name="客戶編號" ColumnName="客戶編號" />
+                <ScalarProperty Name="稅額計算方式" ColumnName="稅額計算方式" />
+                <ScalarProperty Name="合約狀態" ColumnName="合約狀態" />
+                <ScalarProperty Name="合約描述" ColumnName="合約描述" />
+                <ScalarProperty Name="合約名稱" ColumnName="合約名稱" />
+                <ScalarProperty Name="合約編號" ColumnName="合約編號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ContractListDetails">
+            <EntityTypeMapping TypeName="TaiJinnModel.ContractListDetail">
+              <MappingFragment StoreEntitySet="ContractListDetail">
+                <ScalarProperty Name="備註" ColumnName="備註" />
+                <ScalarProperty Name="貨幣編號" ColumnName="貨幣編號" />
+                <ScalarProperty Name="入出庫計價單位" ColumnName="入出庫計價單位" />
+                <ScalarProperty Name="出庫單價" ColumnName="出庫單價" />
+                <ScalarProperty Name="入庫單價" ColumnName="入庫單價" />
+                <ScalarProperty Name="倉租類型" ColumnName="倉租類型" />
+                <ScalarProperty Name="倉租計價單位" ColumnName="倉租計價單位" />
+                <ScalarProperty Name="倉租單價" ColumnName="倉租單價" />
+                <ScalarProperty Name="合約明細描述" ColumnName="合約明細描述" />
+                <ScalarProperty Name="合約明細名稱" ColumnName="合約明細名稱" />
+                <ScalarProperty Name="合約名稱" ColumnName="合約名稱" />
+                <ScalarProperty Name="合約編號" ColumnName="合約編號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Customers">
+            <EntityTypeMapping TypeName="TaiJinnModel.Customer">
+              <MappingFragment StoreEntitySet="Customer">
+                <ScalarProperty Name="傳真" ColumnName="傳真" />
+                <ScalarProperty Name="電話" ColumnName="電話" />
+                <ScalarProperty Name="地址" ColumnName="地址" />
+                <ScalarProperty Name="聯絡人" ColumnName="聯絡人" />
+                <ScalarProperty Name="統一編號" ColumnName="統一編號" />
+                <ScalarProperty Name="登入密碼" ColumnName="登入密碼" />
+                <ScalarProperty Name="登入帳號" ColumnName="登入帳號" />
+                <ScalarProperty Name="客戶名" ColumnName="客戶名" />
+                <ScalarProperty Name="客戶編號" ColumnName="客戶編號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Documents">
+            <EntityTypeMapping TypeName="TaiJinnModel.Document">
+              <MappingFragment StoreEntitySet="Documents">
+                <ScalarProperty Name="attachment" ColumnName="attachment" />
+                <ScalarProperty Name="createTime" ColumnName="createTime" />
+                <ScalarProperty Name="fileSize" ColumnName="fileSize" />
+                <ScalarProperty Name="fileName" ColumnName="fileName" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Employees">
+            <EntityTypeMapping TypeName="TaiJinnModel.Employee">
+              <MappingFragment StoreEntitySet="Employee">
+                <ScalarProperty Name="權限" ColumnName="權限" />
+                <ScalarProperty Name="密碼" ColumnName="密碼" />
+                <ScalarProperty Name="姓名" ColumnName="姓名" />
+                <ScalarProperty Name="工號" ColumnName="工號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="employee_child">
+            <EntityTypeMapping TypeName="TaiJinnModel.employee_child">
+              <MappingFragment StoreEntitySet="employee_child">
+                <ScalarProperty Name="TheStatus" ColumnName="TheStatus" />
+                <ScalarProperty Name="TheName" ColumnName="TheName" />
+                <ScalarProperty Name="ParentId" ColumnName="ParentId" />
+                <ScalarProperty Name="ChildId" ColumnName="ChildId" />
+                <ScalarProperty Name="GroupID" ColumnName="GroupID" />
+                <ScalarProperty Name="id_num" ColumnName="id_num" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EmployeeGroups">
+            <EntityTypeMapping TypeName="TaiJinnModel.EmployeeGroup">
+              <MappingFragment StoreEntitySet="EmployeeGroup">
+                <ScalarProperty Name="儲位總表" ColumnName="儲位總表" />
+                <ScalarProperty Name="進出庫總表" ColumnName="進出庫總表" />
+                <ScalarProperty Name="查詢庫存物料" ColumnName="查詢庫存物料" />
+                <ScalarProperty Name="挪位單歷史資料" ColumnName="挪位單歷史資料" />
+                <ScalarProperty Name="挪位單狀態" ColumnName="挪位單狀態" />
+                <ScalarProperty Name="挪位單作業" ColumnName="挪位單作業" />
+                <ScalarProperty Name="出庫單歷史資料" ColumnName="出庫單歷史資料" />
+                <ScalarProperty Name="出庫單狀態" ColumnName="出庫單狀態" />
+                <ScalarProperty Name="建立出庫單" ColumnName="建立出庫單" />
+                <ScalarProperty Name="入庫單歷史資料" ColumnName="入庫單歷史資料" />
+                <ScalarProperty Name="入庫單狀態" ColumnName="入庫單狀態" />
+                <ScalarProperty Name="建立入庫單" ColumnName="建立入庫單" />
+                <ScalarProperty Name="資料庫設定" ColumnName="資料庫設定" />
+                <ScalarProperty Name="儲位管理" ColumnName="儲位管理" />
+                <ScalarProperty Name="物料管理" ColumnName="物料管理" />
+                <ScalarProperty Name="廠商管理" ColumnName="廠商管理" />
+                <ScalarProperty Name="客戶管理" ColumnName="客戶管理" />
+                <ScalarProperty Name="員工管理" ColumnName="員工管理" />
+                <ScalarProperty Name="群組名稱" ColumnName="群組名稱" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Locs">
+            <EntityTypeMapping TypeName="TaiJinnModel.Loc">
+              <MappingFragment StoreEntitySet="Loc">
+                <ScalarProperty Name="狀態" ColumnName="狀態" />
+                <ScalarProperty Name="背景色" ColumnName="背景色" />
+                <ScalarProperty Name="idCOL" ColumnName="idCOL" />
+                <ScalarProperty Name="idROW" ColumnName="idROW" />
+                <ScalarProperty Name="標籤" ColumnName="標籤" />
+                <ScalarProperty Name="位置" ColumnName="位置" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LogMessages">
+            <EntityTypeMapping TypeName="TaiJinnModel.LogMessage">
+              <MappingFragment StoreEntitySet="LogMessage">
+                <ScalarProperty Name="日期" ColumnName="日期" />
+                <ScalarProperty Name="訊息" ColumnName="訊息" />
+                <ScalarProperty Name="編號" ColumnName="編號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MappingListCombinations">
+            <EntityTypeMapping TypeName="TaiJinnModel.MappingListCombination">
+              <MappingFragment StoreEntitySet="MappingListCombination">
+                <ScalarProperty Name="數量" ColumnName="數量" />
+                <ScalarProperty Name="成品品號" ColumnName="成品品號" />
+                <ScalarProperty Name="組合名稱" ColumnName="組合名稱" />
+                <ScalarProperty Name="通路品號" ColumnName="通路品號" />
+                <ScalarProperty Name="通路" ColumnName="通路" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MaterialChangeLogs">
+            <EntityTypeMapping TypeName="TaiJinnModel.MaterialChangeLog">
+              <MappingFragment StoreEntitySet="MaterialChangeLog">
+                <ScalarProperty Name="備註" ColumnName="備註" />
+                <ScalarProperty Name="廠商名稱" ColumnName="廠商名稱" />
+                <ScalarProperty Name="廠商編號" ColumnName="廠商編號" />
+                <ScalarProperty Name="客戶名稱" ColumnName="客戶名稱" />
+                <ScalarProperty Name="客戶編號" ColumnName="客戶編號" />
+                <ScalarProperty Name="物料品名" ColumnName="物料品名" />
+                <ScalarProperty Name="物料編號延伸2" ColumnName="物料編號延伸2" />
+                <ScalarProperty Name="物料編號延伸1" ColumnName="物料編號延伸1" />
+                <ScalarProperty Name="物料編號" ColumnName="物料編號" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MaterialInfoes">
+            <EntityTypeMapping TypeName="TaiJinnModel.MaterialInfo">
+              <MappingFragment StoreEntitySet="MaterialInfo">
+                <ScalarProperty Name="停用" ColumnName="停用" />
+                <ScalarProperty Name="備註" ColumnName="備註" />
+                <ScalarProperty Name="單位" ColumnName="單位" />
+                <ScalarProperty Name="商品周轉率" ColumnName="商品周轉率" />
+                <ScalarProperty Name="到期通知" ColumnName="到期通知" />
+                <ScalarProperty Name="保存天數" ColumnName="保存天數" />
+                <ScalarProperty Name="貨品分類" ColumnName="貨品分類" />
+                <ScalarProperty Name="原料分類" ColumnName="原料分類" />
+                <ScalarProperty Name="成分" ColumnName="成分" />
+                <ScalarProperty Name="廠商名稱" ColumnName="廠商名稱" />
+                <ScalarProperty Name="廠商編號" ColumnName="廠商編號" />
+                <ScalarProperty Name="客戶名稱" ColumnName="客戶名稱" />
+                <ScalarProperty Name="客戶編號" ColumnName="客戶編號" />
+                <ScalarProperty Name="物料品名" ColumnName="物料品名" />
+                <ScalarProperty Name="物料編號延伸2" ColumnName="物料編號延伸2" />
+                <ScalarProperty Name="物料編號延伸1" ColumnName="物料編號延伸1" />
+                <ScalarProperty Name="物料編號" ColumnName="物料編號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PalletQuantities">
+            <EntityTypeMapping TypeName="TaiJinnModel.PalletQuantity">
+              <MappingFragment StoreEntitySet="PalletQuantity">
+                <ScalarProperty Name="商品數量" ColumnName="商品數量" />
+                <ScalarProperty Name="棧板類型" ColumnName="棧板類型" />
+                <ScalarProperty Name="物料品名" ColumnName="物料品名" />
+                <ScalarProperty Name="物料編號" ColumnName="物料編號" />
+                <ScalarProperty Name="客戶編號" ColumnName="客戶編號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PalletRentContracts">
+            <EntityTypeMapping TypeName="TaiJinnModel.PalletRentContract">
+              <MappingFragment StoreEntitySet="PalletRentContract">
+                <ScalarProperty Name="狀態" ColumnName="狀態" />
+                <ScalarProperty Name="合約結束日" ColumnName="合約結束日" />
+                <ScalarProperty Name="合約起始日" ColumnName="合約起始日" />
+                <ScalarProperty Name="板租單價" ColumnName="板租單價" />
+                <ScalarProperty Name="客戶名" ColumnName="客戶名" />
+                <ScalarProperty Name="客戶編號" ColumnName="客戶編號" />
+                <ScalarProperty Name="合約單號" ColumnName="合約單號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SerialNoes">
+            <EntityTypeMapping TypeName="TaiJinnModel.SerialNo">
+              <MappingFragment StoreEntitySet="SerialNo">
+                <ScalarProperty Name="日期" ColumnName="日期" />
+                <ScalarProperty Name="序號" ColumnName="序號" />
+                <ScalarProperty Name="種類" ColumnName="種類" />
+                <ScalarProperty Name="LockTime" ColumnName="LockTime" />
+                <ScalarProperty Name="LockKey" ColumnName="LockKey" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SeriesNames">
+            <EntityTypeMapping TypeName="TaiJinnModel.SeriesName">
+              <MappingFragment StoreEntitySet="SeriesName">
+                <ScalarProperty Name="系列別名" ColumnName="系列別名" />
+                <ScalarProperty Name="序號" ColumnName="序號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StockInListHistories">
+            <EntityTypeMapping TypeName="TaiJinnModel.StockInListHistory">
+              <MappingFragment StoreEntitySet="StockInListHistory">
+                <ScalarProperty Name="流水號" ColumnName="流水號" />
+                <ScalarProperty Name="管制碼" ColumnName="管制碼" />
+                <ScalarProperty Name="備註" ColumnName="備註" />
+                <ScalarProperty Name="狀態" ColumnName="狀態" />
+                <ScalarProperty Name="創建人員" ColumnName="創建人員" />
+                <ScalarProperty Name="合約編號" ColumnName="合約編號" />
+                <ScalarProperty Name="客戶名稱" ColumnName="客戶名稱" />
+                <ScalarProperty Name="客戶編號" ColumnName="客戶編號" />
+                <ScalarProperty Name="單號" ColumnName="單號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StockInListMaterials">
+            <EntityTypeMapping TypeName="TaiJinnModel.StockInListMaterial">
+              <MappingFragment StoreEntitySet="StockInListMaterial">
+                <ScalarProperty Name="列印備註" ColumnName="列印備註" />
+                <ScalarProperty Name="備註" ColumnName="備註" />
+                <ScalarProperty Name="預設儲位位置" ColumnName="預設儲位位置" />
+                <ScalarProperty Name="預設單板數量" ColumnName="預設單板數量" />
+                <ScalarProperty Name="工令數量" ColumnName="工令數量" />
+                <ScalarProperty Name="總板數" ColumnName="總板數" />
+                <ScalarProperty Name="總數量" ColumnName="總數量" />
+                <ScalarProperty Name="英文名稱" ColumnName="英文名稱" />
+                <ScalarProperty Name="物料品名" ColumnName="物料品名" />
+                <ScalarProperty Name="物料編號" ColumnName="物料編號" />
+                <ScalarProperty Name="廠商名稱" ColumnName="廠商名稱" />
+                <ScalarProperty Name="廠商編號" ColumnName="廠商編號" />
+                <ScalarProperty Name="序號" ColumnName="序號" />
+                <ScalarProperty Name="單號" ColumnName="單號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StockInListMaterialHistories">
+            <EntityTypeMapping TypeName="TaiJinnModel.StockInListMaterialHistory">
+              <MappingFragment StoreEntitySet="StockInListMaterialHistory">
+                <ScalarProperty Name="列印備註" ColumnName="列印備註" />
+                <ScalarProperty Name="備註" ColumnName="備註" />
+                <ScalarProperty Name="預設儲位位置" ColumnName="預設儲位位置" />
+                <ScalarProperty Name="預設單板數量" ColumnName="預設單板數量" />
+                <ScalarProperty Name="工令數量" ColumnName="工令數量" />
+                <ScalarProperty Name="總板數" ColumnName="總板數" />
+                <ScalarProperty Name="總數量" ColumnName="總數量" />
+                <ScalarProperty Name="英文名稱" ColumnName="英文名稱" />
+                <ScalarProperty Name="物料品名" ColumnName="物料品名" />
+                <ScalarProperty Name="物料編號" ColumnName="物料編號" />
+                <ScalarProperty Name="廠商名稱" ColumnName="廠商名稱" />
+                <ScalarProperty Name="廠商編號" ColumnName="廠商編號" />
+                <ScalarProperty Name="序號" ColumnName="序號" />
+                <ScalarProperty Name="單號" ColumnName="單號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StockInListPallets">
+            <EntityTypeMapping TypeName="TaiJinnModel.StockInListPallet">
+              <MappingFragment StoreEntitySet="StockInListPallet">
+                <ScalarProperty Name="列印次數" ColumnName="列印次數" />
+                <ScalarProperty Name="顏色" ColumnName="顏色" />
+                <ScalarProperty Name="規格" ColumnName="規格" />
+                <ScalarProperty Name="入庫日期" ColumnName="入庫日期" />
+                <ScalarProperty Name="執行入庫人員" ColumnName="執行入庫人員" />
+                <ScalarProperty Name="派送日期" ColumnName="派送日期" />
+                <ScalarProperty Name="狀態" ColumnName="狀態" />
+                <ScalarProperty Name="說明" ColumnName="說明" />
+                <ScalarProperty Name="管制碼" ColumnName="管制碼" />
+                <ScalarProperty Name="製造日期" ColumnName="製造日期" />
+                <ScalarProperty Name="到期通知" ColumnName="到期通知" />
+                <ScalarProperty Name="有效期限" ColumnName="有效期限" />
+                <ScalarProperty Name="合約明細名稱" ColumnName="合約明細名稱" />
+                <ScalarProperty Name="合約編號" ColumnName="合約編號" />
+                <ScalarProperty Name="廠商名稱" ColumnName="廠商名稱" />
+                <ScalarProperty Name="廠商編號" ColumnName="廠商編號" />
+                <ScalarProperty Name="客戶名稱" ColumnName="客戶名稱" />
+                <ScalarProperty Name="客戶編號" ColumnName="客戶編號" />
+                <ScalarProperty Name="租賃棧板" ColumnName="租賃棧板" />
+                <ScalarProperty Name="棧板類型" ColumnName="棧板類型" />
+                <ScalarProperty Name="數量" ColumnName="數量" />
+                <ScalarProperty Name="單位" ColumnName="單位" />
+                <ScalarProperty Name="位置" ColumnName="位置" />
+                <ScalarProperty Name="物料品名" ColumnName="物料品名" />
+                <ScalarProperty Name="物料編號" ColumnName="物料編號" />
+                <ScalarProperty Name="入庫編號" ColumnName="入庫編號" />
+                <ScalarProperty Name="次序號" ColumnName="次序號" />
+                <ScalarProperty Name="序號" ColumnName="序號" />
+                <ScalarProperty Name="單號" ColumnName="單號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StockInListPalletHistories">
+            <EntityTypeMapping TypeName="TaiJinnModel.StockInListPalletHistory">
+              <MappingFragment StoreEntitySet="StockInListPalletHistory">
+                <ScalarProperty Name="列印次數" ColumnName="列印次數" />
+                <ScalarProperty Name="顏色" ColumnName="顏色" />
+                <ScalarProperty Name="規格" ColumnName="規格" />
+                <ScalarProperty Name="入庫日期" ColumnName="入庫日期" />
+                <ScalarProperty Name="執行入庫人員" ColumnName="執行入庫人員" />
+                <ScalarProperty Name="派送日期" ColumnName="派送日期" />
+                <ScalarProperty Name="狀態" ColumnName="狀態" />
+                <ScalarProperty Name="說明" ColumnName="說明" />
+                <ScalarProperty Name="管制碼" ColumnName="管制碼" />
+                <ScalarProperty Name="製造日期" ColumnName="製造日期" />
+                <ScalarProperty Name="到期通知" ColumnName="到期通知" />
+                <ScalarProperty Name="有效期限" ColumnName="有效期限" />
+                <ScalarProperty Name="合約明細名稱" ColumnName="合約明細名稱" />
+                <ScalarProperty Name="合約編號" ColumnName="合約編號" />
+                <ScalarProperty Name="廠商名稱" ColumnName="廠商名稱" />
+                <ScalarProperty Name="廠商編號" ColumnName="廠商編號" />
+                <ScalarProperty Name="客戶名稱" ColumnName="客戶名稱" />
+                <ScalarProperty Name="客戶編號" ColumnName="客戶編號" />
+                <ScalarProperty Name="租賃棧板" ColumnName="租賃棧板" />
+                <ScalarProperty Name="棧板類型" ColumnName="棧板類型" />
+                <ScalarProperty Name="數量" ColumnName="數量" />
+                <ScalarProperty Name="單位" ColumnName="單位" />
+                <ScalarProperty Name="位置" ColumnName="位置" />
+                <ScalarProperty Name="物料品名" ColumnName="物料品名" />
+                <ScalarProperty Name="物料編號" ColumnName="物料編號" />
+                <ScalarProperty Name="入庫編號" ColumnName="入庫編號" />
+                <ScalarProperty Name="次序號" ColumnName="次序號" />
+                <ScalarProperty Name="序號" ColumnName="序號" />
+                <ScalarProperty Name="單號" ColumnName="單號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StockOutLists">
+            <EntityTypeMapping TypeName="TaiJinnModel.StockOutList">
+              <MappingFragment StoreEntitySet="StockOutList">
+                <ScalarProperty Name="管制碼" ColumnName="管制碼" />
+                <ScalarProperty Name="備註" ColumnName="備註" />
+                <ScalarProperty Name="狀態" ColumnName="狀態" />
+                <ScalarProperty Name="出庫日期" ColumnName="出庫日期" />
+                <ScalarProperty Name="創建人員" ColumnName="創建人員" />
+                <ScalarProperty Name="客戶名" ColumnName="客戶名" />
+                <ScalarProperty Name="客戶編號" ColumnName="客戶編號" />
+                <ScalarProperty Name="單號" ColumnName="單號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StockOutListHistories">
+            <EntityTypeMapping TypeName="TaiJinnModel.StockOutListHistory">
+              <MappingFragment StoreEntitySet="StockOutListHistory">
+                <ScalarProperty Name="管制碼" ColumnName="管制碼" />
+                <ScalarProperty Name="備註" ColumnName="備註" />
+                <ScalarProperty Name="狀態" ColumnName="狀態" />
+                <ScalarProperty Name="出庫日期" ColumnName="出庫日期" />
+                <ScalarProperty Name="創建人員" ColumnName="創建人員" />
+                <ScalarProperty Name="客戶名" ColumnName="客戶名" />
+                <ScalarProperty Name="客戶編號" ColumnName="客戶編號" />
+                <ScalarProperty Name="單號" ColumnName="單號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StockOutListMaterials">
+            <EntityTypeMapping TypeName="TaiJinnModel.StockOutListMaterial">
+              <MappingFragment StoreEntitySet="StockOutListMaterial">
+                <ScalarProperty Name="備註" ColumnName="備註" />
+                <ScalarProperty Name="數量" ColumnName="數量" />
+                <ScalarProperty Name="管制碼" ColumnName="管制碼" />
+                <ScalarProperty Name="物料品名" ColumnName="物料品名" />
+                <ScalarProperty Name="物料編號" ColumnName="物料編號" />
+                <ScalarProperty Name="序號" ColumnName="序號" />
+                <ScalarProperty Name="單號" ColumnName="單號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StockOutListMaterialHistories">
+            <EntityTypeMapping TypeName="TaiJinnModel.StockOutListMaterialHistory">
+              <MappingFragment StoreEntitySet="StockOutListMaterialHistory">
+                <ScalarProperty Name="備註" ColumnName="備註" />
+                <ScalarProperty Name="數量" ColumnName="數量" />
+                <ScalarProperty Name="管制碼" ColumnName="管制碼" />
+                <ScalarProperty Name="物料品名" ColumnName="物料品名" />
+                <ScalarProperty Name="物料編號" ColumnName="物料編號" />
+                <ScalarProperty Name="序號" ColumnName="序號" />
+                <ScalarProperty Name="單號" ColumnName="單號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Units">
+            <EntityTypeMapping TypeName="TaiJinnModel.Unit">
+              <MappingFragment StoreEntitySet="Unit">
+                <ScalarProperty Name="最小庫存單位" ColumnName="最小庫存單位" />
+                <ScalarProperty Name="單位總重" ColumnName="單位總重" />
+                <ScalarProperty Name="單位" ColumnName="單位" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Vendors">
+            <EntityTypeMapping TypeName="TaiJinnModel.Vendor">
+              <MappingFragment StoreEntitySet="Vendor">
+                <ScalarProperty Name="傳真" ColumnName="傳真" />
+                <ScalarProperty Name="電話" ColumnName="電話" />
+                <ScalarProperty Name="地址" ColumnName="地址" />
+                <ScalarProperty Name="廠商名稱" ColumnName="廠商名稱" />
+                <ScalarProperty Name="廠商編號" ColumnName="廠商編號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CompanyHistories">
+            <EntityTypeMapping TypeName="TaiJinnModel.CompanyHistory">
+              <MappingFragment StoreEntitySet="CompanyHistory">
+                <ScalarProperty Name="公司名" ColumnName="公司名" />
+                <ScalarProperty Name="修改人姓名" ColumnName="修改人姓名" />
+                <ScalarProperty Name="修改日期" ColumnName="修改日期" />
+                <ScalarProperty Name="作業" ColumnName="作業" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EmployeeHistories">
+            <EntityTypeMapping TypeName="TaiJinnModel.EmployeeHistory">
+              <MappingFragment StoreEntitySet="EmployeeHistory">
+                <ScalarProperty Name="權限" ColumnName="權限" />
+                <ScalarProperty Name="密碼" ColumnName="密碼" />
+                <ScalarProperty Name="姓名" ColumnName="姓名" />
+                <ScalarProperty Name="工號" ColumnName="工號" />
+                <ScalarProperty Name="修改人姓名" ColumnName="修改人姓名" />
+                <ScalarProperty Name="修改日期" ColumnName="修改日期" />
+                <ScalarProperty Name="作業" ColumnName="作業" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="InventoryLists">
+            <EntityTypeMapping TypeName="TaiJinnModel.InventoryList">
+              <MappingFragment StoreEntitySet="InventoryList">
+                <ScalarProperty Name="進度" ColumnName="進度" />
+                <ScalarProperty Name="狀態" ColumnName="狀態" />
+                <ScalarProperty Name="批號準則" ColumnName="批號準則" />
+                <ScalarProperty Name="商品批號" ColumnName="商品批號" />
+                <ScalarProperty Name="發票號碼" ColumnName="發票號碼" />
+                <ScalarProperty Name="採購單號" ColumnName="採購單號" />
+                <ScalarProperty Name="通路單號" ColumnName="通路單號" />
+                <ScalarProperty Name="通路廠商" ColumnName="通路廠商" />
+                <ScalarProperty Name="製成方式" ColumnName="製成方式" />
+                <ScalarProperty Name="製造日期" ColumnName="製造日期" />
+                <ScalarProperty Name="派送日期" ColumnName="派送日期" />
+                <ScalarProperty Name="執行日期" ColumnName="執行日期" />
+                <ScalarProperty Name="預定日期" ColumnName="預定日期" />
+                <ScalarProperty Name="有效期限" ColumnName="有效期限" />
+                <ScalarProperty Name="收貨日期" ColumnName="收貨日期" />
+                <ScalarProperty Name="入庫日期" ColumnName="入庫日期" />
+                <ScalarProperty Name="備註" ColumnName="備註" />
+                <ScalarProperty Name="說明" ColumnName="說明" />
+                <ScalarProperty Name="公司名" ColumnName="公司名" />
+                <ScalarProperty Name="位置" ColumnName="位置" />
+                <ScalarProperty Name="容量" ColumnName="容量" />
+                <ScalarProperty Name="單位" ColumnName="單位" />
+                <ScalarProperty Name="原料名" ColumnName="原料名" />
+                <ScalarProperty Name="盤點數量" ColumnName="盤點數量" />
+                <ScalarProperty Name="數量" ColumnName="數量" />
+                <ScalarProperty Name="英文名稱" ColumnName="英文名稱" />
+                <ScalarProperty Name="商品名稱" ColumnName="商品名稱" />
+                <ScalarProperty Name="商品品號" ColumnName="商品品號" />
+                <ScalarProperty Name="執行人員" ColumnName="執行人員" />
+                <ScalarProperty Name="派送人員" ColumnName="派送人員" />
+                <ScalarProperty Name="入庫編號" ColumnName="入庫編號" />
+                <ScalarProperty Name="盤點編號" ColumnName="盤點編號" />
+                <ScalarProperty Name="倉別" ColumnName="倉別" />
+                <ScalarProperty Name="單號" ColumnName="單號" />
+                <ScalarProperty Name="作業別" ColumnName="作業別" />
+                <ScalarProperty Name="識別元" ColumnName="識別元" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="InventoryListHistories">
+            <EntityTypeMapping TypeName="TaiJinnModel.InventoryListHistory">
+              <MappingFragment StoreEntitySet="InventoryListHistory">
+                <ScalarProperty Name="進度" ColumnName="進度" />
+                <ScalarProperty Name="狀態" ColumnName="狀態" />
+                <ScalarProperty Name="批號準則" ColumnName="批號準則" />
+                <ScalarProperty Name="商品批號" ColumnName="商品批號" />
+                <ScalarProperty Name="發票號碼" ColumnName="發票號碼" />
+                <ScalarProperty Name="採購單號" ColumnName="採購單號" />
+                <ScalarProperty Name="通路單號" ColumnName="通路單號" />
+                <ScalarProperty Name="通路廠商" ColumnName="通路廠商" />
+                <ScalarProperty Name="製成方式" ColumnName="製成方式" />
+                <ScalarProperty Name="製造日期" ColumnName="製造日期" />
+                <ScalarProperty Name="派送日期" ColumnName="派送日期" />
+                <ScalarProperty Name="執行日期" ColumnName="執行日期" />
+                <ScalarProperty Name="預定日期" ColumnName="預定日期" />
+                <ScalarProperty Name="有效期限" ColumnName="有效期限" />
+                <ScalarProperty Name="收貨日期" ColumnName="收貨日期" />
+                <ScalarProperty Name="入庫日期" ColumnName="入庫日期" />
+                <ScalarProperty Name="備註" ColumnName="備註" />
+                <ScalarProperty Name="說明" ColumnName="說明" />
+                <ScalarProperty Name="公司名" ColumnName="公司名" />
+                <ScalarProperty Name="位置" ColumnName="位置" />
+                <ScalarProperty Name="容量" ColumnName="容量" />
+                <ScalarProperty Name="單位" ColumnName="單位" />
+                <ScalarProperty Name="原料名" ColumnName="原料名" />
+                <ScalarProperty Name="盤點數量" ColumnName="盤點數量" />
+                <ScalarProperty Name="數量" ColumnName="數量" />
+                <ScalarProperty Name="英文名稱" ColumnName="英文名稱" />
+                <ScalarProperty Name="商品名稱" ColumnName="商品名稱" />
+                <ScalarProperty Name="商品品號" ColumnName="商品品號" />
+                <ScalarProperty Name="執行人員" ColumnName="執行人員" />
+                <ScalarProperty Name="派送人員" ColumnName="派送人員" />
+                <ScalarProperty Name="入庫編號" ColumnName="入庫編號" />
+                <ScalarProperty Name="盤點編號" ColumnName="盤點編號" />
+                <ScalarProperty Name="倉別" ColumnName="倉別" />
+                <ScalarProperty Name="單號" ColumnName="單號" />
+                <ScalarProperty Name="作業別" ColumnName="作業別" />
+                <ScalarProperty Name="識別元" ColumnName="識別元" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LocationTableLocks">
+            <EntityTypeMapping TypeName="TaiJinnModel.LocationTableLock">
+              <MappingFragment StoreEntitySet="LocationTableLock">
+                <ScalarProperty Name="LockTime" ColumnName="LockTime" />
+                <ScalarProperty Name="LockKey" ColumnName="LockKey" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StockInListChgLogs">
+            <EntityTypeMapping TypeName="TaiJinnModel.StockInListChgLog">
+              <MappingFragment StoreEntitySet="StockInListChgLog">
+                <ScalarProperty Name="說明" ColumnName="說明" />
+                <ScalarProperty Name="執行日期" ColumnName="執行日期" />
+                <ScalarProperty Name="客戶編號" ColumnName="客戶編號" />
+                <ScalarProperty Name="合約明細名稱" ColumnName="合約明細名稱" />
+                <ScalarProperty Name="合約編號" ColumnName="合約編號" />
+                <ScalarProperty Name="物料品名" ColumnName="物料品名" />
+                <ScalarProperty Name="物料編號" ColumnName="物料編號" />
+                <ScalarProperty Name="執行人員" ColumnName="執行人員" />
+                <ScalarProperty Name="入庫編號" ColumnName="入庫編號" />
+                <ScalarProperty Name="單號" ColumnName="單號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StockOutListChgLogs">
+            <EntityTypeMapping TypeName="TaiJinnModel.StockOutListChgLog">
+              <MappingFragment StoreEntitySet="StockOutListChgLog">
+                <ScalarProperty Name="說明" ColumnName="說明" />
+                <ScalarProperty Name="執行日期" ColumnName="執行日期" />
+                <ScalarProperty Name="客戶編號" ColumnName="客戶編號" />
+                <ScalarProperty Name="合約明細名稱" ColumnName="合約明細名稱" />
+                <ScalarProperty Name="合約編號" ColumnName="合約編號" />
+                <ScalarProperty Name="物料品名" ColumnName="物料品名" />
+                <ScalarProperty Name="物料編號" ColumnName="物料編號" />
+                <ScalarProperty Name="執行人員" ColumnName="執行人員" />
+                <ScalarProperty Name="入庫編號" ColumnName="入庫編號" />
+                <ScalarProperty Name="出庫編號" ColumnName="出庫編號" />
+                <ScalarProperty Name="單號" ColumnName="單號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SystemStatus">
+            <EntityTypeMapping TypeName="TaiJinnModel.SystemStatu">
+              <MappingFragment StoreEntitySet="SystemStatus">
+                <ScalarProperty Name="MQ狀態" ColumnName="MQ狀態" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TableLocks">
+            <EntityTypeMapping TypeName="TaiJinnModel.TableLock">
+              <MappingFragment StoreEntitySet="TableLock">
+                <ScalarProperty Name="LockTime" ColumnName="LockTime" />
+                <ScalarProperty Name="LockKey" ColumnName="LockKey" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Tools">
+            <EntityTypeMapping TypeName="TaiJinnModel.Tool">
+              <MappingFragment StoreEntitySet="Tools">
+                <ScalarProperty Name="備註" ColumnName="備註" />
+                <ScalarProperty Name="使用者登入" ColumnName="使用者登入" />
+                <ScalarProperty Name="日期" ColumnName="日期" />
+                <ScalarProperty Name="編號" ColumnName="編號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ToolsHistories">
+            <EntityTypeMapping TypeName="TaiJinnModel.ToolsHistory">
+              <MappingFragment StoreEntitySet="ToolsHistory">
+                <ScalarProperty Name="設備編號" ColumnName="設備編號" />
+                <ScalarProperty Name="修改人姓名" ColumnName="修改人姓名" />
+                <ScalarProperty Name="修改日期" ColumnName="修改日期" />
+                <ScalarProperty Name="作業" ColumnName="作業" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TrxInLists">
+            <EntityTypeMapping TypeName="TaiJinnModel.TrxInList">
+              <MappingFragment StoreEntitySet="TrxInList">
+                <ScalarProperty Name="傳送日期" ColumnName="傳送日期" />
+                <ScalarProperty Name="執行日期" ColumnName="執行日期" />
+                <ScalarProperty Name="執行人員" ColumnName="執行人員" />
+                <ScalarProperty Name="派送人員" ColumnName="派送人員" />
+                <ScalarProperty Name="交易內容" ColumnName="交易內容" />
+                <ScalarProperty Name="單號" ColumnName="單號" />
+                <ScalarProperty Name="TrxID" ColumnName="TrxID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TrxM2P">
+            <EntityTypeMapping TypeName="TaiJinnModel.TrxM2P">
+              <MappingFragment StoreEntitySet="TrxM2P">
+                <ScalarProperty Name="已記錄" ColumnName="已記錄" />
+                <ScalarProperty Name="訊息" ColumnName="訊息" />
+                <ScalarProperty Name="狀態" ColumnName="狀態" />
+                <ScalarProperty Name="執行員工" ColumnName="執行員工" />
+                <ScalarProperty Name="創建時間" ColumnName="創建時間" />
+                <ScalarProperty Name="單號" ColumnName="單號" />
+                <ScalarProperty Name="TrxID" ColumnName="TrxID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TrxP2M">
+            <EntityTypeMapping TypeName="TaiJinnModel.TrxP2M">
+              <MappingFragment StoreEntitySet="TrxP2M">
+                <ScalarProperty Name="傳送日期" ColumnName="傳送日期" />
+                <ScalarProperty Name="執行日期" ColumnName="執行日期" />
+                <ScalarProperty Name="執行人員" ColumnName="執行人員" />
+                <ScalarProperty Name="派送人員" ColumnName="派送人員" />
+                <ScalarProperty Name="交易內容" ColumnName="交易內容" />
+                <ScalarProperty Name="單號" ColumnName="單號" />
+                <ScalarProperty Name="TrxID" ColumnName="TrxID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StockInLists">
+            <EntityTypeMapping TypeName="TaiJinnModel.StockInList">
+              <MappingFragment StoreEntitySet="StockInList">
+                <ScalarProperty Name="LockTime" ColumnName="LockTime" />
+                <ScalarProperty Name="LockKey" ColumnName="LockKey" />
+                <ScalarProperty Name="流水號" ColumnName="流水號" />
+                <ScalarProperty Name="管制碼" ColumnName="管制碼" />
+                <ScalarProperty Name="備註" ColumnName="備註" />
+                <ScalarProperty Name="狀態" ColumnName="狀態" />
+                <ScalarProperty Name="創建人員" ColumnName="創建人員" />
+                <ScalarProperty Name="合約編號" ColumnName="合約編號" />
+                <ScalarProperty Name="客戶名稱" ColumnName="客戶名稱" />
+                <ScalarProperty Name="客戶編號" ColumnName="客戶編號" />
+                <ScalarProperty Name="單號" ColumnName="單號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StockOutListPallets">
+            <EntityTypeMapping TypeName="TaiJinnModel.StockOutListPallet">
+              <MappingFragment StoreEntitySet="StockOutListPallet">
+                <ScalarProperty Name="全部棧板數量" ColumnName="全部棧板數量" />
+                <ScalarProperty Name="PDA掃描上傳" ColumnName="PDA掃描上傳" />
+                <ScalarProperty Name="出庫日期" ColumnName="出庫日期" />
+                <ScalarProperty Name="執行出庫人員" ColumnName="執行出庫人員" />
+                <ScalarProperty Name="派送日期" ColumnName="派送日期" />
+                <ScalarProperty Name="狀態" ColumnName="狀態" />
+                <ScalarProperty Name="說明" ColumnName="說明" />
+                <ScalarProperty Name="備註3" ColumnName="備註3" />
+                <ScalarProperty Name="備註2" ColumnName="備註2" />
+                <ScalarProperty Name="備註1" ColumnName="備註1" />
+                <ScalarProperty Name="管制碼" ColumnName="管制碼" />
+                <ScalarProperty Name="有效期限" ColumnName="有效期限" />
+                <ScalarProperty Name="收貨日期" ColumnName="收貨日期" />
+                <ScalarProperty Name="入庫日期" ColumnName="入庫日期" />
+                <ScalarProperty Name="合約明細名稱" ColumnName="合約明細名稱" />
+                <ScalarProperty Name="合約編號" ColumnName="合約編號" />
+                <ScalarProperty Name="客戶名稱" ColumnName="客戶名稱" />
+                <ScalarProperty Name="客戶編號" ColumnName="客戶編號" />
+                <ScalarProperty Name="租賃棧板" ColumnName="租賃棧板" />
+                <ScalarProperty Name="棧板類型" ColumnName="棧板類型" />
+                <ScalarProperty Name="板數" ColumnName="板數" />
+                <ScalarProperty Name="數量" ColumnName="數量" />
+                <ScalarProperty Name="規格" ColumnName="規格" />
+                <ScalarProperty Name="單位" ColumnName="單位" />
+                <ScalarProperty Name="位置" ColumnName="位置" />
+                <ScalarProperty Name="物料品名" ColumnName="物料品名" />
+                <ScalarProperty Name="物料編號" ColumnName="物料編號" />
+                <ScalarProperty Name="入庫編號" ColumnName="入庫編號" />
+                <ScalarProperty Name="出庫編號" ColumnName="出庫編號" />
+                <ScalarProperty Name="次序號" ColumnName="次序號" />
+                <ScalarProperty Name="序號" ColumnName="序號" />
+                <ScalarProperty Name="單號" ColumnName="單號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="StockOutListPalletHistories">
+            <EntityTypeMapping TypeName="TaiJinnModel.StockOutListPalletHistory">
+              <MappingFragment StoreEntitySet="StockOutListPalletHistory">
+                <ScalarProperty Name="全部棧板數量" ColumnName="全部棧板數量" />
+                <ScalarProperty Name="PDA掃描上傳" ColumnName="PDA掃描上傳" />
+                <ScalarProperty Name="出庫日期" ColumnName="出庫日期" />
+                <ScalarProperty Name="執行出庫人員" ColumnName="執行出庫人員" />
+                <ScalarProperty Name="派送日期" ColumnName="派送日期" />
+                <ScalarProperty Name="狀態" ColumnName="狀態" />
+                <ScalarProperty Name="說明" ColumnName="說明" />
+                <ScalarProperty Name="備註3" ColumnName="備註3" />
+                <ScalarProperty Name="備註2" ColumnName="備註2" />
+                <ScalarProperty Name="備註1" ColumnName="備註1" />
+                <ScalarProperty Name="管制碼" ColumnName="管制碼" />
+                <ScalarProperty Name="有效期限" ColumnName="有效期限" />
+                <ScalarProperty Name="收貨日期" ColumnName="收貨日期" />
+                <ScalarProperty Name="入庫日期" ColumnName="入庫日期" />
+                <ScalarProperty Name="合約明細名稱" ColumnName="合約明細名稱" />
+                <ScalarProperty Name="合約編號" ColumnName="合約編號" />
+                <ScalarProperty Name="客戶名稱" ColumnName="客戶名稱" />
+                <ScalarProperty Name="客戶編號" ColumnName="客戶編號" />
+                <ScalarProperty Name="租賃棧板" ColumnName="租賃棧板" />
+                <ScalarProperty Name="棧板類型" ColumnName="棧板類型" />
+                <ScalarProperty Name="板數" ColumnName="板數" />
+                <ScalarProperty Name="數量" ColumnName="數量" />
+                <ScalarProperty Name="規格" ColumnName="規格" />
+                <ScalarProperty Name="單位" ColumnName="單位" />
+                <ScalarProperty Name="位置" ColumnName="位置" />
+                <ScalarProperty Name="物料品名" ColumnName="物料品名" />
+                <ScalarProperty Name="物料編號" ColumnName="物料編號" />
+                <ScalarProperty Name="入庫編號" ColumnName="入庫編號" />
+                <ScalarProperty Name="出庫編號" ColumnName="出庫編號" />
+                <ScalarProperty Name="次序號" ColumnName="次序號" />
+                <ScalarProperty Name="序號" ColumnName="序號" />
+                <ScalarProperty Name="單號" ColumnName="單號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Materials">
+            <EntityTypeMapping TypeName="TaiJinnModel.Material">
+              <MappingFragment StoreEntitySet="Material">
+                <ScalarProperty Name="租賃棧板" ColumnName="租賃棧板" />
+                <ScalarProperty Name="管制碼" ColumnName="管制碼" />
+                <ScalarProperty Name="備註2" ColumnName="備註2" />
+                <ScalarProperty Name="備註1" ColumnName="備註1" />
+                <ScalarProperty Name="說明" ColumnName="說明" />
+                <ScalarProperty Name="到期通知" ColumnName="到期通知" />
+                <ScalarProperty Name="有效期限" ColumnName="有效期限" />
+                <ScalarProperty Name="製造日期" ColumnName="製造日期" />
+                <ScalarProperty Name="入庫日期" ColumnName="入庫日期" />
+                <ScalarProperty Name="收貨日期" ColumnName="收貨日期" />
+                <ScalarProperty Name="規格" ColumnName="規格" />
+                <ScalarProperty Name="單位" ColumnName="單位" />
+                <ScalarProperty Name="總重" ColumnName="總重" />
+                <ScalarProperty Name="數量" ColumnName="數量" />
+                <ScalarProperty Name="廠商名稱" ColumnName="廠商名稱" />
+                <ScalarProperty Name="廠商編號" ColumnName="廠商編號" />
+                <ScalarProperty Name="客戶名稱" ColumnName="客戶名稱" />
+                <ScalarProperty Name="客戶編號" ColumnName="客戶編號" />
+                <ScalarProperty Name="位置" ColumnName="位置" />
+                <ScalarProperty Name="棧板類型" ColumnName="棧板類型" />
+                <ScalarProperty Name="合約明細名稱" ColumnName="合約明細名稱" />
+                <ScalarProperty Name="合約編號" ColumnName="合約編號" />
+                <ScalarProperty Name="物料品名" ColumnName="物料品名" />
+                <ScalarProperty Name="物料編號" ColumnName="物料編號" />
+                <ScalarProperty Name="入庫編號" ColumnName="入庫編號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="無" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

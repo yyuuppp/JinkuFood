@@ -1,0 +1,88 @@
+﻿<UserControl x:Class="VisualStudioDocking.UserControls.新建出庫單.UC_00建立出庫單A2"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:VisualStudioDocking.UserControls.新建出庫單"
+             xmlns:新建出庫單="clr-namespace:VisualStudioDocking.UserControls.新建出庫單"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <ScrollViewer>
+        <StackPanel Orientation="Vertical">
+
+
+            <新建出庫單:UC_00建立出庫單A_欄位出庫單 x:Name="my欄位出庫單"
+                                 StockOutList="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type UserControl},AncestorLevel=1},
+            Path=StockOutList,Mode=TwoWay}"/>
+
+            <StackPanel Orientation="Horizontal"
+                    Margin="2,2,2,0"
+                    Height="36"
+                    VerticalAlignment="Top"
+                    Background="AliceBlue"
+                    d:LayoutOverrides="LeftMargin, RightMargin, TopMargin, BottomMargin">
+
+                 
+                <Button Content="增加物料"
+                    FontSize="12"
+                    Margin="5,0,5,0"
+                    Padding="7"
+                    Background="#4da7e3"
+                    Command="{Binding AddMaterialCommand}">
+                </Button>
+            </StackPanel>
+
+
+            <新建出庫單:UC_00建立出庫單A_欄位物料 x:Name="my欄位物料"
+                                ChosenList="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}, AncestorLevel=1 },Path=SelectedStockInList, Mode=TwoWay}"
+                                    
+                                    StockOutListSingleMaterialPalletData="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}, AncestorLevel=1 },Path=StockOutListSingleMaterialPalletData, Mode=TwoWay}"
+                                    
+                                    StockOutList="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}, AncestorLevel=1 },Path=StockOutList, Mode=TwoWay}"
+                                    SelectedMaterial="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}, AncestorLevel=1 },Path=SelectedStockOutListMaterial, Mode=TwoWay}"
+                                StockOutListPalletData="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}, AncestorLevel=1 },Path=StockOutListPalletData, Mode=TwoWay}" />
+
+
+
+            <新建出庫單:UC_00建立出庫單A_欄位棧板 x:Name="my欄位棧板"
+                                ChosenList="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}, AncestorLevel=1 },Path=SelectedStockInList, Mode=TwoWay}"
+                                    
+                                StockOutListSingleMaterialPalletData="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}, AncestorLevel=1 },Path=StockOutListSingleMaterialPalletData, Mode=TwoWay}"
+                                    
+                                 StockOutList="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}, AncestorLevel=1 },Path=StockOutList, Mode=TwoWay}"
+                                    
+                                SelectedMaterial="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}, AncestorLevel=1 },Path=SelectedStockOutListMaterial, Mode=TwoWay}"
+                                
+                                StockOutListPalletData="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}, AncestorLevel=1 },Path=StockOutListPalletData, Mode=TwoWay}"/>
+
+
+
+            <StackPanel Orientation="Horizontal"
+                    Margin="2,2,2,0"
+                    Height="36"
+                    VerticalAlignment="Top"
+                    Background="AliceBlue"
+                    d:LayoutOverrides="LeftMargin, RightMargin, TopMargin, BottomMargin">
+
+                <Button x:Name="btnAddList"
+                        Content="建立出庫單"
+                        Command="{Binding AddListCommand}"
+                        FontSize="12"
+                        Margin="5,0,5,0"
+                        Padding="7"
+                        Background="#4da7e3" />
+
+                <Button x:Name="btnCancelList"
+                    Content="取消出庫單"
+                    Visibility="{Binding CancelButtonVisibility}"
+                    Command="{Binding CancelListCommand}"
+                    FontSize="12"
+                    Margin="5,0,5,0"
+                    Padding="7"
+                    Background="#4da7e3" />
+
+
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

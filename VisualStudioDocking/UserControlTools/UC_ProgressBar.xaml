@@ -1,0 +1,125 @@
+﻿<UserControl x:Class="VisualStudioDocking.UserControlTools.UC_ProgressBar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:VisualStudioDocking.UserControlTools"
+             xmlns:pbmodel="clr-namespace:VisualStudioDocking.PBModel"             
+             mc:Ignorable="d" 
+             d:DesignHeight="150" d:DesignWidth="350"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             Loaded="UserControl_Loaded"
+             TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+             TextElement.FontWeight="Regular"
+             TextElement.FontSize="13"
+             TextOptions.TextFormattingMode="Ideal"
+             TextOptions.TextRenderingMode="Auto"
+             Background="{DynamicResource MaterialDesignPaper}"
+             FontFamily="{DynamicResource MaterialDesignFont}">
+     
+    <UserControl.Resources>
+        <pbmodel:ProgressBarViewModel x:Key="PBVM"  />
+    </UserControl.Resources>
+    <Grid>
+        <StackPanel>
+            <Label Content="{Binding Path=ProcessName}"
+                   DataContext="{StaticResource ResourceKey=PBVM}"
+                   HorizontalAlignment="Stretch"
+                   HorizontalContentAlignment="Center"
+                   Name="labelProcessName"
+                   VerticalAlignment="Center"
+                   FontSize="30" />
+            <Label Content="{Binding Path=Value}"
+                   DataContext="{StaticResource ResourceKey=PBVM}"
+                   HorizontalAlignment="Stretch"
+                   HorizontalContentAlignment="Center"
+                   Name="labelNumberCounter"
+                   VerticalAlignment="Center"
+                   FontSize="30" />
+            <ProgressBar Margin="0,3,0,3"
+                         Height="20"
+                         Name="progressBar"
+                         Value="{Binding Path=Value}"
+                         DataContext="{StaticResource ResourceKey=PBVM}"
+                         Minimum="{Binding Min}"
+                         Maximum="{Binding Max}" />
+
+            <StackPanel Orientation="Horizontal">
+                <TextBox Width="250"
+                         DataContext="{StaticResource ResourceKey=PBVM}"
+                         Style="{StaticResource CustTextBox}"
+                         Text="{Binding FileName}"></TextBox>
+                
+                <Button Command="{Binding Path=SelectFile}"
+                        Content="選擇檔案"
+                        DataContext="{StaticResource PBVM}"
+                        Height="23"
+                        IsEnabled="{Binding Path=IsNotInProgress}"
+                        Name="btn選擇檔案"
+                        Width="Auto" />
+
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                <Button 
+                        
+                        Command="{Binding CloseCommand}"
+                        CommandParameter="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}"
+                        
+                        Content="取消"
+                        DataContext="{StaticResource PBVM}"
+                        Height="23"
+                        Margin="10,10,10,10"
+                        IsEnabled="{Binding Path=IsNotInProgress}"
+                        Name="btn取消"
+                        Width="Auto" />
+                <!--Command="{Binding Path=CloseWindowCommand}"  
+                Click="CloseMainWindow"
+                        CommandParameter="{Binding ElementName=ProgressBarWindow}"-->
+                <Button Command="{Binding Path=UploadCmd}"
+                        Content="上傳"
+                        DataContext="{StaticResource PBVM}"
+                        Height="23"
+                        Margin="10,10,10,10"
+                        IsEnabled="{Binding Path=IsNotInProgress}"
+                        Name="btn上傳"
+                        Width="Auto" />
+            </StackPanel>
+
+            <!--<Button Command="{Binding Path=IncrementBy1}"
+                    Content="Manual Count"
+                    DataContext="{StaticResource PBVM}"
+                    Height="23"
+                    IsEnabled="{Binding Path=IsNotInProgress}"
+                    Name="button1"
+                    Width="Auto" />
+            <Button Margin="0,3,0,3"
+                    IsEnabled="{Binding Path=IsNotInProgress}"
+                    Command="{Binding Path=IncrementAsForegroundProcess}"
+                    DataContext="{StaticResource ResourceKey=PBVM}"
+                    Content="Count to 10 as a foreground process"
+                    HorizontalAlignment="Stretch"
+                    Height="23"
+                    Name="buttonForeground"
+                    VerticalAlignment="Top"
+                    Width="Auto" />
+            <Button Margin="0,3,0,3"
+                    IsEnabled="{Binding Path=IsNotInProgress}"
+                    Command="{Binding Path=IncrementAsBackgroundProcess}"
+                    DataContext="{StaticResource ResourceKey=PBVM}"
+                    Content="Count to 10 as a background process"
+                    HorizontalAlignment="Stretch"
+                    Height="23"
+                    Name="buttonBackground"
+                    VerticalAlignment="Top"
+                    Width="Auto" />
+            <Button Command="{Binding Path=ResetCounter}"
+                    Content="Reset"
+                    DataContext="{StaticResource PBVM}"
+                    Height="23"
+                    IsEnabled="{Binding Path=IsNotInProgress}"
+                    Name="buttonReset"
+                    Width="Auto" />-->
+        </StackPanel>
+    </Grid>
+</UserControl>

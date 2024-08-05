@@ -1,0 +1,136 @@
+﻿<UserControl x:Class="VisualStudioDocking.UserControls.UC_01設定_資料庫設定"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:VisualStudioDocking="clr-namespace:VisualStudioDocking"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:VisualStudioDocking.UserControls"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+             TextElement.FontWeight="Regular"
+             TextElement.FontSize="13"
+             TextOptions.TextFormattingMode="Ideal"
+             TextOptions.TextRenderingMode="Auto"
+             Background="{DynamicResource MaterialDesignPaper}"
+             FontFamily="{DynamicResource MaterialDesignFont}">
+    <UserControl.Resources>
+        <RoutedUICommand x:Key="AddCommand"
+                         Text="Add" />
+        <RoutedUICommand x:Key="SearchCommand"
+                         Text="Search" />
+        <RoutedUICommand x:Key="UploadFileCommand"
+                         Text="UploadFile" />
+    </UserControl.Resources>
+    <UserControl.CommandBindings>
+        <CommandBinding Command="{StaticResource AddCommand}"
+                         Executed="AddCommandHandler"/>
+        
+        <CommandBinding Command="{StaticResource UploadFileCommand}"
+                        Executed="UploadFileCommandHandler" />
+
+        <CommandBinding Command="{StaticResource SearchCommand}"
+                        Executed="SearchCommandHandler" />
+ 
+    </UserControl.CommandBindings>
+    <Grid x:Name="grid1"
+               Background="AntiqueWhite"              
+               HorizontalAlignment="left" VerticalAlignment="top">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="100" />
+            <ColumnDefinition Width="150" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Label Grid.Column="0"
+                       Content="資料庫IP:"
+                       Style="{StaticResource CustLabel}"
+                       Grid.Row="0" />
+
+        <TextBox x:Name="資料庫IPTextBox"
+                         Style="{StaticResource CustTextBox}"
+                         Grid.Column="1"
+                         Grid.Row="0"
+                         Text="{Binding 資料庫IP, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}" />
+        <Label Grid.Column="0"
+                       Content="資料庫埠口:"
+                       Style="{StaticResource CustLabel}"
+                       Grid.Row="1" />
+        <TextBox x:Name="資料庫埠口TextBox"
+                         Style="{StaticResource CustTextBox}"
+                         Grid.Column="1"
+                         Grid.Row="1"
+                         Text="{Binding 資料庫埠口, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}" />
+
+        <Label Grid.Column="0"
+               Content="印表機IP:"
+               Style="{StaticResource CustLabel}"
+               Grid.Row="2" />
+
+        <TextBox x:Name="印表機IPTextBox"
+                 Style="{StaticResource CustTextBox}"
+                 Grid.Column="1"
+                 Grid.Row="2"
+                 Text="{Binding 印表機IP, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}" />
+        
+        <Label Grid.Column="0"
+               Content="印表機埠口:"
+               Style="{StaticResource CustLabel}"
+               Grid.Row="3" />
+        <TextBox x:Name="印表機埠口TextBox"
+                 Style="{StaticResource CustTextBox}"
+                 Grid.Column="1"
+                 Grid.Row="3"
+                 Text="{Binding 印表機埠口, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}" />
+
+        <Label Grid.Column="0"
+               Content="印表機USB接口"
+               Style="{StaticResource CustLabel}"
+               Grid.Row="4" />
+        <CheckBox Content=""  Grid.Column="1" Grid.Row="4" Name="usb印表機"
+                  IsChecked = "{Binding 印表機USB, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}" />
+
+        <Label Grid.Column="0"
+               Content="上傳格式檔案:"
+               Style="{StaticResource CustLabel}"
+               Grid.Row="5" />
+
+        <Button  Grid.Row="5"
+                 Grid.Column="1"
+                 Width="100"
+                 Content="選擇檔案"
+                 Margin="0,5,0,5"
+                 Command="{StaticResource UploadFileCommand}" /> 
+        
+        <StackPanel Orientation="Horizontal"
+                            Grid.ColumnSpan="2"
+                            HorizontalAlignment="Center"
+                            Grid.Row="6">
+            <Button Content="搜尋印表機"
+                            FontSize="12"
+                            Command="{StaticResource SearchCommand}"
+                            Margin="15,10,15,0"
+                            Padding="10,10,10,10"
+                            Background="#FF4362C2"></Button>
+            <Button Content="確認"
+                            FontSize="12"                            
+                            Command="{StaticResource AddCommand}"
+                            Margin="15,10,15,0"
+                            Padding="10,10,10,10"
+                            Background="#FF4362C2"
+                     >
+            </Button>
+        </StackPanel>
+
+    </Grid>
+
+
+</UserControl>

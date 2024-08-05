@@ -1,0 +1,42 @@
+﻿<UserControl x:Class="VisualStudioDocking.UserControls.UC_01設定_儲位管理_新增儲位"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:VisualStudioDocking.UserControls"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d"
+             d:DesignHeight="150"
+             d:DesignWidth="250"
+             TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+             TextElement.FontWeight="Regular"
+             TextElement.FontSize="13"
+             TextOptions.TextFormattingMode="Ideal"
+             TextOptions.TextRenderingMode="Auto"
+             Background="{DynamicResource MaterialDesignPaper}"
+             FontFamily="{DynamicResource MaterialDesignFont}">
+    <Grid Background="AntiqueWhite">
+        <StackPanel Orientation="Vertical">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="20">
+                <Label Content="輸入儲位"
+                       Style="{StaticResource CustLabel}"></Label>
+                <TextBox x:Name="txt儲位"
+                         Style="{StaticResource CustTextBox}"
+                         Text="" Width="100"></TextBox>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Margin="10,10,10,10"
+                        Name="btn取消"
+                        Click="btn取消_Click"
+                        Background="#FF4362C2">取消</Button>
+
+                <Button Margin="10,10,10,10"
+                        Name="btn確認"
+                        Click="btn確認_Click"
+                        Background="#FF4362C2">確認</Button>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+
+</UserControl>

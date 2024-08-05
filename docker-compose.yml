@@ -1,0 +1,15 @@
+version: '3.4'
+
+services:
+  tjwebapp:
+    image: ${DOCKER_REGISTRY-}tjwebapp
+    build:
+      context: .
+      dockerfile: TJWebApp/Dockerfile
+
+  webapp0615:
+    image: ${DOCKER_REGISTRY-}webapp0615
+    build:
+      context: .
+      dockerfile: WebApp0615/Dockerfile
+

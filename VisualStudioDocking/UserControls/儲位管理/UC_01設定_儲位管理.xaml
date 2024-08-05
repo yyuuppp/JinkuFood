@@ -1,0 +1,166 @@
+﻿<UserControl x:Class="VisualStudioDocking.UserControls.UC_01設定_儲位管理"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:VisualStudioDocking.UserControls"
+             xmlns:VisualStudioDocking="clr-namespace:VisualStudioDocking"
+             xmlns:telerik="http://schemas.telerik.com/2008/xaml/presentation"
+             xmlns:converter="clr-namespace:VisualStudioDocking.Converters"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d"
+             d:DesignHeight="450"
+             d:DesignWidth="800"
+             TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+             TextElement.FontWeight="Regular"
+             TextElement.FontSize="13"
+             TextOptions.TextFormattingMode="Ideal"
+             TextOptions.TextRenderingMode="Auto"
+             Background="{DynamicResource MaterialDesignPaper}"
+             FontFamily="{DynamicResource MaterialDesignFont}">
+    <UserControl.Resources>
+
+        <CollectionViewSource x:Key="locViewSource"
+                              d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:Loc}}" />
+
+        <RoutedUICommand x:Key="DeleteCommand"
+                         Text="Delete" />
+
+        <RoutedUICommand x:Key="AddCommand"
+                         Text="Add" />
+        <RoutedUICommand x:Key="AddFromFileCommand"
+                         Text="AddFromFile" />
+
+    </UserControl.Resources>
+
+    <UserControl.CommandBindings>
+        <CommandBinding Command="{StaticResource DeleteCommand}"
+                        Executed="DeleteCommandHandler" />
+
+        <CommandBinding Command="{StaticResource AddCommand}"
+                        Executed="AddCommandHandler" />
+
+        <CommandBinding Command="{StaticResource AddFromFileCommand}"
+                        Executed="AddFromFileCommandHandler" />
+    </UserControl.CommandBindings>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition  Height="40"/>
+            <RowDefinition  Height="160" />
+            <RowDefinition  Height="160" />
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal"
+                    Margin="2,2,2,0"
+                    Height="36"
+                    Grid.Row="0"
+                    VerticalAlignment="Top"
+                    Background="Gainsboro"
+                    d:LayoutOverrides="LeftMargin, RightMargin, TopMargin, BottomMargin">
+
+            <Button x:Name="btnAdd"
+                    Content="新增儲位"
+                    Command="{StaticResource AddCommand}"
+                    FontSize="12"
+                    Margin="5,0,5,0"
+                    Padding="7"
+                    Background="#4da7e3" />
+
+            <Button x:Name="btnDelte"
+                    Content="刪除儲位"
+                    
+                    Command="{StaticResource DeleteCommand}"
+                    FontSize="12"
+                    Margin="5,0,5,0"
+                    Padding="7"
+                    Background="#4da7e3" />
+
+            <Button x:Name="btnAddFromFile"
+                    Content="檔案導入"
+                    Command="{StaticResource AddFromFileCommand}"
+                    FontSize="12"
+                    Margin="5,0,5,0"
+                    Padding="7"
+                    Background="#FF4362C2" />
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            
+            <Label> hello </Label>
+            <telerik:RadGridView ItemsSource="{Binding View2}" />
+            <telerik:RadDataPager Source="{Binding View2}" Grid.Row="1" />
+        
+        </Grid>
+        
+        <ScrollViewer HorizontalScrollBarVisibility="Visible"
+                      VerticalScrollBarVisibility="Visible"
+                      Grid.Row="2">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Border Background="AliceBlue"  BorderThickness="2" BorderBrush="Aquamarine"  Grid.Row="0">
+                    <telerik:RadGridView ItemsSource="{Binding View2}"  Grid.Row="0"/>
+                </Border>
+               
+                <telerik:RadDataPager Source="{Binding View2}" Grid.Row="1" Style="{x:Null}" />
+
+
+                <!--<telerik:RadGridView   x:Name="grid"
+                                     ColumnWidth="Auto"
+                                     ItemsSource="{Binding View}"
+                                     SelectedItem="{Binding SelectedOne}"/>
+
+                <telerik:RadDataPager Source="{Binding View}"
+                       Grid.Row="1"
+                       ItemCount="{Binding ItemCount, Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged }"
+                       PageIndex="{Binding PageIndex, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                       PageSize="{Binding PageSize, Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}"
+                      />-->
+                
+                <!--<telerik:RadGridView x:Name="grid"
+                                     ColumnWidth="Auto"
+                                     ItemsSource="{Binding View}"
+                                     SelectedItem="{Binding SelectedOne}"/>
+
+
+                <telerik:RadDataPager Source="{Binding View}"
+                                      Grid.Row="1"
+                                      ItemCount="{Binding ItemCount, Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged }"
+                                      PageIndex="{Binding PageIndex, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                      PageSize="{Binding PageSize, Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}"
+                                     />-->
+
+            </Grid>
+            <!--<DataGrid x:Name="locDataGrid"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="false"
+                      EnableRowVirtualization="True"
+                      SelectionMode="Extended"
+                      SelectionUnit="FullRow"
+                      Margin="5,5,5,5"
+                      IsReadOnly="true"
+                      SelectedItem="{Binding  Path=SelectedOne, Mode=OneWayToSource}"
+                      ItemsSource="{Binding Source={StaticResource locViewSource}}"
+                      RowDetailsVisibilityMode="VisibleWhenSelected">
+                <DataGrid.Columns>
+
+                    <DataGridTextColumn Binding="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, 
+                        Converter={converter:RowToIndexConverter}}" />
+
+                    <DataGridTextColumn x:Name="位置Column"
+                                        Binding="{Binding 位置}"
+                                        Header="位置"
+                                        Width="Auto" />
+
+                </DataGrid.Columns>
+            </DataGrid>-->
+
+        </ScrollViewer>
+    </Grid>
+</UserControl>

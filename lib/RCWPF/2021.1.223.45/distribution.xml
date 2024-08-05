@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<Distribution xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Version>2021.1.223.45</Version>
+  <Trial>false</Trial>
+  <Dependencies>
+    <Project>d7904699-3536-41db-9ce9-7ca8175449ea</Project>
+    <Project>2b5e1d2b-7b99-4be8-8931-7eaaf4f1676c</Project>
+    <Project>7b7822d4-b02f-4e3c-9fcf-e1287f968064</Project>
+  </Dependencies>
+  <NoXaml>false</NoXaml>
+</Distribution>

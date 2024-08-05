@@ -1,0 +1,151 @@
+﻿<UserControl x:Class="VisualStudioDocking.UserControls.儲位管理.UC_01設定_儲位管理_New"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:VisualStudioDocking.UserControls.儲位管理"
+             xmlns:VisualStudioDocking="clr-namespace:VisualStudioDocking"
+           
+             xmlns:other="clr-namespace:VisualStudioDocking;assembly=FilterDataGrid"
+             xmlns:model="clr-namespace:VisualStudioDocking.Model" 
+             xmlns:converter="clr-namespace:VisualStudioDocking.Converters"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+             TextElement.FontWeight="Regular"
+             TextElement.FontSize="13"
+             TextOptions.TextFormattingMode="Ideal"
+             TextOptions.TextRenderingMode="Auto"
+             Background="{DynamicResource MaterialDesignPaper}"
+             FontFamily="{DynamicResource MaterialDesignFont}"
+              >
+    <UserControl.Resources>
+
+        <CollectionViewSource x:Key="locViewSource"
+                           d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:Loc}}" />
+
+        <RoutedUICommand x:Key="DeleteCommand"
+                      Text="Delete" />
+
+        <RoutedUICommand x:Key="AddCommand"
+                      Text="Add" />
+        <RoutedUICommand x:Key="AddFromFileCommand"
+                      Text="AddFromFile" />
+
+
+    </UserControl.Resources>
+
+    <UserControl.CommandBindings>
+        <CommandBinding Command="{StaticResource DeleteCommand}"
+                     Executed="DeleteCommandHandler" />
+
+        <CommandBinding Command="{StaticResource AddCommand}"
+                     Executed="AddCommandHandler" />
+
+        <CommandBinding Command="{StaticResource AddFromFileCommand}"
+                     Executed="AddFromFileCommandHandler" />
+    </UserControl.CommandBindings>
+
+    <Grid  >
+        <Grid.RowDefinitions>
+            <RowDefinition  Height="40"/>
+            <RowDefinition  Height="*" />
+            <RowDefinition  Height="35" />
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal"
+            Margin="2,2,2,0"
+            Height="36"
+            Grid.Row="0"
+            VerticalAlignment="Top"
+            Background="Gainsboro"
+            d:LayoutOverrides="LeftMargin, RightMargin, TopMargin, BottomMargin">
+
+            <Button x:Name="btnAdd"
+            Content="新增儲位"
+            Command="{StaticResource AddCommand}"
+            FontSize="12"
+            Margin="5,0,5,0"
+            Padding="7"
+            Background="#4da7e3" />
+
+            <Button x:Name="btnDelte"
+            Content="刪除儲位"
+            
+            Command="{StaticResource DeleteCommand}"
+            FontSize="12"
+            Margin="5,0,5,0"
+            Padding="7"
+            Background="#4da7e3" />
+
+            <Button x:Name="btnAddFromFile"
+            Content="檔案導入"
+            Command="{StaticResource AddFromFileCommand}"
+            FontSize="12"
+            Margin="5,0,5,0"
+            Padding="7"
+            Background="#FF4362C2" />
+        </StackPanel>
+
+        <other:FilterDataGrid
+        x:Name="FilterDataGrid"
+        Grid.Row="1"
+        Margin="10,0,0,2"
+        AlternatingRowBackground="WhiteSmoke"
+        AlternationCount="2"
+        AutoGenerateColumns="False"
+        Background="Transparent"
+        CanUserAddRows="False"
+        ColumnWidth="*"
+        DateFormatString="d"
+        FilterLanguage="English"
+        HorizontalGridLinesBrush="LightGray"
+        IsReadOnly="True"
+        SelectedItem="{Binding Path=SelectedLoc, Mode=OneWayToSource}"
+        ItemsSource="{Binding Source={StaticResource locViewSource}}"   
+            
+        LoadingRow="DataGrid_LoadingRow"
+        RowHeaderWidth="40"
+        ShowElapsedTime="True"
+        ShowStatusBar="True"
+        VerticalGridLinesBrush="LightGray"
+        VerticalScrollBarVisibility="Visible"
+        VirtualizingStackPanel.IsVirtualizing="True">
+            <other:FilterDataGrid.Columns>
+
+                <other:DataGridTextColumn
+                Binding="{Binding 位置}"
+                Header="位置"
+                IsColumnFiltered="True" />
+ 
+            </other:FilterDataGrid.Columns>
+        </other:FilterDataGrid>
+
+        <!--<DataGrid x:Name="locDataGrid" 
+                    model:DataGridBehavior.DisplayRowNumber="True"
+                    HeadersVisibility="All"
+                    AutoGenerateColumns="False"
+                    CanUserAddRows="false"
+                    RowDetailsVisibilityMode="VisibleWhenSelected"
+                    SelectionMode="Extended"
+                    SelectionUnit="FullRow"
+                    Margin="5,5,5,5"
+                    IsReadOnly="true"
+                    SelectedItem="{Binding Path=SelectedLoc, Mode=OneWayToSource}"
+                    ItemsSource="{Binding Source={StaticResource locViewSource}}"  
+                     VerticalScrollBarVisibility="Visible"
+                  Grid.Row="2">
+            <DataGrid.Columns>
+                <DataGridTextColumn x:Name="位置Column" Binding="{Binding 位置}" Header="位置" Width="Auto"/>
+            </DataGrid.Columns>
+        </DataGrid>-->
+
+        <StackPanel Visibility="Collapsed" Grid.Row="2"  Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Height="23" HorizontalAlignment="Left"  Name="btnFirst"  Width="40" Content="&lt;&lt;" Click="btnFirst_Click" Opacity="0.75" Style="{x:Null}"/>
+            <Button Height="23"   Name="btnPrev" Width="40" Click="btnPrev_Click" Opacity="0.75" Content="&lt;" Style="{x:Null}"/>
+            <Label x:Name="lblpageInformation" HorizontalContentAlignment="Center" HorizontalAlignment="Left" Height="30" Width="100" VerticalContentAlignment="Center" Style="{x:Null}" />
+            <Button Height="23" HorizontalAlignment="Right" Name="btnNext"   Width="40" Content="&gt;" Click="btnNext_Click" Opacity="0.75" Style="{x:Null}"/>
+            <Button Height="23" HorizontalAlignment="Right"   Width="40" Name="btnLast" Click="btnLast_Click" Opacity="0.75" Content="&gt;&gt;" Style="{x:Null}"/>
+            <ComboBox x:Name="cbNumberOfRecords" HorizontalAlignment="Left"   Width="120"  SelectedIndex="0" SelectionChanged="cbNumberOfRecords_SelectionChanged" Opacity="0.75"  />
+        </StackPanel> 
+    </Grid>
+</UserControl>

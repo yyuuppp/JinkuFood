@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="aff2a6a15af94854b798545e62d92375" Name="Diagram1" ZoomLevel="49">
+        <EntityTypeShape EntityType="TaiJinnModel.C_Child" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.ChgLocList" Width="1.5" PointX="2.75" PointY="0.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.ChgLocListHistory" Width="1.5" PointX="4.75" PointY="0.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.ContractGood" Width="1.5" PointX="6.75" PointY="0.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.ContractList" Width="1.5" PointX="0.75" PointY="6.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.ContractListDetail" Width="1.5" PointX="2.75" PointY="6.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.Customer" Width="1.5" PointX="6.75" PointY="3.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.Document" Width="1.5" PointX="4.75" PointY="7.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.Employee" Width="1.5" PointX="6.75" PointY="7.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.employee_child" Width="1.5" PointX="8.75" PointY="0.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.EmployeeGroup" Width="1.5" PointX="8.75" PointY="3.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.Loc" Width="1.5" PointX="8.75" PointY="9.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.LogMessage" Width="1.5" PointX="10.75" PointY="0.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.MappingListCombination" Width="1.5" PointX="2.75" PointY="10.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.MaterialChangeLog" Width="1.5" PointX="4.75" PointY="10.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.MaterialInfo" Width="1.5" PointX="10.75" PointY="10.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.PalletQuantity" Width="1.5" PointX="12.75" PointY="0.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.PalletRentContract" Width="1.5" PointX="12.75" PointY="3.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.SerialNo" Width="1.5" PointX="6.75" PointY="12.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.SeriesName" Width="1.5" PointX="12.75" PointY="7.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.StockInListHistory" Width="1.5" PointX="0.75" PointY="13.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.StockInListMaterial" Width="1.5" PointX="14.75" PointY="0.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.StockInListMaterialHistory" Width="1.5" PointX="2.75" PointY="14.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.StockInListPallet" Width="1.5" PointX="14.75" PointY="5.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.StockInListPalletHistory" Width="1.5" PointX="12.75" PointY="14.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.StockOutList" Width="1.5" PointX="14.75" PointY="13.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.StockOutListHistory" Width="1.5" PointX="4.75" PointY="15.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.StockOutListMaterial" Width="1.5" PointX="6.75" PointY="15.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.StockOutListMaterialHistory" Width="1.5" PointX="8.75" PointY="15.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.Unit" Width="1.5" PointX="16.75" PointY="16.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.Vendor" Width="1.5" PointX="18.75" PointY="0.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.CompanyHistory" Width="1.5" PointX="18.75" PointY="3.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.EmployeeHistory" Width="1.5" PointX="18.75" PointY="6.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.InventoryList" Width="1.5" PointX="18.75" PointY="10.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.InventoryListHistory" Width="1.5" PointX="0.75" PointY="19.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.LocationTableLock" Width="1.5" PointX="2.75" PointY="19.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.StockInListChgLog" Width="1.5" PointX="4.75" PointY="19.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.StockOutListChgLog" Width="1.5" PointX="6.75" PointY="19.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.SystemStatu" Width="1.5" PointX="8.75" PointY="19.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.TableLock" Width="1.5" PointX="14.75" PointY="19.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.Tool" Width="1.5" PointX="16.75" PointY="19.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.ToolsHistory" Width="1.5" PointX="18.75" PointY="19.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.TrxInList" Width="1.5" PointX="20.75" PointY="0.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.TrxM2P" Width="1.5" PointX="20.75" PointY="4.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.TrxP2M" Width="1.5" PointX="20.75" PointY="8.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.StockInList" Width="1.5" PointX="9.375" PointY="21.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.StockOutListPallet" Width="1.5" PointX="21.375" PointY="12.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.StockOutListPalletHistory" Width="1.5" PointX="21.375" PointY="20.75" />
+        <EntityTypeShape EntityType="TaiJinnModel.Material" Width="1.5" PointX="11.375" PointY="22.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

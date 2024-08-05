@@ -1,0 +1,784 @@
+﻿using BespokeFusion;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data.Entity;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+using VisualStudioDocking.Model;
+using VisualStudioDocking.Model.SQLDB;
+
+namespace VisualStudioDocking.UserControls
+{
+    /// <summary>
+    /// UC_入庫作業.xaml 的互動邏輯
+    /// </summary>
+    public partial class UC_00入庫單狀態 : UserControl, INotifyPropertyChanged
+    {
+        TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
+
+        CollectionViewSource stockInListViewSource;
+        CollectionViewSource stockInListPalletViewSource;
+        CollectionViewSource stockInListMaterialViewSource;
+
+        private StockInList selectedList = new StockInList();
+        public StockInList SelectedList
+        {
+            get
+            {
+                return selectedList;
+            }
+            set
+            {
+                selectedList = value;
+                NotifyPropertyChanged("SelectedList");
+            }
+        }
+
+        private StockInListMaterial selectedMaterial = new StockInListMaterial();
+        public StockInListMaterial SelectedMaterial
+        {
+            get
+            {
+                return selectedMaterial;
+            }
+            set
+            {
+                selectedMaterial = value;
+                NotifyPropertyChanged("SelectedMaterial");
+            }
+        }
+
+        private StockInListPallet selectedPallet = new StockInListPallet();
+        public StockInListPallet SelectedPallet
+        {
+            get
+            {
+                return selectedPallet;
+            }
+            set
+            {
+                selectedPallet = value;
+                NotifyPropertyChanged("SelectedPallet");
+            }
+        }
+        public event PropertyChangedEventHandler PropertyChanged;
+        private void NotifyPropertyChanged([CallerMemberName] String propertyName = "")
+        {
+            if (PropertyChanged != null)
+            {
+                PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+            }
+        }
+
+        public UC_00入庫單狀態()
+        {
+            InitializeComponent();
+            stockInListMaterialViewSource = ((CollectionViewSource)(FindResource("stockInListMaterialViewSource")));
+            stockInListPalletViewSource = ((CollectionViewSource)(FindResource("stockInListPalletViewSource")));
+            stockInListViewSource = ((CollectionViewSource)(FindResource("stockInListViewSource")));
+            this.DataContext = this;
+            UpdateViewSource();
+
+
+        }
+        private void UpdateViewSource()
+        {
+            try
+            {
+                TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
+                db.StockInLists.Load();
+                stockInListViewSource.Source = db.StockInLists.Local.ToList();
+                StockInList list = db.StockInLists.Local.FirstOrDefault();
+                if (list != null)
+                {
+                    切換所選工單(list.單號);
+                    切換所選物料(list.單號, 1);
+                }
+                else
+                {
+                    stockInListMaterialViewSource.Source = null;
+                    stockInListPalletViewSource.Source = null;
+                }
+            }
+            catch (Exception ex)
+            {
+                MaterialMessageBox.ShowError(ex.Message);
+            }
+        }
+        private void UserControl_Loaded(object sender, object e)
+        {
+
+        }
+
+
+
+        private void ModifyCommandHandler(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (SelectedList != null && String.IsNullOrEmpty(SelectedList.單號) == false)
+            {
+                Uri iconUri = new Uri("pack://application:,,,/Images/icons/24.ico", UriKind.RelativeOrAbsolute);
+
+                Window window = new Window
+                {
+                    Icon = BitmapFrame.Create(iconUri),
+                    Title = "填寫入庫物料細項",
+                    Content = new UC_00建立入庫單(SelectedList.單號),
+                    SizeToContent = SizeToContent.WidthAndHeight,
+                    WindowStartupLocation = WindowStartupLocation.CenterScreen, //, ResizeMode= ResizeMode.NoResize   
+
+                };
+
+                bool result = (bool)window.ShowDialog();
+                if (result == true)
+                {
+                    UpdateViewSource();
+                }
+            }
+            else
+            {
+                MaterialMessageBox.ShowError(@"請選擇入庫單");
+
+            }
+        }
+
+        private void SendCommandHandler(object sender, ExecutedRoutedEventArgs e)
+        {
+            TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
+            StockInList CurrentList = db.StockInLists.Where(s => s.單號.Equals(SelectedList.單號)).FirstOrDefault();
+            if (SelectedList == null)
+            {
+                MaterialMessageBox.ShowError(@"尚未選擇欲派送PDA的入庫單");
+                return;
+            }
+            if (CurrentList == null)
+            {
+                MaterialMessageBox.ShowError("入庫單[" + SelectedList.單號 + "]已不存在, 請重新整理");
+                return;
+            }
+            if (!CurrentList.狀態.Equals(HelpFul_Enum.GetDescript(ORDER_STATUS.INITIAL)))
+            {
+                MaterialMessageBox.ShowError("狀態為[" + HelpFul_Enum.GetDescript(ORDER_STATUS.INITIAL) + "]才可派送!");
+                return;
+            }
+
+            // StockInList toDoList = db.StockInLists.Where(s => s.單號.Equals(SelectedList.單號)).FirstOrDefault();
+
+            List<StockInListPallet> toDoPallets = db.StockInListPallets.Where(s => s.單號.Equals(SelectedList.單號)).ToList();
+
+            Boolean finditfalse = false;
+            List<StockInListPallet> pallets = db.StockInListPallets.Where(s => s.單號.Equals(SelectedList.單號)).ToList();
+            foreach (StockInListPallet p in pallets)
+            {
+                if (!p.狀態.Equals(HelpFul_Enum.GetDescript(PROGRESS_STATUS.INITIAL)))
+                {
+                    finditfalse = true;
+                }
+            }
+
+            if (finditfalse)
+            {
+                MaterialMessageBox.Show("全部棧板狀態需為" + HelpFul_Enum.GetDescript(PROGRESS_STATUS.INITIAL) + "才可整單派送");
+                return;
+            }
+
+
+            CustomMaterialMessageBox msg = new CustomMaterialMessageBox
+            {
+                TxtMessage = { Text = "確定派送此入庫單[" + SelectedList.單號 + "]至PDA?" },
+                TxtTitle = { Text = "警告" },
+                BtnOk = { Content = "Yes" },
+                BtnCancel = { Content = "No" },
+
+            };
+
+            msg.Show();
+            MessageBoxResult results = msg.Result;
+
+
+            if (results == MessageBoxResult.OK)
+            {
+                Uri iconUri = new Uri("pack://application:,,,/Images/icons/24.ico", UriKind.RelativeOrAbsolute);
+
+                //StockInList toSend = db.StockInLists.Where(s => s.單號.Equals(SelectedList.單號)).FirstOrDefault();
+                //CurrentList.狀態 = HelpFul_Enum.GetDescript(ORDER_STATUS.SEND);
+
+                foreach (var p in pallets)
+                {
+                    p.狀態 = HelpFul_Enum.GetDescript(PROGRESS_STATUS.SEND_PDA);
+                }
+
+                db.SaveChanges();
+                UpdateViewSource();
+            }
+        }
+
+
+
+        private void CopyCommandHandler(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (SelectedList == null)
+            {
+                MaterialMessageBox.ShowError(@"尚未選擇欲複製的入庫單");
+                return;
+            }
+            else
+            {
+                CustomMaterialMessageBox msg = new CustomMaterialMessageBox
+                {
+                    TxtMessage = { Text = "確定複製此入庫單[\" + SelectedList.單號 + \"]?" },
+                    TxtTitle = { Text = "警告" },
+                    BtnOk = { Content = "Yes" },
+                    BtnCancel = { Content = "No" },
+                };
+
+                msg.Show();
+                MessageBoxResult results = msg.Result;
+                if (results == MessageBoxResult.OK)
+                {
+
+
+                    TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
+
+                    Uri iconUri = new Uri("pack://application:,,,/Images/icons/24.ico", UriKind.RelativeOrAbsolute);
+
+                    StockInList toCopy = db.StockInLists.Where(s => s.單號.Equals(SelectedList.單號)).FirstOrDefault();
+                    List<StockInListMaterial> toCopyMaterials = db.StockInListMaterials.Where(s => s.單號.Equals(SelectedList.單號)).ToList();
+                    List<StockInListPallet> toCopyPallets = db.StockInListPallets.Where(s => s.單號.Equals(SelectedList.單號)).ToList();
+
+                    StockInList k1 = new StockInList();
+                    MyClone.CloneDifferentClass(toCopy, k1);
+                    k1.單號 = EF.Get單號序號(單號種類.STKIN);
+                    db.StockInLists.Add(k1);
+
+                    foreach (StockInListMaterial m in toCopyMaterials)
+                    {
+                        StockInListMaterial k = new StockInListMaterial();
+                        MyClone.CloneDifferentClass(m, k);
+                        k.單號 = k1.單號;
+                        db.StockInListMaterials.Add(k);
+                    }
+
+                    foreach (StockInListPallet m in toCopyPallets)
+                    {
+                        StockInListPallet k = new StockInListPallet();
+                        MyClone.CloneDifferentClass(m, k);
+                        k.單號 = k1.單號;
+                        db.StockInListPallets.Add(k);
+                    }
+                    db.SaveChanges();
+                    UpdateViewSource();
+
+                }
+            }
+
+        }
+
+
+
+
+        //選取不同工單 
+        private void 切換所選工單(String 單號)
+        {
+            TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
+            //stockInListViewSource.Source = db.StockInListMaterials.Where(s => s.單號.Equals(單號)).ToList();
+
+            stockInListMaterialViewSource.Source = db.StockInListMaterials.Where(s => s.單號.Equals(單號)).ToList();
+
+            if (db.StockInListPallets.Where(s => s.單號.Equals(單號) && s.序號 == 1).Any())
+                stockInListPalletViewSource.Source = db.StockInListPallets.Where(s => s.單號.Equals(單號) && s.序號 == 1).ToList();
+            else
+                stockInListPalletViewSource.Source = null;
+        }
+
+        //選取不同物料 
+        private void 切換所選物料(String 單號, int 序號)
+        {
+            TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
+
+            if (db.StockInListPallets.Where(s => s.單號.Equals(單號) && s.序號 == 序號).Any())
+            {
+                stockInListPalletViewSource.Source = null;
+                stockInListPalletViewSource.Source = db.StockInListPallets.Where(s => s.單號.Equals(單號) && s.序號 == 序號).ToList();
+            }
+            else
+                stockInListPalletViewSource.Source = null;
+
+        }
+
+        private void gridMaterial_BeginningEdit(object sender, DataGridBeginningEditEventArgs e)
+        {
+
+        }
+        //選取不同工單 
+        private void gridListChangeCommandHandler(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (!(SelectedList is null))
+            {
+                String 單號 = SelectedList.單號;
+                切換所選工單(單號);
+
+            }
+
+        }
+        //選取不同物料 
+        private void gridMaterialChangeCommandHandler(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (!(SelectedMaterial is null))
+            {
+                String 單號 = SelectedMaterial.單號;
+                int 序號 = SelectedMaterial.序號;
+                切換所選物料(單號, 序號);
+            }
+
+        }
+
+        private void gridStockInLists_LoadingRow(object sender, DataGridRowEventArgs e)
+        {
+            // e.Row.Header = (e.Row.GetIndex()).ToString();
+        }
+
+        private void gridStockInLists_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+
+        }
+
+        private void CancelCommandHandler(object sender, ExecutedRoutedEventArgs e)
+        {
+            //[Description("已創建")]        可以取消           
+            //[Description("已派送")]        可以取消            
+            //[Description("部分已執行")]    不可取消           
+            //[Description("全部已執行")]    不可取消
+
+            TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
+            StockInList CurrentList = db.StockInLists.Where(s => s.單號.Equals(SelectedList.單號)).FirstOrDefault();
+
+
+
+            if (SelectedList == null)
+            {
+                MaterialMessageBox.ShowError(@"尚未選擇欲取消的入庫單");
+                return;
+            }
+            if (CurrentList == null)
+            {
+                MaterialMessageBox.ShowError("入庫單[" + SelectedList.單號 + "]已不存在, 請重新整理");
+                return;
+            }
+
+
+            if (!CurrentList.狀態.Equals(HelpFul_Enum.GetDescript(ORDER_STATUS.INITIAL)))
+            {
+                MaterialMessageBox.ShowError("入庫單狀態非已創建, 不可整單取消, 請取消棧板");
+                return;
+            }
+
+            StockInList toDoList = db.StockInLists.Where(s => s.單號.Equals(SelectedList.單號)).FirstOrDefault();
+
+            List<StockInListPallet> toDoPallets = db.StockInListPallets.Where(s => s.單號.Equals(SelectedList.單號)).ToList();
+
+            foreach (var p in toDoPallets)
+            {
+                if (!p.狀態.Equals(HelpFul_Enum.GetDescript(PROGRESS_STATUS.INITIAL)))
+                {
+                    MaterialMessageBox.ShowError("全部棧板狀態需為" + HelpFul_Enum.GetDescript(PROGRESS_STATUS.INITIAL) + "才可整單取消");
+                    return;
+                }
+            }
+
+
+            CustomMaterialMessageBox msg = new CustomMaterialMessageBox
+            {
+                TxtMessage = { Text = "確定取消此入庫單[" + SelectedList.單號 + "]?" },
+                TxtTitle = { Text = "警告" },
+                BtnOk = { Content = "Yes" },
+                BtnCancel = { Content = "No" },
+            };
+
+
+            msg.Show();
+            MessageBoxResult results = msg.Result;
+
+            if (results == MessageBoxResult.Cancel)
+            {
+                return;
+            }
+
+
+            toDoList.狀態 = HelpFul_Enum.GetDescript(ORDER_STATUS.CANCELED);
+
+
+            (from x in db.StockInListPallets
+             where x.單號.Equals(SelectedList.單號)
+             select x).ToList().ForEach(xx => xx.狀態 = HelpFul_Enum.GetDescript(PROGRESS_STATUS.CANCELED));
+
+            db.SaveChanges();
+
+            db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
+            StockInList _CurrentList = db.StockInLists.Where(s => s.單號.Equals(SelectedList.單號)).FirstOrDefault();
+            List<StockInListMaterial> _MaterialList = db.StockInListMaterials.Where(s => s.單號.Equals(SelectedList.單號)).ToList();
+            List<StockInListPallet> _PalletList = db.StockInListPallets.Where(s => s.單號.Equals(SelectedList.單號)).ToList();
+
+            StockInListHistory _ListHist = new StockInListHistory(); MyClone.CloneDifferentClass(_CurrentList, _ListHist);
+            db.StockInListHistories.Add(_ListHist);
+
+            foreach (StockInListMaterial mat in _MaterialList)
+            {
+                StockInListMaterialHistory _MatHist = new StockInListMaterialHistory();
+                MyClone.CloneDifferentClass(mat, _MatHist);
+                db.StockInListMaterialHistories.Add(_MatHist);
+            }
+            foreach (StockInListPallet pat in _PalletList)
+            {
+                StockInListPalletHistory _PatHist = new StockInListPalletHistory();
+                MyClone.CloneDifferentClass(pat, _PatHist);
+                db.StockInListPalletHistories.Add(_PatHist);
+            }
+
+            db.StockInLists.Remove(_CurrentList);
+            db.StockInListMaterials.RemoveRange(_MaterialList);
+            db.StockInListPallets.RemoveRange(_PalletList);
+
+            db.SaveChanges();
+
+            UpdateViewSource();
+        }
+
+
+        private void DirectCommandHandler(object sender, ExecutedRoutedEventArgs e)
+        {
+            TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
+            StockInList CurrentList = db.StockInLists.Where(s => s.單號.Equals(SelectedList.單號)).FirstOrDefault();
+
+            if (SelectedList == null)
+            {
+                MaterialMessageBox.ShowError("尚未選擇欲派送的入庫單");
+                return;
+            }
+            if (CurrentList == null)
+            {
+                MaterialMessageBox.ShowError("入庫單[" + SelectedList.單號 + "]已不存在, 請重新整理");
+                return;
+            }
+
+            if (!CurrentList.狀態.Equals(HelpFul_Enum.GetDescript(ORDER_STATUS.INITIAL)))
+            {
+                MaterialMessageBox.ShowError("狀態為[" + HelpFul_Enum.GetDescript(ORDER_STATUS.INITIAL) + "]才可直接入庫!");
+                return;
+            }
+
+            StockInList toDoList = db.StockInLists.Where(s => s.單號.Equals(SelectedList.單號)).FirstOrDefault();
+
+            List<StockInListPallet> toDoPallets = db.StockInListPallets.Where(s => s.單號.Equals(SelectedList.單號)).ToList();
+
+            Boolean finditfalse = false;
+            List<StockInListPallet> pallets = db.StockInListPallets.Where(s => s.單號.Equals(SelectedList.單號)).ToList();
+            foreach (StockInListPallet p in pallets)
+            {
+                if (!p.狀態.Equals(HelpFul_Enum.GetDescript(PROGRESS_STATUS.INITIAL)))
+                {
+                    finditfalse = true;
+                }
+            }
+
+            if (finditfalse)
+            {
+                MaterialMessageBox.Show("全部棧板狀態需為" + HelpFul_Enum.GetDescript(PROGRESS_STATUS.INITIAL) + "才可整單直接入庫");
+                return;
+            }
+
+
+            CustomMaterialMessageBox msg = new CustomMaterialMessageBox
+            {
+                TxtMessage = { Text = "確定直接入庫此入庫單[" + SelectedList.單號 + "]?" },
+                TxtTitle = { Text = "警告" },
+                BtnOk = { Content = "Yes" },
+                BtnCancel = { Content = "No" },
+            };
+
+            msg.Show();
+            MessageBoxResult results = msg.Result;
+
+            if (results == MessageBoxResult.Cancel)
+            {
+                return;
+            }
+
+
+
+            String message = 入庫單入庫(CurrentList, db);
+
+            db.SaveChanges();
+            MaterialMessageBox.Show(message + " 已直接入庫!");
+
+        }
+
+        public String 入庫單入庫(StockInList list, TaiJinnEntities db)
+        {
+            try
+            {
+                String msg = "";
+                List<StockInListPallet> pallets = db.StockInListPallets.Where(s => s.單號.Equals(list.單號)).ToList();
+                foreach (StockInListPallet p in pallets)
+                {
+                    if (p.狀態.Equals(HelpFul_Enum.GetDescript(PROGRESS_STATUS.STOCK_IN)))
+                    {
+                        Material m = new Material();
+                        m.入庫編號 = p.入庫編號;
+                        m.物料編號 = p.物料編號;
+                        m.物料品名 = p.物料編號;
+                        m.位置 = p.位置;
+                        m.客戶編號 = p.客戶編號;
+                        m.數量 = p.數量;
+                        //m.總重 = p.總重;
+                        m.單位 = p.單位;
+                        //m.收貨日期 = p.收貨日期;
+                        m.入庫日期 = p.入庫日期;
+                        m.製造日期 = p.製造日期;
+                        m.有效期限 = p.有效期限;
+                        m.說明 = p.說明;
+                        //m.備註 = p.備註;
+
+                        db.Materials.Add(m);
+                        p.狀態 = HelpFul_Enum.GetDescript(PROGRESS_STATUS.STOCK_IN);
+                        msg += "<" + p.入庫編號 + ">";
+                    }
+                }
+
+                return msg;
+
+            }
+            catch (Exception ex)
+            {
+                MaterialMessageBox.ShowError(ex.Message);
+
+            }
+            return "";
+
+        }
+
+        private void CloseCommandHandler(object sender, ExecutedRoutedEventArgs e)
+        {
+            TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
+
+            StockInList toDoList = db.StockInLists.Where(s => s.單號.Equals(SelectedList.單號)).FirstOrDefault();
+
+            List<StockInListPallet> toDoPallets = db.StockInListPallets.Where(s => s.單號.Equals(SelectedList.單號)).ToList();
+
+            foreach (var p in toDoPallets)
+            {
+                if (!(p.狀態.Equals(HelpFul_Enum.GetDescript(PROGRESS_STATUS.STOCK_IN)) || p.狀態.Equals(HelpFul_Enum.GetDescript(PROGRESS_STATUS.CANCELED))))
+                {
+                    MaterialMessageBox.ShowError("棧板[" + p.入庫編號 + "]的狀態須為" + HelpFul_Enum.GetDescript(PROGRESS_STATUS.STOCK_IN) + "或" + HelpFul_Enum.GetDescript(PROGRESS_STATUS.CANCELED));
+                    return;
+                }
+            }
+
+            toDoList.狀態 = HelpFul_Enum.GetDescript(ORDER_STATUS.CLOSED);
+
+
+            //db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
+            StockInList _CurrentList = toDoList; // db.StockInLists.Where(s => s.單號.Equals(SelectedList.單號)).FirstOrDefault();
+            List<StockInListMaterial> _MaterialList = db.StockInListMaterials.Where(s => s.單號.Equals(SelectedList.單號)).ToList();
+            List<StockInListPallet> _PalletList = toDoPallets; // db.StockInListPallets.Where(s => s.單號.Equals(SelectedList.單號)).ToList();
+
+            StockInListHistory _ListHist = new StockInListHistory(); MyClone.CloneDifferentClass(_CurrentList, _ListHist);
+            db.StockInListHistories.Add(_ListHist);
+
+            foreach (StockInListMaterial mat in _MaterialList)
+            {
+                StockInListMaterialHistory _MatHist = new StockInListMaterialHistory();
+                MyClone.CloneDifferentClass(mat, _MatHist);
+                db.StockInListMaterialHistories.Add(_MatHist);
+            }
+            foreach (StockInListPallet pat in _PalletList)
+            {
+                StockInListPalletHistory _PatHist = new StockInListPalletHistory();
+                MyClone.CloneDifferentClass(pat, _PatHist);
+                db.StockInListPalletHistories.Add(_PatHist);
+            }
+
+            db.StockInLists.Remove(_CurrentList);
+            db.StockInListMaterials.RemoveRange(_MaterialList);
+            db.StockInListPallets.RemoveRange(_PalletList);
+
+            db.SaveChanges();
+
+            UpdateViewSource();
+        }
+
+        private void btnUpdateView_Click(object sender, RoutedEventArgs e)
+        {
+            UpdateViewSource();
+        }
+
+        private void MenuItem_OnClick(object sender, RoutedEventArgs e)
+        {
+            ApplicationCommands.Copy.Execute(null, gridStockInLists);
+        }
+
+        private void SendMaterialCommandHandler(object sender, ExecutedRoutedEventArgs e)
+        {
+            TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
+            StockInList CurrentList = db.StockInLists.Where(s => s.單號.Equals(SelectedList.單號)).FirstOrDefault();
+            if (SelectedList == null)
+            {
+                MaterialMessageBox.ShowError("尚未選擇欲派送PDA的物料");
+                return;
+            }
+            if (SelectedMaterial == null)
+            {
+                MaterialMessageBox.ShowError("尚未選擇欲派送PDA的物料");
+                return;
+            }
+
+            var CurrentMaterial = db.StockInListMaterials.Where(s => s.單號.Equals(SelectedMaterial.單號) && s.序號 == SelectedMaterial.序號).FirstOrDefault();
+            var PalletList = db.StockInListPallets.Where(s => s.單號.Equals(SelectedMaterial.單號) && s.序號 == SelectedMaterial.序號).ToList();
+            Boolean findit = false;
+            foreach (var p in PalletList)
+            {
+                if (p.狀態.Equals(HelpFul_Enum.GetDescript(PROGRESS_STATUS.INITIAL)))
+                {
+                    p.狀態 = HelpFul_Enum.GetDescript(PROGRESS_STATUS.SEND_PDA);
+                    findit = true;
+                }
+            }
+            if (findit == false)
+            {
+                MaterialMessageBox.ShowError("無可派送PDA的物料");
+                return;
+            }
+            db.SaveChanges();
+            切換所選物料(SelectedMaterial.單號, SelectedMaterial.序號);
+        }
+
+        //直接入庫 
+        private void DirectMaterialCommandHandler(object sender, ExecutedRoutedEventArgs e)
+        {
+            TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
+            StockInList CurrentList = db.StockInLists.Where(s => s.單號.Equals(SelectedList.單號)).FirstOrDefault();
+            if (SelectedList == null)
+            {
+                MaterialMessageBox.ShowError("尚未選擇欲直接入庫的物料");
+                return;
+            }
+            if (SelectedMaterial == null)
+            {
+                MaterialMessageBox.ShowError("尚未選擇欲直接入庫的物料");
+                return;
+            }
+
+            var CurrentMaterial = db.StockInListMaterials.Where(s => s.單號.Equals(SelectedMaterial.單號) && s.序號 == SelectedMaterial.序號).FirstOrDefault();
+            var PalletList = db.StockInListPallets.Where(s => s.單號.Equals(SelectedMaterial.單號) && s.序號 == SelectedMaterial.序號).ToList();
+
+            bool findit = false;
+
+            foreach (var p in PalletList)
+            {
+                if (p.狀態.Equals(HelpFul_Enum.GetDescript(PROGRESS_STATUS.INITIAL)))
+                {
+                    p.狀態 = HelpFul_Enum.GetDescript(PROGRESS_STATUS.STOCK_IN);
+                    findit = true;
+                }
+            }
+
+            if (findit == false)
+            {
+
+                MaterialMessageBox.ShowError("無可直接入庫的棧板,棧板狀態須為[" + HelpFul_Enum.GetDescript(PROGRESS_STATUS.INITIAL) + "]");
+                return;
+            }
+
+            String message = 入庫單入庫(CurrentList, db);
+            db.SaveChanges();
+            MaterialMessageBox.Show(message + " 已直接入庫!");
+            切換所選物料(SelectedMaterial.單號, SelectedMaterial.序號);
+
+
+        }
+
+        private void SendPalletCommandHandler(object sender, ExecutedRoutedEventArgs e)
+        {
+            TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
+            StockInList CurrentList = db.StockInLists.Where(s => s.單號.Equals(SelectedList.單號)).FirstOrDefault();
+            if (SelectedList == null)
+            {
+                MaterialMessageBox.ShowError("尚未選擇欲派送PDA的物料");
+                return;
+            }
+            if (SelectedMaterial == null)
+            {
+                MaterialMessageBox.ShowError("尚未選擇欲派送PDA的物料");
+                return;
+            }
+
+
+            var pallet = db.StockInListPallets.Where(s => s.單號.Equals(SelectedPallet.單號) && s.序號 == SelectedPallet.序號 && s.次序號 == SelectedPallet.次序號).FirstOrDefault();
+
+            if (pallet.狀態.Equals(HelpFul_Enum.GetDescript(PROGRESS_STATUS.INITIAL)))
+            {
+                pallet.狀態 = HelpFul_Enum.GetDescript(PROGRESS_STATUS.SEND_PDA);
+            }
+            else
+            {
+                MaterialMessageBox.ShowError("棧板的狀態為[" + pallet.狀態 + "],不可派送PDA!");
+                return;
+            }
+
+            db.SaveChanges();
+            切換所選物料(SelectedPallet.單號, SelectedPallet.序號);
+
+        }
+
+        private void DirectPalletCommandHandler(object sender, ExecutedRoutedEventArgs e)
+        {
+            TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
+            StockInList CurrentList = db.StockInLists.Where(s => s.單號.Equals(SelectedList.單號)).FirstOrDefault();
+            if (SelectedList == null)
+            {
+                MaterialMessageBox.ShowError("尚未選擇欲直接入庫的物料");
+                return;
+            }
+            if (SelectedMaterial == null)
+            {
+                MaterialMessageBox.ShowError("尚未選擇欲直接入庫的物料");
+                return;
+            }
+
+            var CurrentMaterial = db.StockInListMaterials.Where(s => s.單號.Equals(SelectedMaterial.單號) && s.序號 == SelectedMaterial.序號).FirstOrDefault();
+
+            var pallet = db.StockInListPallets.Where(s => s.單號.Equals(SelectedPallet.單號) && s.序號 == SelectedPallet.序號 && s.次序號 == SelectedPallet.次序號).FirstOrDefault();
+
+            if (pallet.狀態.Equals(HelpFul_Enum.GetDescript(PROGRESS_STATUS.INITIAL)))
+            {
+                pallet.狀態 = HelpFul_Enum.GetDescript(PROGRESS_STATUS.STOCK_IN);
+            }
+            else
+            {
+                MaterialMessageBox.ShowError("棧板的狀態為[" + HelpFul_Enum.GetDescript(PROGRESS_STATUS.INITIAL) + "],才可直接入庫!");
+                return;
+            }
+
+            String message = 入庫單入庫(CurrentList, db);
+            db.SaveChanges();
+            MaterialMessageBox.Show(message + " 已直接入庫!");
+            切換所選物料(SelectedPallet.單號, SelectedPallet.序號);
+
+
+        }
+
+
+    }
+}

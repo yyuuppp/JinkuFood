@@ -1,0 +1,132 @@
+﻿<UserControl x:Class="VisualStudioDocking.UserControls.UC_01設定_人員管理"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:VisualStudioDocking.UserControls"
+             xmlns:converter="clr-namespace:VisualStudioDocking.Converters"
+             xmlns:VisualStudioDocking="clr-namespace:VisualStudioDocking"
+             xmlns:model="clr-namespace:VisualStudioDocking.Model"
+             xmlns:converters="clr-namespace:VisualStudioDocking.Converters"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+            
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             Loaded="UserControl_Loaded"
+             TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+             TextElement.FontWeight="Regular"
+             TextElement.FontSize="13"
+             TextOptions.TextFormattingMode="Ideal"
+             TextOptions.TextRenderingMode="Auto"
+             Background="{DynamicResource MaterialDesignPaper}"
+             FontFamily="{DynamicResource MaterialDesignFont}">
+    <UserControl.Resources>
+        
+        <converters:密碼ToXConverter x:Key="密碼ToXConverter" />
+        
+        <RoutedUICommand x:Key="DeleteCommand"
+                         Text="Delete" />
+        <RoutedUICommand x:Key="UpdateCommand"
+                         Text="Update" />
+        <RoutedUICommand x:Key="AddCommand"
+                         Text="Add" />
+
+        <CollectionViewSource x:Key="employeeViewSource" d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:Employee}}"/>
+    </UserControl.Resources>
+    <UserControl.CommandBindings>
+        <CommandBinding Command="{StaticResource DeleteCommand}"
+                        Executed="DeleteCommandHandler" />
+        <CommandBinding Command="{StaticResource UpdateCommand}"
+                        Executed="UpdateCommandHandler" />
+        <CommandBinding Command="{StaticResource AddCommand}"
+                        Executed="AddCommandHandler" />
+    </UserControl.CommandBindings>
+    <StackPanel >
+        <StackPanel Orientation="Horizontal"
+                    Margin="2,2,2,0"
+                    Height="36"
+                    VerticalAlignment="Top"
+                    Background="Gainsboro"
+                    d:LayoutOverrides="LeftMargin, RightMargin, TopMargin, BottomMargin">
+
+            <Button x:Name="btnAdd"
+                    Content="新增員工"
+                    Command="{StaticResource AddCommand}"
+                    FontSize="12"
+                    Margin="5,0,5,0"
+                    Padding="7"
+                    Background="#4da7e3" />
+
+            <Button x:Name="btnDelte"
+                    Content="刪除員工"
+                    Command="{StaticResource DeleteCommand}"
+                    FontSize="12"
+                    Margin="5,0,5,0"
+                    Padding="7"
+                    Background="#4da7e3" />
+
+            <Button x:Name="btnUpdate"
+                    Content="修改員工"
+                    Command="{StaticResource UpdateCommand}"
+                    FontSize="12"
+                    Margin="5,0,5,0"
+                    Padding="7"
+                    Background="#4da7e3" />
+
+        </StackPanel>
+        <StackPanel Background="red"
+                    Width="5">
+            <Rectangle />
+        </StackPanel>
+
+        <Grid  >
+
+            <DataGrid x:Name="employeeDataGrid"
+                      model:DataGridBehavior.DisplayRowNumber="True"
+                      HeadersVisibility="All"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="false"
+                      RowDetailsVisibilityMode="VisibleWhenSelected"
+                      SelectionMode="Extended"
+                      SelectionUnit="FullRow"
+                      Margin="5,5,5,5"
+                      IsReadOnly="true"
+                      SelectedItem="{Binding Path=SelectedEmployee, Mode=OneWayToSource}"
+                      ItemsSource="{Binding Source={StaticResource employeeViewSource}}"  >
+                <DataGrid.Columns>
+                    <DataGridTextColumn x:Name="工號Column" Binding="{Binding 工號}" Header="工號"  Width="Auto"/>
+                    <DataGridTextColumn x:Name="姓名Column" Binding="{Binding 姓名}" Header="姓名"  Width="Auto"/>
+                    <DataGridTextColumn x:Name="密碼Column" 
+                                        Binding="{Binding 密碼, Converter={StaticResource 
+     密碼ToXConverter}}"  
+                        Header="密碼"  Width="Auto"/>
+
+                    
+                    <!--<DataGridTemplateColumn Header="Password">
+                        <DataGridTemplateColumn.HeaderStyle>
+                            <Style TargetType="{x:Type DataGridColumnHeader}">
+                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTemplateColumn.HeaderStyle>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <PasswordBox Name="PasswordBoxPass" PasswordChar="X" Password="{Binding 密碼}"/>
+
+                                <PasswordBox 
+                                    model:PasswordBoxAssistant.BindPassword="true"  
+                                    model:PasswordBoxAssistant.BoundPassword="{Binding Path=密碼, Mode=TwoWay, 
+                                    UpdateSourceTrigger=PropertyChanged}"/>
+
+
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>-->
+                    
+                    <DataGridTextColumn x:Name="權限Column" Binding="{Binding 權限}" Header="權限"  Width="Auto"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+
+
+    </StackPanel>
+</UserControl>

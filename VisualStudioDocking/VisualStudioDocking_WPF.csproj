@@ -1,0 +1,1214 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\PropertyChanged.Fody.4.1.0\build\PropertyChanged.Fody.props" Condition="Exists('..\packages\PropertyChanged.Fody.4.1.0\build\PropertyChanged.Fody.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{708C761A-E250-473A-8D81-261EA7237A34}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>VisualStudioDocking</RootNamespace>
+    <AssemblyName>TaiJinnWMS</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+    <IsWebBootstrapper>true</IsWebBootstrapper>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Web</InstallFrom>
+    <UpdateEnabled>true</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <InstallUrl>http://bunnydb.synology.me/joomla/TaiJinnWMS/</InstallUrl>
+    <ApplicationRevision>5</ApplicationRevision>
+    <ApplicationVersion>1.0.1.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>VisualStudioDocking.App</StartupObject>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>24.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>0F3A952E4E1893E8E12B98C752688506424E770B</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>VisualStudioDocking_WPF_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>true</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>false</SignManifests>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BarcodePrinter_API">
+      <HintPath>C:\Program Files (x86)\ARGOX\ARGOX SDK\.NET Framework\windows_desktop\Library\BarcodePrinter_API.dll</HintPath>
+    </Reference>
+    <Reference Include="BespokeFusion, Version=3.1.3.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\MaterialMessageBox.4.0.2\lib\net472\BespokeFusion.dll</HintPath>
+    </Reference>
+    <Reference Include="CommonServiceLocator, Version=2.0.2.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\packages\CommonServiceLocator.2.0.2\lib\net47\CommonServiceLocator.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.Extended, Version=6.0.0.0, Culture=neutral, PublicKeyToken=05b7e29bdd433584, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFrameworkExtended.6.2.0.4\lib\net45\EntityFramework.Extended.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus, Version=6.2.1.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.6.2.1\lib\net462\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.Interfaces, Version=6.1.1.0, Culture=neutral, PublicKeyToken=a694d7f3b0907a61, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.Interfaces.6.1.1\lib\net462\EPPlus.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.System.Drawing, Version=6.1.1.0, Culture=neutral, PublicKeyToken=2308d35469c9bac0, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.System.Drawing.6.1.1\lib\net462\EPPlus.System.Drawing.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight, Version=5.4.1.0, Culture=neutral, PublicKeyToken=e7570ab207bcb616, processorArchitecture=MSIL">
+      <HintPath>..\packages\MvvmLightLibs.5.4.1.1\lib\net45\GalaSoft.MvvmLight.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Extras, Version=5.4.1.0, Culture=neutral, PublicKeyToken=669f0b5e8f868abf, processorArchitecture=MSIL">
+      <HintPath>..\packages\MvvmLightLibs.5.4.1.1\lib\net45\GalaSoft.MvvmLight.Extras.dll</HintPath>
+    </Reference>
+    <Reference Include="GalaSoft.MvvmLight.Platform, Version=5.4.1.0, Culture=neutral, PublicKeyToken=5f873c45e98af8a1, processorArchitecture=MSIL">
+      <HintPath>..\packages\MvvmLightLibs.5.4.1.1\lib\net45\GalaSoft.MvvmLight.Platform.dll</HintPath>
+    </Reference>
+    <Reference Include="LinqKit, Version=1.2.4.0, Culture=neutral, PublicKeyToken=bc217f8844052a91, processorArchitecture=MSIL">
+      <HintPath>..\packages\LinqKit.1.2.4\lib\net45\LinqKit.dll</HintPath>
+    </Reference>
+    <Reference Include="LinqKit.Core, Version=1.2.4.0, Culture=neutral, PublicKeyToken=bc217f8844052a91, processorArchitecture=MSIL">
+      <HintPath>..\packages\LinqKit.Core.1.2.4\lib\net45\LinqKit.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="MaterialDesignColors, Version=2.1.3.0, Culture=neutral, PublicKeyToken=df2a72020bd7962a, processorArchitecture=MSIL">
+      <HintPath>..\packages\MaterialDesignColors.2.1.3-ci218\lib\net462\MaterialDesignColors.dll</HintPath>
+    </Reference>
+    <Reference Include="MaterialDesignThemes.Wpf, Version=4.8.1.0, Culture=neutral, PublicKeyToken=df2a72020bd7962a, processorArchitecture=MSIL">
+      <HintPath>..\packages\MaterialDesignThemes.4.8.1-ci218\lib\net462\MaterialDesignThemes.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Expression.Interactions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Windows.Interactivity.WPF.2.0.20525\lib\net40\Microsoft.Expression.Interactions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IO.RecyclableMemoryStream, Version=1.4.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IO.RecyclableMemoryStream.1.4.1\lib\net46\Microsoft.IO.RecyclableMemoryStream.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.DesignTools.Interaction, Version=17.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.Xaml.Behaviors, Version=1.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Xaml.Behaviors.Wpf.1.1.39\lib\net45\Microsoft.Xaml.Behaviors.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Prism, Version=8.1.97.5141, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\packages\Prism.Core.8.1.97\lib\net47\Prism.dll</HintPath>
+    </Reference>
+    <Reference Include="Prism.Wpf, Version=8.1.97.5141, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\packages\Prism.Wpf.8.1.97\lib\net47\Prism.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="PropertyChanged, Version=4.1.0.0, Culture=neutral, PublicKeyToken=ee3ee20bcf148ddd, processorArchitecture=MSIL">
+      <HintPath>..\packages\PropertyChanged.Fody.4.1.0\lib\net40\PropertyChanged.dll</HintPath>
+    </Reference>
+    <Reference Include="Spire.Pdf, Version=8.7.2.0, Culture=neutral, PublicKeyToken=663f351905198cb3, processorArchitecture=MSIL">
+      <HintPath>..\packages\FreeSpire.XLS.12.7.0\lib\net40\Spire.Pdf.dll</HintPath>
+    </Reference>
+    <Reference Include="Spire.XLS, Version=12.7.0.0, Culture=neutral, PublicKeyToken=663f351905198cb3, processorArchitecture=MSIL">
+      <HintPath>..\packages\FreeSpire.XLS.12.7.0\lib\net40\Spire.XLS.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Printing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Threading.Tasks" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\MvvmLightLibs.5.4.1.1\lib\net45\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Xml.Serialization" />
+    <Reference Include="Telerik.Windows.Controls, Version=2021.2.615.45, Culture=neutral, PublicKeyToken=5803cfa389c90ce7, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\Progress\Telerik UI for WPF R2 2021\Binaries.NoXaml\WPF45\Telerik.Windows.Controls.dll</HintPath>
+    </Reference>
+    <Reference Include="Telerik.Windows.Controls.Data, Version=2021.2.615.45, Culture=neutral, PublicKeyToken=5803cfa389c90ce7, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\Progress\Telerik UI for WPF R2 2021\Binaries.NoXaml\WPF45\Telerik.Windows.Controls.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="Telerik.Windows.Controls.Docking, Version=2021.2.615.45, Culture=neutral, PublicKeyToken=5803cfa389c90ce7, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\Progress\Telerik UI for WPF R2 2021\Binaries.NoXaml\WPF45\Telerik.Windows.Controls.Docking.dll</HintPath>
+    </Reference>
+    <Reference Include="Telerik.Windows.Controls.GridView, Version=2021.2.615.45, Culture=neutral, PublicKeyToken=5803cfa389c90ce7, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\Progress\Telerik UI for WPF R2 2021\Binaries.NoXaml\WPF45\Telerik.Windows.Controls.GridView.dll</HintPath>
+    </Reference>
+    <Reference Include="Telerik.Windows.Controls.Input, Version=2021.2.615.45, Culture=neutral, PublicKeyToken=5803cfa389c90ce7, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\Progress\Telerik UI for WPF R2 2021\Binaries.NoXaml\WPF45\Telerik.Windows.Controls.Input.dll</HintPath>
+    </Reference>
+    <Reference Include="Telerik.Windows.Controls.Navigation, Version=2021.2.615.45, Culture=neutral, PublicKeyToken=5803cfa389c90ce7, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\Progress\Telerik UI for WPF R2 2021\Binaries.NoXaml\WPF45\Telerik.Windows.Controls.Navigation.dll</HintPath>
+    </Reference>
+    <Reference Include="Telerik.Windows.Data, Version=2021.2.615.45, Culture=neutral, PublicKeyToken=5803cfa389c90ce7, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\Progress\Telerik UI for WPF R2 2021\Binaries.NoXaml\WPF45\Telerik.Windows.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="Telerik.Windows.Documents.Proofing.RadGridView, Version=2021.2.615.45, Culture=neutral, PublicKeyToken=5803cfa389c90ce7, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\Progress\Telerik UI for WPF R2 2021\Binaries.NoXaml\WPF45\Telerik.Windows.Documents.Proofing.RadGridView.dll</HintPath>
+    </Reference>
+    <Reference Include="Telerik.Windows.Themes.Windows8">
+      <HintPath>C:\Program Files (x86)\Progress\Telerik UI for WPF R2 2021\Binaries.NoXaml\WPF45\Telerik.Windows.Themes.Windows8.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="zxing, Version=0.16.9.0, Culture=neutral, PublicKeyToken=4e88037ac681fe60, processorArchitecture=MSIL">
+      <HintPath>..\packages\ZXing.Net.0.16.9\lib\net47\zxing.dll</HintPath>
+    </Reference>
+    <Reference Include="zxing.presentation, Version=0.16.9.0, Culture=neutral, PublicKeyToken=4e88037ac681fe60, processorArchitecture=MSIL">
+      <HintPath>..\packages\ZXing.Net.0.16.9\lib\net47\zxing.presentation.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="ApplicationSettings\ApplicationSettingsBaseExtension.cs" />
+    <Compile Include="Behaviors\CloseWindowBehavior.cs" />
+    <Compile Include="Behaviors\SaveDatagridColumnOrderBehaviour.cs" />
+    <Compile Include="Behaviors\LoadGridRowHeightBehavior.cs" />
+    <Compile Include="Behaviors\SaveGridSplitterPositionBehavior.cs" />
+    <Compile Include="Behaviors\TextBoxTrimBehavior.cs" />
+    <Compile Include="ChgLocList.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ChgLocListHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CompanyHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ContractGood.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ContractList.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ContractListDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Converters\CloneMultiConverter.cs" />
+    <Compile Include="Converters\入庫單狀態_單號_刪除_Converter.cs" />
+    <Compile Include="Converters\入庫單狀態_棧板_反取消_Converter.cs" />
+    <Compile Include="Converters\入庫單狀態_棧板_取消派送_Converter.cs" />
+    <Compile Include="Converters\出庫單狀態_棧板_取消派送_Converter.cs" />
+    <Compile Include="Converters\建立入庫單_棧板_位置_TxtBoxReadonly_Converter.cs" />
+    <Compile Include="Converters\建立入庫單_棧板_刪除_Converter.cs" />
+    <Compile Include="Converters\ValueConverter.cs" />
+    <Compile Include="Converters\入庫單狀態_單號_修改_Converter.cs" />
+    <Compile Include="Converters\出庫單狀態_單號_修改_Converter.cs" />
+    <Compile Include="Converters\入庫單狀態_單號_入帳_Converter.cs" />
+    <Compile Include="Converters\入庫單狀態_單號_取消_Converter.cs" />
+    <Compile Include="Converters\入庫單狀態_單號_派送_Converter.cs" />
+    <Compile Include="Converters\入庫單狀態_單號_結帳_Converter.cs" />
+    <Compile Include="Converters\入庫單狀態_棧板_入帳_Converter.cs" />
+    <Compile Include="Converters\出庫單狀態_棧板_出帳_Converter.cs" />
+    <Compile Include="Converters\入庫單狀態_棧板_取消_Converter.cs" />
+    <Compile Include="Converters\入庫單狀態_棧板_派送_Converter.cs" />
+    <Compile Include="Converters\入庫單狀態_物料_入帳_Converter.cs" />
+    <Compile Include="Converters\出庫單狀態_物料_出帳_Converter.cs" />
+    <Compile Include="Converters\出庫單狀態_單號_出帳_Converter.cs" />
+    <Compile Include="Converters\出庫單狀態_棧板_取消_Converter.cs" />
+    <Compile Include="Converters\入庫單狀態_物料_取消_Converter.cs" />
+    <Compile Include="Converters\出庫單狀態_物料_取消_Converter.cs" />
+    <Compile Include="Converters\出庫單狀態_單號_取消_Converter.cs" />
+    <Compile Include="Converters\出庫單狀態_棧板_派送_Converter.cs" />
+    <Compile Include="Converters\入庫單狀態_物料_派送_Converter.cs" />
+    <Compile Include="Converters\出庫單狀態_物料_派送_Converter.cs" />
+    <Compile Include="Converters\出庫單狀態_單號_派送_Converter.cs" />
+    <Compile Include="Converters\出庫單狀態_單號_結帳_Converter.cs" />
+    <Compile Include="Converters\建立入庫單_棧板_增加_Converter.cs" />
+    <Compile Include="Converters\建立入庫單_物料_修改_Converter.cs" />
+    <Compile Include="Converters\建立入庫單_物料_刪除_Converter.cs" />
+    <Compile Include="Converters\建立出庫單A_刪除綁定_Converter.cs" />
+    <Compile Include="Converters\建立出庫單A_挑選庫存_出庫數量_Converter.cs" />
+    <Compile Include="Converters\密碼ToXConverter.cs" />
+    <Compile Include="Converters\建立入庫單_棧板_位置_BtnEnabled_Converter.cs" />
+    <Compile Include="Converters\建立入庫單_棧板_數量_Readonly_Converter.cs" />
+    <Compile Include="Converters\建立入庫單_棧板_數量_Foreground_Converter.cs" />
+    <Compile Include="Converters\挪位單狀態_單號_入帳_Converter.cs" />
+    <Compile Include="Converters\挪位單狀態_單號_取消_Converter.cs" />
+    <Compile Include="Converters\挪位單狀態_單號_派送_Converter.cs" />
+    <Compile Include="Converters\挪位單狀態_單號_結帳_Converter.cs" />
+    <Compile Include="Converters\挪位單狀態_變更後位置_BtnEnabled_Converter.cs" />
+    <Compile Include="Converters\挪位單狀態_變更後位置_TxtBoxReadonly_Converter.cs" />
+    <Compile Include="Converters\設定_物料管理_新增物料_Pimary標註_Converter.cs" />
+    <Compile Include="CopyContentEx\MyCopyCommand.cs" />
+    <Compile Include="CopyContentEx\WpfApplication65.xaml.cs">
+      <DependentUpon>WpfApplication65.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Converters\RowToIndexConverter.cs" />
+    <Compile Include="Converters\RowToVisibleConverter.cs" />
+    <Compile Include="Customer.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="C_Child.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Document.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Employee.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EmployeeGroup.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="EmployeeHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="employee_child.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="FilterModel\Extensions.cs" />
+    <Compile Include="FilterModel\FilterViewModelCustomerName.cs" />
+    <Compile Include="FilterModel\FilterViewModelTest.cs" />
+    <Compile Include="FilterModel\FilterViewModelVendorName.cs" />
+    <Compile Include="FilterModel\FilterViewModelVendorNo.cs" />
+    <Compile Include="FilterModel\MyComboBox.cs" />
+    <Compile Include="InventoryList.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="InventoryListHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Loc.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LocationTableLock.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="LogMessage.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MainLoginWindow.xaml.cs">
+      <DependentUpon>MainLoginWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MappingListCombination.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Material.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MaterialChangeLog.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MaterialInfo.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model1.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Model1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Model1\Model1_Partial.cs" />
+    <Compile Include="FilterModel\FilterViewModelCustomerNo.cs" />
+    <Compile Include="Model1\Model1_Type_ChgLocList.cs" />
+    <Compile Include="Model1\Model1_Type_Customer.cs" />
+    <Compile Include="Model1\Model1_Type_EmployeeGroup.cs" />
+    <Compile Include="Model1\Model1_Type_Material.cs" />
+    <Compile Include="Model1\Model1_Type_MaterialInfo.cs" />
+    <Compile Include="Model1\Model1_Type_StockInListMaterial.cs" />
+    <Compile Include="Model1\Model1_Type_StockInListPallet.cs" />
+    <Compile Include="Model1\Model1_Type_StockOutList.cs" />
+    <Compile Include="Model1\Model1_Type_StockOutListMaterial.cs" />
+    <Compile Include="Model1\Model1_Type_StockOutListPallet.cs" />
+    <Compile Include="Model\AllowableCharactersTextBoxBehavior.cs" />
+    <Compile Include="Model\CloseButtonCommand.cs" />
+    <Compile Include="Model\DataGridBehavior.cs" />
+    <Compile Include="Model\DBHelper.cs" />
+    <Compile Include="Model\EventCommandAction.cs" />
+    <Compile Include="Model\ExcelHelpers.cs" />
+    <Compile Include="Model\HelpFul_Enum.cs" />
+    <Compile Include="Model\LogWriter.cs" />
+    <Compile Include="Model1\Model1_Func.cs" />
+    <Compile Include="Model\MyClone.cs" />
+    <Compile Include="Model\MyLogin.cs" />
+    <Compile Include="Model\MyStaticValues.cs" />
+    <Compile Include="Model\Notifier.cs" />
+    <Compile Include="Converters\SelectedControlConverter.cs" />
+    <Compile Include="CustomDockingPanesFactory.cs" />
+    <Compile Include="CustomSaveLoadLayoutHelper.cs" />
+    <Compile Include="Model\Define_Enum.cs" />
+    <Compile Include="Model\PasswordBoxAssistant.cs" />
+    <Compile Include="Model\QRCoder.cs" />
+    <Compile Include="Model\SQLDB\EF.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_Basic.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_Files.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_Rollback.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_StockFunction.cs" />
+    <Compile Include="Model\TextBoxHelper.cs" />
+    <Compile Include="Model\TextBoxHelper2.cs" />
+    <Compile Include="Model\ToolAssembly.cs" />
+    <Compile Include="Model\SQLDB\SQLDB.cs" />
+    <Compile Include="Model\Tools.cs" />
+    <Compile Include="Model\ToolsShared.cs" />
+    <Compile Include="Model1\Model1_Type_StockInList.cs" />
+    <Compile Include="PagingDatagrid\Command.cs" />
+    <Compile Include="PagingDatagrid\PagingViewModel.cs" />
+    <Compile Include="PalletQuantity.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PalletRentContract.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PBModel\ClosableMainWindow.cs" />
+    <Compile Include="PBModel\ProgressBarViewModel.cs" />
+    <Compile Include="PBModel\RelayCommand.cs" />
+    <Compile Include="PBModel\ViewModelBase.cs" />
+    <Compile Include="SerialNo.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SeriesName.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockInList.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockInListChgLog.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockInListHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockInListMaterial.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockInListMaterialHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockInListPallet.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockInListPalletHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockOutList.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockOutListChgLog.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockOutListHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockOutListMaterial.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockOutListMaterialHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockOutListPallet.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockOutListPalletHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="SystemStatu.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TableLock.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TaiJinnDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TaiJinnDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Tool.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ToolsHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TrxInList.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TrxM2P.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="TrxP2M.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Unit.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="UserCnontrolVM\VM_00出庫單狀態.cs" />
+    <Compile Include="UserCnontrolVM\VM_00建立出庫單B.cs" />
+    <Compile Include="UserCnontrolVM\VM_00建立出庫單B_出庫單欄位.cs" />
+    <Compile Include="UserCnontrolVM\VM_00建立出庫單B_挑選物料.cs" />
+    <Compile Include="UserControls\UC_00挪位單狀態.xaml.cs">
+      <DependentUpon>UC_00挪位單狀態.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_00出庫單歷史資料.xaml.cs">
+      <DependentUpon>UC_00出庫單歷史資料.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_00挪位單歷史資料.xaml.cs">
+      <DependentUpon>UC_00挪位單歷史資料.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_01設定_人員管理.xaml.cs">
+      <DependentUpon>UC_01設定_人員管理.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_01設定_人員管理_新增員工.xaml.cs">
+      <DependentUpon>UC_01設定_人員管理_新增員工.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_00挪位單作業.xaml.cs">
+      <DependentUpon>UC_00挪位單作業.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_02查詢_儲位總表.xaml.cs">
+      <DependentUpon>UC_02查詢_儲位總表.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\人員群組管理\UC_01設定_人員群組管理.xaml.cs">
+      <DependentUpon>UC_01設定_人員群組管理.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_02查詢_庫存.xaml.cs">
+      <DependentUpon>UC_02查詢_庫存.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_04進出庫總表.xaml.cs">
+      <DependentUpon>UC_04進出庫總表.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\人員群組管理\FooViewModel.cs" />
+    <Compile Include="UserControls\人員群組管理\VirtualToggleButton.cs" />
+    <Compile Include="UserControls\人員群組管理\WN_01_設定_人員群組管理_新增.xaml.cs">
+      <DependentUpon>WN_01_設定_人員群組管理_新增.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\儲位管理\MyPagedCollectionView.cs" />
+    <Compile Include="UserControls\儲位管理\MyPagedCollectionView2.cs" />
+    <Compile Include="UserControls\儲位管理\UC_01設定_儲位管理_New.xaml.cs">
+      <DependentUpon>UC_01設定_儲位管理_New.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\儲位管理\WN_01設定_儲位管理_導入檔案.xaml.cs">
+      <DependentUpon>WN_01設定_儲位管理_導入檔案.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\入庫單狀態\SplitVersion\UC_00入庫單狀態SplitMain.xaml.cs">
+      <DependentUpon>UC_00入庫單狀態SplitMain.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\入庫單狀態\SplitVersion\UC_00入庫單狀態SplitMaterial.xaml.cs">
+      <DependentUpon>UC_00入庫單狀態SplitMaterial.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\入庫單狀態\TreeViewItem.cs" />
+    <Compile Include="UserControls\入庫單狀態\WN_00入庫單狀態_列印標籤.xaml.cs">
+      <DependentUpon>WN_00入庫單狀態_列印標籤.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\入庫單狀態\WN_00入庫單狀態_勾選輸入製令單.xaml.cs">
+      <DependentUpon>WN_00入庫單狀態_勾選輸入製令單.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\出庫單狀態\SplitVersion\UC_00出庫單狀態SplitMain.xaml.cs">
+      <DependentUpon>UC_00出庫單狀態SplitMain.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\出庫單狀態\SplitVersion\UC_00出庫單狀態SplitMaterial.xaml.cs">
+      <DependentUpon>UC_00出庫單狀態SplitMaterial.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\新建出庫單\UC_00建立出庫單A2.xaml.cs">
+      <DependentUpon>UC_00建立出庫單A2.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\新建出庫單\UC_00建立出庫單A_選擇物料.xaml.cs">
+      <DependentUpon>UC_00建立出庫單A_選擇物料.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\新建出庫單\建立出庫單ViewModel.cs" />
+    <Compile Include="UserControls\新建出庫單\物料to已出庫數量Converter.cs" />
+    <Compile Include="UserControls\新建出庫單\PalletDataConverter.cs" />
+    <Compile Include="UserControls\新建出庫單\UC_00建立出庫單A_挑選庫存.xaml.cs">
+      <DependentUpon>UC_00建立出庫單A_挑選庫存.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\新建出庫單\UC_00建立出庫單A_欄位棧板.xaml.cs">
+      <DependentUpon>UC_00建立出庫單A_欄位棧板.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\新建出庫單\UC_00建立出庫單A_欄位物料.xaml.cs">
+      <DependentUpon>UC_00建立出庫單A_欄位物料.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_00出庫單狀態.xaml.cs">
+      <DependentUpon>UC_00出庫單狀態.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_00入庫單歷史資料.xaml.cs">
+      <DependentUpon>UC_00入庫單歷史資料.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_00入庫單狀態.xaml.cs">
+      <DependentUpon>UC_00入庫單狀態.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_00出庫單狀態_棧板清單.xaml.cs">
+      <DependentUpon>UC_00出庫單狀態_棧板清單.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\建立入庫單\UC_00建立入庫單.xaml.cs">
+      <DependentUpon>UC_00建立入庫單.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\建立入庫單\UC_00建立入庫單_RoutedEvent.cs" />
+    <Compile Include="UserControls\建立入庫單\UC_00建立入庫單_T.xaml.cs">
+      <DependentUpon>UC_00建立入庫單_T.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\建立入庫單\UC_00建立入庫單_T2.xaml.cs">
+      <DependentUpon>UC_00建立入庫單_T2.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\建立入庫單\UC_00建立入庫單_T3.xaml.cs">
+      <DependentUpon>UC_00建立入庫單_T3.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\建立入庫單\UC_00建立入庫單_物料.xaml.cs">
+      <DependentUpon>UC_00建立入庫單_物料.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\新建出庫單\UC_00建立出庫單A.xaml.cs">
+      <DependentUpon>UC_00建立出庫單A.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\新建出庫單\UC_00建立出庫單A_挑選入庫單.xaml.cs">
+      <DependentUpon>UC_00建立出庫單A_挑選入庫單.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\新建出庫單\UC_00建立出庫單A_欄位出庫單.xaml.cs">
+      <DependentUpon>UC_00建立出庫單A_欄位出庫單.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\儲位管理\UC_01設定_儲位管理.xaml.cs">
+      <DependentUpon>UC_01設定_儲位管理.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\儲位管理\UC_01設定_儲位管理_新增儲位.xaml.cs">
+      <DependentUpon>UC_01設定_儲位管理_新增儲位.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_02查詢_儲位.xaml.cs">
+      <DependentUpon>UC_02查詢_儲位.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_01設定_客戶管理.xaml.cs">
+      <DependentUpon>UC_01設定_客戶管理.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_01設定_廠商管理.xaml.cs">
+      <DependentUpon>UC_01設定_廠商管理.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_01設定_客戶管理_新增客戶.xaml.cs">
+      <DependentUpon>UC_01設定_客戶管理_新增客戶.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_01設定_廠商管理_新增廠商.xaml.cs">
+      <DependentUpon>UC_01設定_廠商管理_新增廠商.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_01設定_物料管理.xaml.cs">
+      <DependentUpon>UC_01設定_物料管理.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_01設定_物料管理_新增物料.xaml.cs">
+      <DependentUpon>UC_01設定_物料管理_新增物料.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_01設定_資料庫設定.xaml.cs">
+      <DependentUpon>UC_01設定_資料庫設定.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_03選擇_儲位.xaml.cs">
+      <DependentUpon>UC_03選擇_儲位.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_99_ComboTest2.xaml.cs">
+      <DependentUpon>UC_99_ComboTest2.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\新建出庫單\UC_00建立出庫單C.xaml.cs">
+      <DependentUpon>UC_00建立出庫單C.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\新建出庫單\次序號Converter.cs" />
+    <Compile Include="UserControlTools\UC_ProgressBar.xaml.cs">
+      <DependentUpon>UC_ProgressBar.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ValidateRule\建立入庫單_物料_板數_VR.cs" />
+    <Compile Include="Vendor.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ViewModel\PaneViewModel_WPF.cs" />
+    <Compile Include="ViewModel\MainWindowViewModel_WPF.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ViewModel\SearchViewModel.cs" />
+    <Compile Include="ViewModel\vm新建入庫單.cs" />
+    <Compile Include="ViewModel\vm新建出庫單.cs" />
+    <Compile Include="View\ErrorList.xaml.cs">
+      <DependentUpon>ErrorList.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\InputDialogSample.xaml.cs">
+      <DependentUpon>InputPasswordDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MessageBoxCustom.xaml.cs">
+      <DependentUpon>MessageBoxCustom.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Output.xaml.cs">
+      <DependentUpon>Output.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\PropertiesPane.xaml.cs">
+      <DependentUpon>PropertiesPane.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ServerExplorer.xaml.cs">
+      <DependentUpon>ServerExplorer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\SolutionExplorer.xaml.cs">
+      <DependentUpon>SolutionExplorer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\ToolBox.xaml.cs">
+      <DependentUpon>ToolBox.xaml</DependentUpon>
+    </Compile>
+    <Page Include="CopyContentEx\WpfApplication65.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="MainLoginWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="Styles\Blue.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Styles\CoreResourceDictionary.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Styles\DataWindowResourceDictionary.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Styles\UserControlResourceDictionary.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\UC_00挪位單狀態.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\UC_00出庫單歷史資料.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\UC_00挪位單歷史資料.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\UC_01設定_人員管理.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\UC_01設定_人員管理_新增員工.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\UC_00挪位單作業.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\UC_02查詢_儲位總表.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\人員群組管理\UC_01設定_人員群組管理.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\UC_02查詢_庫存.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\UC_04進出庫總表.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\人員群組管理\WN_01_設定_人員群組管理_新增.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\儲位管理\UC_01設定_儲位管理_New.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\儲位管理\WN_01設定_儲位管理_導入檔案.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\入庫單狀態\SplitVersion\UC_00入庫單狀態SplitMain.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\入庫單狀態\SplitVersion\UC_00入庫單狀態SplitMaterial.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\入庫單狀態\WN_00入庫單狀態_列印標籤.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\入庫單狀態\WN_00入庫單狀態_勾選輸入製令單.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\出庫單狀態\SplitVersion\UC_00出庫單狀態SplitMain.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\出庫單狀態\SplitVersion\UC_00出庫單狀態SplitMaterial.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\新建出庫單\UC_00建立出庫單A2.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\新建出庫單\UC_00建立出庫單A_挑選庫存.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\新建出庫單\UC_00建立出庫單A_欄位棧板.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\新建出庫單\UC_00建立出庫單A_欄位物料.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\UC_00出庫單狀態.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\UC_00入庫單歷史資料.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\UC_00入庫單狀態.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\UC_00出庫單狀態_棧板清單.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\建立入庫單\UC_00建立入庫單.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\建立入庫單\UC_00建立入庫單_T.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\建立入庫單\UC_00建立入庫單_T2.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\建立入庫單\UC_00建立入庫單_T3.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\建立入庫單\UC_00建立入庫單_物料.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\新建出庫單\UC_00建立出庫單A.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\新建出庫單\UC_00建立出庫單A_挑選入庫單.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\新建出庫單\UC_00建立出庫單A_欄位出庫單.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\儲位管理\UC_01設定_儲位管理.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\儲位管理\UC_01設定_儲位管理_新增儲位.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\UC_02查詢_儲位.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\UC_01設定_客戶管理.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\UC_01設定_廠商管理.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\UC_01設定_客戶管理_新增客戶.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\UC_01設定_廠商管理_新增廠商.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\UC_01設定_物料管理.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\UC_01設定_物料管理_新增物料.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\UC_01設定_資料庫設定.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\UC_03選擇_儲位.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\UC_99_ComboTest2.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\新建出庫單\UC_00建立出庫單A_選擇物料.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\新建出庫單\UC_00建立出庫單C.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControlTools\UC_ProgressBar.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ErrorList.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\InputPasswordDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\MessageBoxCustom.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\Output.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\PropertiesPane.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ServerExplorer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\SolutionExplorer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\ToolBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EntityDeploy Include="Model1.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Model1.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Model1.edmx.diagram">
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Properties\DataSources\ChgLocList.datasource" />
+    <None Include="Properties\DataSources\ChgLocListHistory.datasource" />
+    <None Include="Properties\DataSources\Customer.datasource" />
+    <None Include="Properties\DataSources\Employee.datasource" />
+    <None Include="Properties\DataSources\Loc.datasource" />
+    <None Include="Properties\DataSources\Material.datasource" />
+    <None Include="Properties\DataSources\MaterialInfo.datasource" />
+    <None Include="Properties\DataSources\StockInList.datasource" />
+    <None Include="Properties\DataSources\StockInListMaterial.datasource" />
+    <None Include="Properties\DataSources\StockInListPallet.datasource" />
+    <None Include="Properties\DataSources\StockOutList.datasource" />
+    <None Include="Properties\DataSources\StockOutListMaterial.datasource" />
+    <None Include="Properties\DataSources\StockOutListPallet.datasource" />
+    <None Include="Properties\DataSources\Vendor.datasource" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+    <None Include="TaiJinnDataSet.xsc">
+      <DependentUpon>TaiJinnDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="TaiJinnDataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>TaiJinnDataSet.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="TaiJinnDataSet.xss">
+      <DependentUpon>TaiJinnDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="VisualStudioDocking_WPF_TemporaryKey.pfx" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Docking\bullet_toggle_minus.png" />
+    <Resource Include="Images\Docking\bullet_toggle_plus.png" />
+    <Resource Include="Images\Docking\connect_to_database.png" />
+    <Resource Include="Images\Docking\connect_to_server.png" />
+    <Resource Include="Images\Docking\data.png" />
+    <Resource Include="Images\Docking\data_white.png" />
+    <Resource Include="Images\Docking\ErrorList\delete.png" />
+    <Resource Include="Images\Docking\ErrorList\information.png" />
+    <Resource Include="Images\Docking\ErrorList\warning.png" />
+    <Resource Include="Images\Docking\icon1.png" />
+    <Resource Include="Images\Docking\icon2.png" />
+    <Resource Include="Images\Docking\lightning.png" />
+    <Resource Include="Images\Docking\Output\01.png" />
+    <Resource Include="Images\Docking\Output\02.png" />
+    <Resource Include="Images\Docking\Output\03.png" />
+    <Resource Include="Images\Docking\Output\04.png" />
+    <Resource Include="Images\Docking\Output\05.png" />
+    <Resource Include="Images\Docking\Products\Big\Docking.png" />
+    <Resource Include="Images\Docking\properties_icon.png" />
+    <Resource Include="Images\Docking\refresh.png" />
+    <Resource Include="Images\Docking\server.png" />
+    <Resource Include="Images\Docking\ServerExplorer\database_connect.png" />
+    <Resource Include="Images\Docking\ServerExplorer\database_connect_white.png" />
+    <Resource Include="Images\Docking\ServerExplorer\event_log.png" />
+    <Resource Include="Images\Docking\ServerExplorer\event_log_white.png" />
+    <Resource Include="Images\Docking\ServerExplorer\folder.png" />
+    <Resource Include="Images\Docking\ServerExplorer\folder_open_white.png" />
+    <Resource Include="Images\Docking\ServerExplorer\folder_white.png" />
+    <Resource Include="Images\Docking\ServerExplorer\hristov.png" />
+    <Resource Include="Images\Docking\ServerExplorer\hristov_white.png" />
+    <Resource Include="Images\Docking\ServerExplorer\management_classes.png" />
+    <Resource Include="Images\Docking\ServerExplorer\management_classes_white.png" />
+    <Resource Include="Images\Docking\ServerExplorer\management_events.png" />
+    <Resource Include="Images\Docking\ServerExplorer\message_queues.png" />
+    <Resource Include="Images\Docking\ServerExplorer\message_queues_white.png" />
+    <Resource Include="Images\Docking\ServerExplorer\performance_counters.png" />
+    <Resource Include="Images\Docking\ServerExplorer\references.png" />
+    <Resource Include="Images\Docking\ServerExplorer\references_white.png" />
+    <Resource Include="Images\Docking\ServerExplorer\servers.png" />
+    <Resource Include="Images\Docking\ServerExplorer\servers_white.png" />
+    <Resource Include="Images\Docking\ServerExplorer\services.png" />
+    <Resource Include="Images\Docking\ServerExplorer\services_white.png" />
+    <Resource Include="Images\Docking\servers.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\assembly.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\assembly_white.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\bin.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\data.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\data_white.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\description.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\enumeration.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\enumeration_white.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\folder.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\folder_white.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\icon1.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\icon11.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\icon2.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\icon3.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\icon4.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\icon5.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\icon6.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\icon7.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\icon8.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\icon9.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\image.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\image_white.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\namespace.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\namespace_white.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\properties.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\properties_white.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\references.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\references_white.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\usercontrol.png" />
+    <Resource Include="Images\Docking\SolutionExplorer\_image.png" />
+    <Resource Include="Images\Docking\sortasc.png" />
+    <Resource Include="Images\Docking\stop_refresh.png" />
+    <Resource Include="Images\Docking\Toolbox\chartview.png" />
+    <Resource Include="Images\Docking\Toolbox\datafilter.png" />
+    <Resource Include="Images\Docking\Toolbox\dataform.png" />
+    <Resource Include="Images\Docking\Toolbox\datapager.png" />
+    <Resource Include="Images\Docking\Toolbox\imageeditor.png" />
+    <Resource Include="Images\Docking\Toolbox\map.png" />
+    <Resource Include="Images\Docking\Toolbox\pdfviewer.png" />
+    <Resource Include="Images\Docking\Toolbox\pivotgrid.png" />
+    <Resource Include="Images\Docking\Toolbox\radbook_sl.png" />
+    <Resource Include="Images\Docking\Toolbox\radcontextmenu_sl.png" />
+    <Resource Include="Images\Docking\Toolbox\radcoverflow_sl.png" />
+    <Resource Include="Images\Docking\Toolbox\radcube_sl.png" />
+    <Resource Include="Images\Docking\Toolbox\radmenu_sl.png" />
+    <Resource Include="Images\Docking\Toolbox\radoutlookbar_sl.png" />
+    <Resource Include="Images\Docking\Toolbox\radpanelbar_sl.png" />
+    <Resource Include="Images\Docking\Toolbox\radribbonbar_sl.png" />
+    <Resource Include="Images\Docking\Toolbox\radribboncontextualgroupcontainer_sl.png" />
+    <Resource Include="Images\Docking\Toolbox\radribbonwindow_sl.png" />
+    <Resource Include="Images\Docking\Toolbox\radrichtextboxribbonui_sl.png" />
+    <Resource Include="Images\Docking\Toolbox\radrichtextbox_sl.png" />
+    <Resource Include="Images\Docking\Toolbox\radscheduler_sl.png" />
+    <Resource Include="Images\Docking\Toolbox\radslider_sl.png" />
+    <Resource Include="Images\Docking\Toolbox\radtabcontrol_sl.png" />
+    <Resource Include="Images\Docking\Toolbox\radtileview_sl.png" />
+    <Resource Include="Images\Docking\Toolbox\radtoolbar_sl.png" />
+    <Resource Include="Images\Docking\Toolbox\radtreelist_sl.png" />
+    <Resource Include="Images\Docking\Toolbox\radtreeview_sl.png" />
+    <Resource Include="Images\Docking\Toolbox\radwindow_sl.png" />
+    <Resource Include="Images\Docking\Toolbox\richtextbox.png" />
+    <Resource Include="Images\Docking\Toolbox\sparklines.png" />
+    <Resource Include="Images\Docking\Toolbox\timebar.png" />
+    <Resource Include="Images\Docking\Toolbox\timeline.png" />
+    <Resource Include="Images\Docking\Toolbox\treemapandpivotmap.png" />
+    <Resource Include="Images\Docking\_data.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Readme.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Docking\ServerExplorer\00-History.png" />
+    <Resource Include="Images\Docking\ServerExplorer\00-ThListSolid.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\Docking\ServerExplorer\00-FileMedicalSolid.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\icons\24.ico" />
+    <Resource Include="Images\icons\iconfinder-24.png" />
+    <Resource Include="Images\icons\iconfinder-32.png" />
+    <Resource Include="Images\icons\iconfinder-48.png" />
+    <Resource Include="Images\icons\iconfinder-64.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Readme_Program.txt" />
+    <Resource Include="Images\network\icons8-connected-52.png" />
+    <Resource Include="Images\network\icons8-disconnected-48.png" />
+    <Resource Include="Images\question\icons8-question-30.png" />
+    <Resource Include="24.ico" />
+    <Content Include="Model1.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model1.edmx</DependentUpon>
+      <LastGenOutput>Model1.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Model1.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model1.edmx</DependentUpon>
+      <LastGenOutput>Model1.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\FilterDataGrid\FilterDataGrid.csproj">
+      <Project>{1284f448-055d-49b6-9a1b-81e9bbf447c8}</Project>
+      <Name>FilterDataGrid</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="..\packages\MaterialDesignThemes.4.8.1-ci218\build\MaterialDesignThemes.targets" Condition="Exists('..\packages\MaterialDesignThemes.4.8.1-ci218\build\MaterialDesignThemes.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\MaterialDesignThemes.4.8.1-ci218\build\MaterialDesignThemes.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\MaterialDesignThemes.4.8.1-ci218\build\MaterialDesignThemes.targets'))" />
+    <Error Condition="!Exists('..\packages\Fody.6.7.0\build\Fody.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Fody.6.7.0\build\Fody.targets'))" />
+    <Error Condition="!Exists('..\packages\PropertyChanged.Fody.4.1.0\build\PropertyChanged.Fody.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\PropertyChanged.Fody.4.1.0\build\PropertyChanged.Fody.props'))" />
+  </Target>
+  <Import Project="..\packages\Fody.6.7.0\build\Fody.targets" Condition="Exists('..\packages\Fody.6.7.0\build\Fody.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

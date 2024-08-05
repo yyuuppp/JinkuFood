@@ -1,0 +1,229 @@
+﻿<UserControl x:Class="VisualStudioDocking.UserControls.UC_00出庫單狀態_單號列表"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:model="clr-namespace:VisualStudioDocking.Model"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:VisualStudioDocking="clr-namespace:VisualStudioDocking"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:local="clr-namespace:VisualStudioDocking.UserControls"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+             TextElement.FontWeight="Regular"
+             TextElement.FontSize="13"
+             TextOptions.TextFormattingMode="Ideal"
+             TextOptions.TextRenderingMode="Auto"
+             Background="{DynamicResource MaterialDesignPaper}"
+             FontFamily="{DynamicResource MaterialDesignFont}">
+    <UserControl.Resources>
+        <CollectionViewSource x:Key="stockOutListViewSource"
+                              d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:StockOutList}}" />
+      
+
+        <CollectionViewSource x:Key="stockOutListPalletViewSource"
+                              d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:StockOutListPallet}}" />
+
+
+        <!--<RoutedUICommand x:Key="modifyCommand"
+                         Text="Modify" />
+        <RoutedUICommand x:Key="cancelCommand"
+                         Text="Modify" />
+        <RoutedUICommand x:Key="sendCommand"
+                         Text="Send" />
+        <RoutedUICommand x:Key="directCommand"
+                         Text="Direct" />
+        <RoutedUICommand x:Key="copyCommand"
+                         Text="Copy" />
+        <RoutedUICommand x:Key="gridListChangeCommand"
+                         Text="ChangeList" />-->
+       
+    </UserControl.Resources>
+    <UserControl.CommandBindings>
+
+        <!--<CommandBinding Command="{StaticResource modifyCommand}"
+                        Executed="ModifyCommandHandler" />
+        <CommandBinding Command="{StaticResource cancelCommand}"
+                        Executed="CancelCommandHandler" />
+        <CommandBinding Command="{StaticResource sendCommand}"
+                        Executed="SendCommandHandler" />
+        <CommandBinding Command="{StaticResource directCommand}"
+                        Executed="DirectCommandHandler" />
+        <CommandBinding Command="{StaticResource copyCommand}"
+                        Executed="{Binding CopyCommandHandler}" />-->
+
+        <!--<CommandBinding Command= "ApplicationCommands.New" 
+                        Executed="{Binding GridListChangeCommand}" />-->
+
+        
+    </UserControl.CommandBindings>
+    <StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <Label Content="出庫單列表"
+                   FontSize="16"
+                   HorizontalContentAlignment="Center"
+                   VerticalContentAlignment="Center"
+                   HorizontalAlignment="Center"></Label>
+            <Button x:Name="btnUpdateView"
+                    Content="更新"                    
+                    Command="{Binding  DataContext.UpdateListCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"                   
+                    Margin="2"
+                    Padding="7"
+                    FontSize="11"
+                    Background="#4da7e3"></Button>
+        </StackPanel>
+        <DataGrid x:Name="gridStockOutLists"
+                  AlternatingRowBackground="LightSteelBlue"
+                  CellStyle="{StaticResource Body_Content_DataGrid_Centering}"
+                  model:DataGridBehavior.DisplayRowNumber="True"
+                  AutoGenerateColumns="False"
+                  EnableRowVirtualization="false"
+                  HeadersVisibility="All"
+                  ColumnWidth="*"
+                  CanUserAddRows="false"
+                  SelectionMode="Extended"
+                  SelectionUnit="FullRow"
+                  IsReadOnly="true"
+                  ItemsSource="{Binding Source={StaticResource stockOutListViewSource}}"
+                  SelectedItem="{Binding SelectedList, Mode=OneWayToSource}"
+                  Height="300">
+
+
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="SelectionChanged">
+                    <i:InvokeCommandAction Command="{Binding DataContext.GridListChangeCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                           CommandParameter="{Binding SelectedItem, RelativeSource={RelativeSource AncestorType=DataGrid}}" />
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
+            <DataGrid.Columns>
+                <DataGridTextColumn x:Name="單號Column"
+                                    Binding="{Binding 單號}"
+                                    HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                                    Header="單號">
+                    
+                </DataGridTextColumn>
+
+                <DataGridTextColumn x:Name="客戶編號Column"
+                                    Binding="{Binding 客戶編號}"
+                                    HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                                    Header="客戶編號">
+                    
+                </DataGridTextColumn>
+
+                <DataGridTextColumn x:Name="客戶名稱Column"
+                                    Binding="{Binding 客戶名稱}"
+                                    HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                                    Header="客戶名稱">
+                    
+                </DataGridTextColumn>
+
+                <DataGridTextColumn x:Name="創建人員Column"
+                                    Binding="{Binding 創建人員}"
+                                    HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                                    Header="創建人員">
+                   
+                </DataGridTextColumn>
+
+                <DataGridTextColumn x:Name="狀態Column"
+                                    Binding="{Binding 狀態}"
+                                    HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                                    Header="狀態">
+                    
+                </DataGridTextColumn>
+
+                <DataGridTextColumn x:Name="備註Column"
+                                    Binding="{Binding 備註}"
+                                    HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                                    Header="備註">
+                   
+                </DataGridTextColumn>
+
+
+                <DataGridTemplateColumn CellStyle="{StaticResource EditAndDeletedCellStyle}"
+                                        Header="派送"
+                                        Width="60"
+                                        HeaderStyle="{StaticResource OrderActionGridHeaderStyle}"
+                                        IsReadOnly="False">
+
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                 
+                                <Button  Command="{Binding SendCommand}"
+                                         Template="{StaticResource SendButton}" />
+                            </Grid>
+
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn CellStyle="{StaticResource EditAndDeletedCellStyle}"
+                                        Header="取消"
+                                        Width="60"
+                                        HeaderStyle="{StaticResource OrderActionGridHeaderStyle}"
+                                        IsReadOnly="False">
+
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Button Command="{Binding CancelCommand}"
+                                        Template="{StaticResource DeleteButton}" />
+                            </Grid>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn CellStyle="{StaticResource EditAndDeletedCellStyle}"
+                                        Header="入帳"
+                                        Width="60"
+                                        HeaderStyle="{StaticResource OrderActionGridHeaderStyle}"
+                                        IsReadOnly="False">
+
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Button Command="{Binding DirectCommand}"
+                                        Template="{StaticResource DirectButton}" />
+                            </Grid>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn CellStyle="{StaticResource EditAndDeletedCellStyle}"
+                                        Header="修改"
+                                        Width="60"
+                                        HeaderStyle="{StaticResource OrderModifyGridHeaderStyle}"
+                                        IsReadOnly="False">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Button  Command="{Binding ModifyCommand}"
+                                         Template="{StaticResource EditButton}" />
+                            </Grid>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+
+                <DataGridTemplateColumn CellStyle="{StaticResource EditAndDeletedCellStyle}"
+                                        Header="複製"
+                                        Width="60"
+                                        HeaderStyle="{StaticResource OrderModifyGridHeaderStyle}"
+                                        IsReadOnly="False"
+                                        Visibility="Collapsed">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Button  Command="{Binding CopyCommand}"
+                                         Template="{StaticResource CopyButton}" />
+                            </Grid>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+
+            </DataGrid.Columns>
+        </DataGrid>
+    </StackPanel>
+</UserControl>

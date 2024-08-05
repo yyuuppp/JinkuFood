@@ -1,0 +1,225 @@
+﻿<UserControl x:Class="VisualStudioDocking.UserControls.新建出庫單.UC_00建立出庫單A_欄位出庫單"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:VisualStudioDocking.UserControls"
+             xmlns:filtermodel="clr-namespace:VisualStudioDocking.FilterModel"
+             xmlns:VisualStudioDocking="clr-namespace:VisualStudioDocking"
+             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+             mc:Ignorable="d"
+             d:DesignHeight="450"
+             d:DesignWidth="800"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+             TextElement.FontWeight="Regular"
+             TextElement.FontSize="13"
+             TextOptions.TextFormattingMode="Ideal"
+             TextOptions.TextRenderingMode="Auto"
+             Background="{DynamicResource MaterialDesignPaper}"
+             FontFamily="{DynamicResource MaterialDesignFont}">
+    <UserControl.Resources>
+        <RoutedUICommand x:Key="ApplyNoCommand"
+                         Text="Add" />
+        <CollectionViewSource x:Key="customerViewSource"
+                              d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:Customer}}" />
+    </UserControl.Resources>
+    <UserControl.CommandBindings>
+        <CommandBinding Command="{StaticResource ApplyNoCommand}"
+                        Executed="ApplyNoCommandHandler" />
+    </UserControl.CommandBindings>
+    <StackPanel Margin="10,12,12,10"
+                DataContext="{Binding StockOutList}"
+                TextElement.FontSize="12"
+                TextElement.FontWeight="Medium">
+        <Grid Margin="5">
+            <Grid.Resources>
+                <Style x:Key="{x:Type Label}"
+                       BasedOn="{StaticResource {x:Type Label}}"
+                       TargetType="Label">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Label">
+                                <Border>
+                                    <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                      RecognizesAccessKey="False" />
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Grid.Resources>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="100" />
+                <!--SharedSizeGroup="Label"-->
+                <ColumnDefinition Width="200" />
+                <ColumnDefinition Width="100" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30" />
+                <RowDefinition Height="30" />
+                <RowDefinition Height="30" />
+                <RowDefinition Height="30" />
+                <RowDefinition Height="30" />
+                <RowDefinition Height="30" />
+                <RowDefinition Height="30" />
+            </Grid.RowDefinitions>
+
+            <Rectangle Grid.ColumnSpan="2"
+                       Grid.Row="0"
+                       Fill="AliceBlue" />
+
+            <Label Grid.Column="0"
+                   Content="出庫單號"
+                   VerticalAlignment="Center" />
+
+            <TextBox Name="lbl出庫單號"
+                     Grid.Column="1"
+                     VerticalAlignment="Center"
+                     IsReadOnly="true"
+                     Foreground="Gray"
+                     Text="{Binding 單號, Mode=TwoWay, NotifyOnValidationError=true,   
+                        UpdateSourceTrigger=PropertyChanged,
+                        ValidatesOnExceptions=true}" />
+
+            <Button Name="btn申請單號"
+                    FontSize="12"
+                    Margin="5,2,5,2"
+                    Padding="4"
+                    Height="30"
+                    Width="70"
+                    Content="申請單號"
+                    Background="#4da7e3"
+                    BorderThickness="0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    Grid.Column="2"
+                    Command="{StaticResource ApplyNoCommand}">
+
+            </Button>
+
+            <Label Grid.Column="0"
+                   Grid.Row="1"                
+                   Content="客戶編號"
+                   VerticalAlignment="Center" />
+            <!--<TextBox 
+                    Grid.Column="1"
+                     Grid.Row="1"
+                     VerticalAlignment="Center"
+                     IsReadOnly="true"
+                     Foreground="Gray"
+                     Text="{Binding 客戶編號, Mode=TwoWay, NotifyOnValidationError=true,   
+                        UpdateSourceTrigger=PropertyChanged,
+                        ValidatesOnExceptions=true}" />-->
+
+            <ComboBox x:Name="cbo客戶編號"
+                      DisplayMemberPath="客戶編號"
+                      Grid.Column="1"
+                      Grid.Row="1"
+                      SelectedIndex="-1"
+                      SelectionChanged="cbo客戶編號_SelectionChanged"
+                      ItemsSource="{Binding CustomerData, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}, AncestorLevel=1 }}"
+                      Text="{Binding 客戶編號, Mode=TwoWay}" />
+
+            <!--<ComboBox x:Name="cbo客戶編號"
+                      DisplayMemberPath="客戶編號"
+                      ItemsSource="{Binding CustomerData, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}, AncestorLevel=1}}"
+                      IsEnabled="true"
+                      Grid.Column="1"
+                      Grid.Row="1"
+                      Text="{Binding 客戶編號, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}"
+                      IsDropDownOpen="False"
+                      SelectedIndex="-1" />-->
+
+            <Rectangle Grid.ColumnSpan="2"
+                       Grid.Row="2"
+                       Fill="AliceBlue" />
+
+            <Label Grid.Column="0"
+                   Grid.Row="2"
+                   Content="客戶名"
+                   VerticalAlignment="Center" />
+
+            <ComboBox x:Name="cbo客戶名"
+                      DisplayMemberPath="客戶名"
+                      Grid.Column="1"
+                      Grid.Row="2"
+                      SelectedIndex="-1"
+                      SelectionChanged="cbo客戶名_SelectionChanged"
+                      Visibility="Visible"
+                      ItemsSource="{Binding CustomerData, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}, AncestorLevel=1}}"
+                      IsDropDownOpen="False"
+                      Text="{Binding 客戶名, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}" />
+
+            <!--<TextBox Text="{Binding Path=Text, Mode=TwoWay,  ElementName=cbo客戶名}"
+                     Grid.Column="3"
+                     Grid.Row="2"
+                     IsReadOnly="true"
+                     Foreground="Gray" />-->
+
+            <Label Grid.Column="0"
+                   Grid.Row="3"
+                   Content="創建人員"
+                   VerticalAlignment="Center" />
+
+            <TextBox Name="lbl創建人員"
+                     Text="{Binding 創建人員, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}"
+                     Grid.Column="1"
+                     Grid.Row="3"
+                     IsReadOnly="true"
+                     Foreground="Gray"
+                     VerticalAlignment="Center" />
+
+            <Rectangle Grid.ColumnSpan="2"
+                       Grid.Row="4"
+                       Fill="AliceBlue" />
+            <Label Grid.Column="0"
+                   Grid.Row="4"
+                   Content="狀態"
+                   VerticalAlignment="Center" />
+
+            <TextBox Name="lbl狀態"
+                     Text="{Binding 狀態, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}"
+                     Grid.Column="1"
+                     Grid.Row="4"
+                     IsReadOnly="true"
+                     Foreground="Gray"
+                     VerticalAlignment="Center">
+
+            </TextBox>
+
+            <Label Grid.Column="0"
+                   Grid.Row="5"
+                   Content="備註"
+                   VerticalAlignment="Center" />
+
+            <TextBox Name="tb備註"
+                     Grid.Column="1"
+                     Grid.Row="5"
+                     VerticalAlignment="Center"
+                     Text="{Binding 備註, Mode=TwoWay, NotifyOnValidationError=true,    ValidatesOnExceptions=true}" />
+
+            <Label Grid.Column="0"
+                   Grid.Row="6"
+                   Content="製令單"
+                   VerticalAlignment="Center" />
+
+            <TextBox Name="tb製令單"
+                     Grid.Column="1"
+                     Grid.Row="6"
+                     VerticalAlignment="Center"
+                     Text="{Binding 管制碼, Mode=TwoWay, NotifyOnValidationError=true,    ValidatesOnExceptions=true}" />
+
+        </Grid>
+
+        <!--<Button Content="挑選出庫物料"
+                FontSize="12"
+                Margin="25,0,25,0"
+                Padding="7"
+                Background="#4da7e3"
+                Command="{Binding AddMaterialCommand}" />-->
+    </StackPanel>
+</UserControl>
