@@ -1542,12 +1542,12 @@ namespace VisualStudioDocking.UserControls.入庫單狀態.SplitVersion
 
                 
                 StockInList CurrentList = db.StockInLists.Where(s => s.單號.Equals(SelectedMaterial.單號)).FirstOrDefault();
-                StockInListMaterial CurrentMaterial = db.StockInListMaterials.Where(s => s.單號.Equals(SelectedPallet.單號) && s.物料編號.Equals(SelectedPallet.物料編號)).FirstOrDefault();
+                StockInListMaterial CurrentMaterial = db.StockInListMaterials.Where(s => s.單號.Equals(SelectedMaterial.單號) && s.物料編號.Equals(SelectedMaterial.物料編號)).FirstOrDefault();
 
-                List<StockInListPallet> CurrentPallets = db.StockInListPallets.Where(s => s.單號.Equals(SelectedPallet.單號)).ToList();
+                List<StockInListPallet> CurrentPallets = db.StockInListPallets.Where(s => s.單號.Equals(SelectedMaterial.單號)).ToList();
 
 
-                List<StockInListPallet> MaterialPallets = CurrentPallets.Where(s => s.單號.Equals(SelectedPallet.單號) && s.物料編號.Equals(CurrentMaterial.物料編號)).ToList();
+                List<StockInListPallet> MaterialPallets = CurrentPallets.Where(s => s.單號.Equals(SelectedMaterial.單號) && s.物料編號.Equals(SelectedMaterial.物料編號)).ToList();
 
                 if (CurrentList == null)
                 {
@@ -1835,7 +1835,7 @@ namespace VisualStudioDocking.UserControls.入庫單狀態.SplitVersion
 
                 if (tmpMaterial != null)
                 {
-                    plists = db.StockInListPallets.Where(s => s.單號.Equals(單號) && s.序號 == tmpPallet.序號).ToList();
+                    plists = db.StockInListPallets.Where(s => s.單號.Equals(單號) && s.序號 == tmpMaterial.序號).ToList();
                 } else
                 {
                     plists = db.StockInListPallets.Where(s => s.單號.Equals(單號) && s.序號 == 1).ToList();

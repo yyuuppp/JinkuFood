@@ -170,7 +170,7 @@ namespace VisualStudioDocking.UserControls.出庫單狀態.SplitVersion
             try
             { 
                 StockOutListMaterial tmpMaterial = null;
-            StockOutListPallet tmpPallet = null; 
+                StockOutListPallet tmpPallet = null; 
 
             if (SelectedMaterial != null && String.IsNullOrEmpty(SelectedMaterial.單號) == false)
             {
@@ -193,7 +193,7 @@ namespace VisualStudioDocking.UserControls.出庫單狀態.SplitVersion
 
             if (tmpMaterial != null)
             {
-                plists = db.StockOutListPallets.Where(s => s.單號.Equals(單號) && s.序號 == tmpPallet.序號 && s.次序號 == tmpPallet.次序號).ToList();
+                plists = db.StockOutListPallets.Where(s => s.單號.Equals(單號) && s.序號 == tmpMaterial.序號).ToList();
             } else
             {
                 plists = db.StockOutListPallets.Where(s => s.單號.Equals(單號) && s.序號 == 1).ToList();

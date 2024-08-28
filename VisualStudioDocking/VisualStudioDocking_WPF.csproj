@@ -29,7 +29,7 @@
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
     <InstallUrl>http://bunnydb.synology.me/joomla/TaiJinnWMS/</InstallUrl>
-    <ApplicationRevision>5</ApplicationRevision>
+    <ApplicationRevision>6</ApplicationRevision>
     <ApplicationVersion>1.0.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
@@ -278,6 +278,7 @@
     <Compile Include="Converters\出庫單狀態_單號_派送_Converter.cs" />
     <Compile Include="Converters\出庫單狀態_單號_結帳_Converter.cs" />
     <Compile Include="Converters\建立入庫單_棧板_增加_Converter.cs" />
+    <Compile Include="Converters\建立入庫單_棧板_派送人員_Readonly_Converter.cs" />
     <Compile Include="Converters\建立入庫單_物料_修改_Converter.cs" />
     <Compile Include="Converters\建立入庫單_物料_刪除_Converter.cs" />
     <Compile Include="Converters\建立出庫單A_刪除綁定_Converter.cs" />
@@ -286,6 +287,7 @@
     <Compile Include="Converters\建立入庫單_棧板_位置_BtnEnabled_Converter.cs" />
     <Compile Include="Converters\建立入庫單_棧板_數量_Readonly_Converter.cs" />
     <Compile Include="Converters\建立入庫單_棧板_數量_Foreground_Converter.cs" />
+    <Compile Include="Converters\建立出庫單_棧板_派送人員_Readonly_Converter.cs" />
     <Compile Include="Converters\挪位單狀態_單號_入帳_Converter.cs" />
     <Compile Include="Converters\挪位單狀態_單號_取消_Converter.cs" />
     <Compile Include="Converters\挪位單狀態_單號_派送_Converter.cs" />
@@ -603,15 +605,6 @@
       <DependentUpon>UC_00建立入庫單.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\建立入庫單\UC_00建立入庫單_RoutedEvent.cs" />
-    <Compile Include="UserControls\建立入庫單\UC_00建立入庫單_T.xaml.cs">
-      <DependentUpon>UC_00建立入庫單_T.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\建立入庫單\UC_00建立入庫單_T2.xaml.cs">
-      <DependentUpon>UC_00建立入庫單_T2.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\建立入庫單\UC_00建立入庫單_T3.xaml.cs">
-      <DependentUpon>UC_00建立入庫單_T3.xaml</DependentUpon>
-    </Compile>
     <Compile Include="UserControls\建立入庫單\UC_00建立入庫單_物料.xaml.cs">
       <DependentUpon>UC_00建立入庫單_物料.xaml</DependentUpon>
     </Compile>
@@ -847,18 +840,6 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="UserControls\建立入庫單\UC_00建立入庫單.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="UserControls\建立入庫單\UC_00建立入庫單_T.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="UserControls\建立入庫單\UC_00建立入庫單_T2.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="UserControls\建立入庫單\UC_00建立入庫單_T3.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

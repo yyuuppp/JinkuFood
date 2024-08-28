@@ -37,6 +37,7 @@
         <converters:建立入庫單_物料_修改_Converter x:Key="建立入庫單_物料_修改_Converter" />
         <converters:建立入庫單_棧板_刪除_Converter x:Key="建立入庫單_棧板_刪除_Converter" />
         <converters:建立入庫單_棧板_增加_Converter x:Key="建立入庫單_棧板_增加_Converter" />
+        <converters:建立入庫單_棧板_派送人員_Readonly_Converter x:Key="建立入庫單_棧板_派送人員_Readonly_Converter" />
         
         <converters:建立入庫單_棧板_數量_Readonly_Converter x:Key="建立入庫單_棧板_數量_Readonly_Converter" />
         <converters:建立入庫單_棧板_數量_Foreground_Converter x:Key="建立入庫單_棧板_數量_Foreground_Converter" />
@@ -69,6 +70,10 @@
                               d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:MaterialInfo}}" />
         <CollectionViewSource x:Key="customerViewSource"
                               d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:Customer}}" />
+
+        <CollectionViewSource x:Key="employeeViewSource"
+                        d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:Employee}}" />
+
         <copycontent:MyCopyCommand x:Key="CopyCommand" />
 
     </UserControl.Resources>
@@ -88,16 +93,17 @@
         <Grid.RowDefinitions>
             <RowDefinition />
             <RowDefinition Height="5" />
-            <RowDefinition />
-            <RowDefinition />
-            <RowDefinition />
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="5" />
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="40"/>
         </Grid.RowDefinitions>
 
         <StackPanel  Grid.Row="0"  Margin="10,12,12,10"
                         DataContext="{Binding StockInList}"
                         TextElement.FontSize="12"
                         TextElement.FontWeight="Medium">
-            <Grid  Margin="5">
+            <Grid  Margin="0">
                 <Grid.Resources>
                     <Style x:Key="{x:Type Label}"
                                BasedOn="{StaticResource {x:Type Label}}"
@@ -278,9 +284,12 @@
               ResizeBehavior="PreviousAndNext">
             
         </GridSplitter>
-            
-        
-         <DataGrid x:Name="gridMaterial"
+
+        <!--<Border CornerRadius="6"
+                BorderBrush="Gray"
+                Background="AliceBlue"
+                BorderThickness="2" Grid.Row="2">-->
+            <DataGrid x:Name="gridMaterial"
                            Grid.Row="2"
                               SelectedItem="{Binding  Path=SelectedMaterial, Mode=TwoWay}"
                               Margin="5"
@@ -299,167 +308,176 @@
                               ScrollViewer.VerticalScrollBarVisibility="Auto"
                               ScrollViewer.HorizontalScrollBarVisibility="Auto"
                           >
-            <DataGrid.Resources>
-                <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}"
+                <DataGrid.Resources>
+                    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}"
                              Color="LightGoldenrodYellow" />
-                <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}"
+                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}"
                              Color="CadetBlue" />
-            </DataGrid.Resources>
-            <DataGrid.ContextMenu>
-                <ContextMenu>
-                    <MenuItem Command="Copy" />
-                </ContextMenu>
-            </DataGrid.ContextMenu>
-            <DataGrid.Columns>
-                        <DataGridTemplateColumn HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                </DataGrid.Resources>
+                <DataGrid.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Command="Copy" />
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                                     CellStyle="{StaticResource EditAndDeletedCellStyle}"
                                                     Header="增加"
                                                     IsReadOnly="False">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <Grid>
-                                        <Button  Click="addMaterial"
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Button  Click="addMaterial"
                                                      Template="{StaticResource AddButton}">
 
-                                            <!--<Button.Style>
+                                        <!--<Button.Style>
                                                 <Style TargetType="Button">
                                                     <Setter Property="Content"
                                                             Value="{materialDesign:PackIcon plus}" />
                                                 </Style>
                                             </Button.Style>-->
-                                        </Button>
-                                    </Grid>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
+                                    </Button>
+                                </Grid>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
 
-                        <DataGridTextColumn x:Name="序號Column"
+                    <DataGridTextColumn x:Name="序號Column"
                                                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                                 Header="序號"
                                                 Binding="{Binding 序號}">
-                            <!--<DataGridTextColumn.CellStyle>
+                        <!--<DataGridTextColumn.CellStyle>
                                 <Style>
                                     <Setter Property="FrameworkElement.HorizontalAlignment"
                                             Value="Center" />
                                 </Style>
                             </DataGridTextColumn.CellStyle>-->
-                        </DataGridTextColumn>
+                    </DataGridTextColumn>
 
-                        <DataGridTextColumn x:Name="物料編號Column"
+                    <DataGridTextColumn x:Name="物料編號Column"
                                                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                                 Header="物料編號"
                                                 Binding="{Binding 物料編號}" />
 
-                        <DataGridTextColumn x:Name="物料品名Column"
+                    <DataGridTextColumn x:Name="物料品名Column"
                                                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                                 Header="物料品名"
                                                 Binding="{Binding 物料品名}" />
 
-                        <!--<DataGridTextColumn x:Name="英文名稱Column"
+                    <!--<DataGridTextColumn x:Name="英文名稱Column"
                                             Width="Auto"
                                             Header="英文名稱"
                                             Binding="{Binding 英文名稱}" />-->
 
-                        <DataGridTextColumn x:Name="廠商編號Column"
+                    <DataGridTextColumn x:Name="廠商編號Column"
                                                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                                 Header="廠商編號"
                                                 Binding="{Binding 廠商編號}" />
 
-                        <DataGridTextColumn x:Name="廠商名稱Column"
+                    <DataGridTextColumn x:Name="廠商名稱Column"
                                                 Header="廠商名稱"
                                                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                                 Binding="{Binding 廠商名稱}" />
 
-                        <DataGridTextColumn x:Name="工令數量Column"
+                    <DataGridTextColumn x:Name="工令數量Column"
                                                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                                 Header="工令數量"
                                                 Binding="{Binding 工令數量}" />
 
 
-                        <DataGridTextColumn x:Name="總數量Column"
+                    <DataGridTextColumn x:Name="總數量Column"
                                                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                                 Header="總數量"
                                                 Binding="{Binding 總數量}" />
 
-                        <DataGridTextColumn x:Name="總板數Column"
+                    <DataGridTextColumn x:Name="總板數Column"
                                                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                                 Header="總板數"
                                                 Binding="{Binding 總板數}" />
 
-                        <DataGridTextColumn x:Name="預設儲位位置Column"
+                    <DataGridTextColumn x:Name="預設儲位位置Column"
                                                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                                 Header="預設儲位位置"
                                                 Binding="{Binding 預設儲位位置}" />
 
-                        <DataGridTextColumn x:Name="備註Column"
+                    <DataGridTextColumn x:Name="備註Column"
                                                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                                 Header="備註"
                                                 Binding="{Binding 備註}" />
 
-                        <DataGridTemplateColumn CellStyle="{StaticResource EditAndDeletedCellStyle}"
+                    <DataGridTemplateColumn CellStyle="{StaticResource EditAndDeletedCellStyle}"
                                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                                     Header="修改"
                                                     IsReadOnly="False">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <Grid>
-                                        <Button  Click="updateMaterial"
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Button  Click="updateMaterial"
                                                      Template="{StaticResource EditButton}">
-                                            <Button.IsEnabled>
-                                                <MultiBinding Converter="{StaticResource 建立入庫單_物料_修改_Converter}">
-                                                    <Binding Path="單號" />
-                                                    <Binding Path="物料編號" />
+                                        <Button.IsEnabled>
+                                            <MultiBinding Converter="{StaticResource 建立入庫單_物料_修改_Converter}">
+                                                <Binding Path="單號" />
+                                                <Binding Path="物料編號" />
 
-                                                </MultiBinding>
-                                            </Button.IsEnabled>
-                                        </Button>
-                                    </Grid>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                            <!-- 
+                                            </MultiBinding>
+                                        </Button.IsEnabled>
+                                    </Button>
+                                </Grid>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <!-- 
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Grid> -->
-                            <!--<Button Command="{Binding DataContext.EditCommand, ElementName=datagrid}"
+                        <!--<Button Command="{Binding DataContext.EditCommand, ElementName=datagrid}"
                                                 CommandParameter="{Binding ElementName=datagrid, Path=SelectedItem}"
                                                 Template="{StaticResource EditButton}" />-->
-                            <!-- 
+                        <!-- 
                                             <Button  Click="updateMaterial"
                                                      Template="{StaticResource EditButton}" />
                                         </Grid>
 
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate> -->
-                        </DataGridTemplateColumn>
+                    </DataGridTemplateColumn>
 
-                        <DataGridTemplateColumn  HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                    <DataGridTemplateColumn  HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                                      CellStyle="{StaticResource EditAndDeletedCellStyle}"
                                                      Header="刪除"
                                                      IsReadOnly="False">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <Grid>
-                                        <Button  Click="deleteMaterial"
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Button  Click="deleteMaterial"
                                                      Template="{StaticResource DeleteButton}">
-                                            <Button.IsEnabled>
-                                                <MultiBinding Converter="{StaticResource 建立入庫單_物料_刪除_Converter}">
-                                                    <!--<Binding Path="Items.Count"
+                                        <Button.IsEnabled>
+                                            <MultiBinding Converter="{StaticResource 建立入庫單_物料_刪除_Converter}">
+                                                <!--<Binding Path="Items.Count"
                                                                  ElementName="gridMaterial" />-->
-                                                    <Binding Path="單號" />
-                                                    <Binding Path="物料編號" />
-                                                </MultiBinding>
-                                            </Button.IsEnabled>
-                                        </Button>
-                                    </Grid>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-                    </DataGrid.Columns>
-                </DataGrid>
-             
+                                                <Binding Path="單號" />
+                                                <Binding Path="物料編號" />
+                                            </MultiBinding>
+                                        </Button.IsEnabled>
+                                    </Button>
+                                </Grid>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
 
-       
-         <DataGrid   Grid.Row="3" 
+
+        <!--</Border>-->
+
+
+        <GridSplitter Background="#4da7e3"
+               ResizeDirection="Rows"
+               Grid.Row="3"
+               HorizontalAlignment="Stretch"
+               VerticalAlignment="Stretch"
+               ResizeBehavior="PreviousAndNext"  >
+        </GridSplitter>
+        <DataGrid   Grid.Row="4" 
                             AutoGenerateColumns="False"
                               EnableRowVirtualization="True"
                               Margin="5"
@@ -478,132 +496,132 @@
                               ScrollViewer.CanContentScroll="True"
                               ScrollViewer.VerticalScrollBarVisibility="Auto"
                               ScrollViewer.HorizontalScrollBarVisibility="Auto">
-            <DataGrid.Resources>
-                <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}"
+                <DataGrid.Resources>
+                    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}"
                              Color="LightGoldenrodYellow" />
-                <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}"
+                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}"
                              Color="CadetBlue" />
-            </DataGrid.Resources>
-            <DataGrid.ContextMenu>
-                <ContextMenu>
-                    <MenuItem Command="Copy" />
-                </ContextMenu>
-            </DataGrid.ContextMenu>
-            <DataGrid.Columns>
+                </DataGrid.Resources>
+                <DataGrid.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Command="Copy" />
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
+                <DataGrid.Columns>
 
-                        <DataGridTemplateColumn HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                    <DataGridTemplateColumn HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                                     CellStyle="{StaticResource EditAndDeletedCellStyle}"
                                                     Header="增加"
                                                     IsReadOnly="False">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <Grid>
-                                        <Button  Click="addPallet"
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Button  Click="addPallet"
                                                      Template="{StaticResource AddButton}">
-                                            <Button.IsEnabled>
-                                                <MultiBinding Converter="{StaticResource 建立入庫單_棧板_增加_Converter}">
+                                        <Button.IsEnabled>
+                                            <MultiBinding Converter="{StaticResource 建立入庫單_棧板_增加_Converter}">
 
-                                                    <Binding Path="單號" />
-                                                    <Binding Path="入庫編號" />
-                                                </MultiBinding>
-                                            </Button.IsEnabled>
-                                        </Button>
-                                    </Grid>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-                        <DataGridTemplateColumn HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                                                <Binding Path="單號" />
+                                                <Binding Path="入庫編號" />
+                                            </MultiBinding>
+                                        </Button.IsEnabled>
+                                    </Button>
+                                </Grid>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                                     CellStyle="{StaticResource EditAndDeletedCellStyle}"
                                                     Header="刪除"
                                                     IsReadOnly="False">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <Grid>
-                                        <Button  Click="deletePallet"
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Button  Click="deletePallet"
                                                      Template="{StaticResource DeleteButton}">
-                                            <!--Visibility="{Binding 入庫編號, Converter={StaticResource 
+                                        <!--Visibility="{Binding 入庫編號, Converter={StaticResource 
      建立入庫單_棧板_刪除_Converter}}"-->
-                                            <Button.IsEnabled>
-                                                <MultiBinding Converter="{StaticResource 建立入庫單_棧板_刪除_Converter}">
+                                        <Button.IsEnabled>
+                                            <MultiBinding Converter="{StaticResource 建立入庫單_棧板_刪除_Converter}">
 
-                                                    <Binding Path="單號" />
-                                                    <Binding Path="入庫編號" />
-                                                </MultiBinding>
-                                            </Button.IsEnabled>
-                                        </Button>
-                                    </Grid>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
+                                                <Binding Path="單號" />
+                                                <Binding Path="入庫編號" />
+                                            </MultiBinding>
+                                        </Button.IsEnabled>
+                                    </Button>
+                                </Grid>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
 
-                        <DataGridTextColumn x:Name="序號Column1"
+                    <DataGridTextColumn x:Name="序號Column1"
                                                 Binding="{Binding 序號}"
                                                 Header="序號"
                                                 IsReadOnly="true"
                                                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}">
 
-                        </DataGridTextColumn>
-                        <DataGridTextColumn x:Name="次序號Column"
+                    </DataGridTextColumn>
+                    <DataGridTextColumn x:Name="次序號Column"
                                                 Binding="{Binding 次序號}"
                                                 Header="次序號"
                                                 IsReadOnly="true"
                                                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}">
 
-                        </DataGridTextColumn>
+                    </DataGridTextColumn>
 
-                        <DataGridTextColumn x:Name="入庫編號Column"
+                    <DataGridTextColumn x:Name="入庫編號Column"
                                                 Binding="{Binding 入庫編號}"
                                                 Header="入庫編號"
                                                 IsReadOnly="true"
                                                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}" />
 
-                        <DataGridTextColumn x:Name="物料編號Column1"
+                    <DataGridTextColumn x:Name="物料編號Column1"
                                                 Binding="{Binding 物料編號}"
                                                 Header="物料編號"
                                                 IsReadOnly="true"
                                                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}" />
 
-                        <DataGridTextColumn x:Name="物料品名Column1"
+                    <DataGridTextColumn x:Name="物料品名Column1"
                                                 Binding="{Binding 物料品名}"
                                                 Header="物料品名"
                                                 IsReadOnly="true"
                                                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}" />
 
-                        <DataGridTextColumn x:Name="狀態Column"
+                    <DataGridTextColumn x:Name="狀態Column"
                                                 Binding="{Binding 狀態}"
                                                 Header="狀態"
                                                 IsReadOnly="true"
                                                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}">
 
-                            <DataGridTextColumn.ElementStyle>
-                                <Style TargetType="{x:Type TextBlock}">
-                                    <Style.Triggers>
-                                        <Trigger Property="Text"
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="{x:Type TextBlock}">
+                                <Style.Triggers>
+                                    <Trigger Property="Text"
                                                      Value="已入庫">
-                                            <Setter Property="Foreground"
+                                        <Setter Property="Foreground"
                                                         Value="Green" />
-                                        </Trigger>
-                                        <Trigger Property="Text"
+                                    </Trigger>
+                                    <Trigger Property="Text"
                                                      Value="已取消">
-                                            <Setter Property="Foreground"
+                                        <Setter Property="Foreground"
                                                         Value="Purple" />
-                                        </Trigger>
+                                    </Trigger>
 
-                                        <Trigger Property="Text"
+                                    <Trigger Property="Text"
                                                      Value="已派送PDA">
-                                            <Setter Property="Foreground"
+                                        <Setter Property="Foreground"
                                                         Value="Red" />
-                                        </Trigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </DataGridTextColumn.ElementStyle>
-                        </DataGridTextColumn>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
 
-                        <DataGridTemplateColumn Header="數量"
+                    <DataGridTemplateColumn Header="數量"
                                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <TextBox x:Name="數量TextBox"
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox x:Name="數量TextBox"
                                                  Style="{StaticResource CustTextBox}"
                                                  Text="{Binding Str數量, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                                  IsReadOnly="{Binding Path=狀態, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource 
@@ -611,11 +629,11 @@
                                                  TextChanged="TextBox_TextChanged"
                                                  Foreground="{Binding Path=狀態,  Converter={StaticResource 
      建立入庫單_棧板_數量_Foreground_Converter}}"></TextBox>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
 
-                        <!-- 很奇怪 不能用 
+                    <!-- 很奇怪 不能用 
                              <DataGridTextColumn x:Name="數量Column"
                                             Binding="{Binding 數量}"
                                             Header="數量"                                                                                              IsReadOnly="{Binding Path=狀態, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource 
@@ -625,20 +643,20 @@
                                  
                             </DataGridTextColumn> -->
 
-                        <DataGridTemplateColumn   Header="位置"
+                    <DataGridTemplateColumn   Header="位置"
                                                       HeaderStyle="{StaticResource OrderListGridHeaderStyle}">
 
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBox
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBox
                                                     Text="{Binding 位置, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, NotifyOnValidationError=true, ValidatesOnExceptions=true}"
                                                      Style="{StaticResource CustTextBox}"
                                                      IsReadOnly="{Binding Path=狀態, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource 
      建立入庫單_棧板_位置_TxtBoxReadonly_Converter}}">
 
-                                        </TextBox>
-                                        <Button Name="btn選擇位置"
+                                    </TextBox>
+                                    <Button Name="btn選擇位置"
                                                     Content="選擇"
                                                     FontSize="11"
                                                     Click="btn選擇位置_Click"
@@ -648,84 +666,109 @@
      建立入庫單_棧板_位置_BtnEnabled_Converter}}"
                                                     Background="#FF4362C2">
 
-                                        </Button>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
+                                    </Button>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
 
-                        </DataGridTemplateColumn>
+                    </DataGridTemplateColumn>
 
-                        <DataGridTemplateColumn x:Name="規格Column"
+                    <DataGridTemplateColumn x:Name="規格Column"
                                                     Header="規格"
                                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}">
 
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <TextBox  Style="{StaticResource CustTextBox}"
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox  Style="{StaticResource CustTextBox}"
                                                   Text="{Binding 規格, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true, UpdateSourceTrigger=PropertyChanged}" />
-                                </DataTemplate>
+                            </DataTemplate>
 
-                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
 
-                        </DataGridTemplateColumn>
-                        <DataGridTemplateColumn x:Name="顏色Column"
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn x:Name="顏色Column"
                                                     Header="顏色"
                                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}">
 
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <TextBox  Style="{StaticResource CustTextBox}"
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox  Style="{StaticResource CustTextBox}"
                                                   Text="{Binding 顏色, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true, UpdateSourceTrigger=PropertyChanged}" />
-                                </DataTemplate>
+                            </DataTemplate>
 
-                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
 
-                        </DataGridTemplateColumn>
+                    </DataGridTemplateColumn>
 
-                        <DataGridTemplateColumn x:Name="說明Column"
+                    <DataGridTemplateColumn x:Name="說明Column"
                                                     Header="說明"
                                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}">
 
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <TextBox  Style="{StaticResource CustTextBox}"
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox  Style="{StaticResource CustTextBox}"
                                                   Text="{Binding 說明, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true, UpdateSourceTrigger=PropertyChanged}" />
-                                </DataTemplate>
+                            </DataTemplate>
 
-                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
 
-                        </DataGridTemplateColumn>
+                    </DataGridTemplateColumn>
 
-                        <DataGridTextColumn x:Name="派送日期Column"
+                    <DataGridTextColumn x:Name="派送日期Column"
                                                 Binding="{Binding 派送日期, StringFormat={}{0:yyyy/MM/dd}}"
                                                 Header="派送日期"
                                                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                                 IsReadOnly="true" />
 
-                        <!--<DataGridTemplateColumn x:Name="派送日期Column"
-                                                Header="派送日期"
-                                                Width="Auto">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <DatePicker  
-                                                    SelectedDate="{Binding 派送日期, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, NotifyOnValidationError=true, ValidatesOnExceptions=true}" />
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>-->
 
-                        <DataGridTextColumn x:Name="執行入庫人員Column"
+
+                    <DataGridTemplateColumn Header="派送人員"
+                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+
+
+                                <ComboBox x:Name="cbo派送人員"
+                              Style="{StaticResource CustComboBox}"
+                              IsTextSearchEnabled="True"
+                              IsSynchronizedWithCurrentItem="False"
+                              ItemsSource="{Binding Source={StaticResource employeeViewSource}}"
+                              IsEditable="True"                                                       
+                              Text="{Binding 派送人員, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true, UpdateSourceTrigger=PropertyChanged}"
+                              DisplayMemberPath="姓名"
+                              IsDropDownOpen="False"
+                              StaysOpenOnEdit="True"     
+                              IsReadOnly="{Binding Path=狀態, 
+                              UpdateSourceTrigger=PropertyChanged, 
+                              Converter={StaticResource 
+建立入庫單_棧板_派送人員_Readonly_Converter}}"
+                          />
+
+                                <!--<TextBox x:Name="派送人員TextBox"
+                             Style="{StaticResource CustTextBox}"
+                             Text="{Binding 派送人員, Mode=TwoWay,    UpdateSourceTrigger=PropertyChanged}"
+                            IsReadOnly="{Binding Path=狀態, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource 
+建立入庫單_棧板_派送人員_Readonly_Converter}}"
+                             
+                            Foreground="{Binding Path=狀態,  Converter={StaticResource 
+建立入庫單_棧板_數量_Foreground_Converter}}"/>-->
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTextColumn x:Name="執行入庫人員Column"
                                                 Binding="{Binding 執行入庫人員}"
                                                 Header="執行入庫人員"
                                                 IsReadOnly="true"
                                                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}" />
 
-                        <DataGridTextColumn x:Name="入庫日期Column"
+                    <DataGridTextColumn x:Name="入庫日期Column"
                                                 Binding="{Binding 入庫日期, StringFormat={}{0:yyyy/MM/dd}}"
                                                 Header="入庫日期"
                                                 IsReadOnly="true"
                                                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}" />
 
-                        <!--<DataGridTemplateColumn x:Name="入庫日期Column"
+                    <!--<DataGridTemplateColumn x:Name="入庫日期Column"
                                                 Header="入庫日期"
                                                 Width="Auto">
                             <DataGridTemplateColumn.CellTemplate>
@@ -748,7 +791,7 @@
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>-->
 
-                        <!--<DataGridTextColumn x:Name="管制碼Column"
+                    <!--<DataGridTextColumn x:Name="管制碼Column"
                                               
                                                 Header="管制碼"
                                                 Width="Auto"
@@ -763,18 +806,18 @@
                                 </DataGridTextColumn.Binding>
                             </DataGridTextColumn>-->
 
-                        <!--<DataGridTextColumn x:Name="說明Column"
+                    <!--<DataGridTextColumn x:Name="說明Column"
                                             Binding="{Binding 說明}{Binding 說明, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}"
                                             Header="說明"
                                                 Style="{StaticResource CustTextBox}"
                                                 Width="Auto" />-->
 
 
-                    </DataGrid.Columns>
-                </DataGrid>
-           
+                </DataGrid.Columns>
+            </DataGrid>
 
-        <StackPanel  Grid.Row="4" 
+        
+        <StackPanel  Grid.Row="5" 
                      Orientation="Horizontal"
                         Margin="2,2,2,0"
                         Height="36"

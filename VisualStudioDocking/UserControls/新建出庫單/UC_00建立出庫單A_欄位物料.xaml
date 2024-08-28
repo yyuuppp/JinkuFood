@@ -23,10 +23,10 @@
         <CommandBinding Command="{StaticResource gridMaterialChangeCommand}"
                         Executed="gridMaterialChangeCommandHandler" />
     </UserControl.CommandBindings>
-    <Border CornerRadius="6"
+    <!--<Border CornerRadius="6"
             BorderBrush="Gray"
             Background="LightGray"
-            BorderThickness="2">
+            BorderThickness="2">-->
 
         <DataGrid x:Name="stockOutListMaterialDataGrid"
                   AutoGenerateColumns="False"
@@ -37,7 +37,7 @@
                   CanUserAddRows="false"
                   CellStyle="{StaticResource Body_Content_DataGrid_Centering}"
                   ColumnWidth="Auto"
-                  Margin="5,5,5,5"
+                  Margin="5,0,5,0"
                   ScrollViewer.CanContentScroll="True"
                   ScrollViewer.VerticalScrollBarVisibility="Auto"
                   ScrollViewer.HorizontalScrollBarVisibility="Auto">
@@ -144,5 +144,5 @@
             </DataGrid.Columns>
         </DataGrid>
 
-    </Border>
+    <!--</Border>-->
 </UserControl>

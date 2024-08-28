@@ -27,13 +27,17 @@
         <currentDir:PalletDataConverter x:Key="cvtPalletData" />
         <currentDir:次序號Converter x:Key="次序號Converter" />
 
+        <converter:建立出庫單_棧板_派送人員_Readonly_Converter x:Key="建立出庫單_棧板_派送人員_Readonly_Converter" />
+
+        <CollectionViewSource x:Key="employeeViewSource"
+                  d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:Employee}}" />
     </UserControl.Resources>
    
 
-    <Border CornerRadius="6"
+    <!--<Border CornerRadius="6"
                 BorderBrush="Gray"
                 Background="AliceBlue"
-                BorderThickness="2">
+                BorderThickness="2">-->
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="30"/>
@@ -235,6 +239,33 @@
                               Header="規格"
                               IsReadOnly="true" />
 
+
+
+                <DataGridTemplateColumn Header="派送人員"
+                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+
+                            <ComboBox x:Name="cbo派送人員"
+                              Style="{StaticResource CustComboBox}"
+                              IsTextSearchEnabled="True"
+                              IsSynchronizedWithCurrentItem="False"
+                              ItemsSource="{Binding Source={StaticResource employeeViewSource}}"
+                              IsEditable="True"                                                       
+                              Text="{Binding 派送人員, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true, UpdateSourceTrigger=PropertyChanged}"
+                              DisplayMemberPath="姓名"
+                              IsDropDownOpen="False"
+                              StaysOpenOnEdit="True"     
+                              IsReadOnly="{Binding Path=狀態, 
+                              UpdateSourceTrigger=PropertyChanged, 
+                              Converter={StaticResource 
+建立出庫單_棧板_派送人員_Readonly_Converter}}"
+                          />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                
                     <DataGridTextColumn x:Name="備註1Column"
                               HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                               Binding="{Binding 備註1}"
@@ -276,6 +307,6 @@
                 
               
             <!--</StackPanel>-->
-        </Border>
+        <!--</Border>-->
     
 </UserControl>

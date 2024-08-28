@@ -34,10 +34,10 @@
             -->
 
         <CollectionViewSource x:Key="materialinfoViewSource"
-                              d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:MaterialInfo}}" />
+                              d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:MaterialInfo}}" /> 
         <CollectionViewSource x:Key="vendorViewSource"
                               d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:Vendor}}" />
-
+     
         <RoutedUICommand x:Key="AddCommand"
                          Text="Add" />
         <RoutedUICommand x:Key="CancelCommand"
@@ -88,6 +88,7 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
+                
             </Grid.RowDefinitions>
             <Label Style="{StaticResource CustLabel}"
                    Content="單號:"
@@ -336,6 +337,7 @@
                     Background="#FF4362C2"></Button>
 
 
+         
 
             <Label Style="{StaticResource CustLabel}"
                    Content="備註:"

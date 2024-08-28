@@ -392,14 +392,14 @@
                 <TextBlock Text="Records per page" VerticalAlignment="Center" Margin="5"/>
 
                 <ComboBox Margin="5"  Width="100" SelectedItem="{Binding SelectedRecord,UpdateSourceTrigger=PropertyChanged}">
-
-                    <sys:Int32>10</sys:Int32>
-
-                    <sys:Int32>15</sys:Int32>
-
                     <sys:Int32>20</sys:Int32>
 
-                    <sys:Int32>25</sys:Int32>
+                    <sys:Int32>50</sys:Int32>
+
+                    <sys:Int32>100</sys:Int32>
+
+                    <sys:Int32>200</sys:Int32>
+
 
                 </ComboBox>
 

@@ -348,7 +348,8 @@ namespace VisualStudioDocking.UserControls
                     MaterialMessageBox.Show("無庫存");
                 }
 
-                //更新pagingviewmodel裡面的datacollection 
+                thetable = db.Materials.Where(predicate_material).ToList().ToDataTable(); 
+                //更新pagingviewmodel裡面的datacollection                
                 return db.Materials.Where(predicate_material).ToList().Cast<object>().ToList() ;  
 
             }
@@ -367,6 +368,8 @@ namespace VisualStudioDocking.UserControls
 
         }
 
+        DataTable thetable = new DataTable(); 
+
         private void ExportCommandHandler(object sender, ExecutedRoutedEventArgs e)
         {
             CultureInfo defined = new CultureInfo("en-US");
@@ -376,17 +379,21 @@ namespace VisualStudioDocking.UserControls
             var a = defined.DateTimeFormat.GetAllDateTimePatterns();
             Thread.CurrentThread.CurrentCulture = defined;
 
-            List<Material> pallet = (List<Material>)materialViewSource.Source;
+            //List<Material> pallet = (List<Material>)materialViewSource.Source;
 
-            if (pallet == null || pallet.Count() == 0)
+            //if (pallet == null || pallet.Count() == 0)
+            //{
+            //    MaterialMessageBox.ShowError("無庫存資料!");
+            //    return;
+            //}
+
+            if (thetable.Rows.Count <= 0)
             {
                 MaterialMessageBox.ShowError("無庫存資料!");
                 return;
             }
 
-            
-
-            DataTable table = pallet.ToDataTable();
+            DataTable table = thetable;// pallet.ToDataTable();
             if (table.Columns.Contains("管制碼"))
             {
                 table.Columns["管制碼"].ColumnName = "製令單";

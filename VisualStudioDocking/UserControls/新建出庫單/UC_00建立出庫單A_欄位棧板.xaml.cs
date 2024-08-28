@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Data.Entity;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -25,7 +26,7 @@ namespace VisualStudioDocking.UserControls.新建出庫單
     /// </summary>
     public partial class UC_00建立出庫單A_欄位棧板 : UserControl,INotifyPropertyChanged
     {
-
+        CollectionViewSource employeeViewSource;
         private int isDirty;
 
         public int IsDirty
@@ -127,7 +128,11 @@ namespace VisualStudioDocking.UserControls.新建出庫單
         {          
             InitializeComponent();
             DataContext = this;
-          
+            TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
+            employeeViewSource = ((CollectionViewSource)(FindResource("employeeViewSource")));
+            db.Employees.Load();
+            employeeViewSource.Source = db.Employees.Local;
+
         }
         
 

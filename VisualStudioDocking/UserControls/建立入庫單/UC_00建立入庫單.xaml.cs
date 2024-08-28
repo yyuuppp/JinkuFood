@@ -50,7 +50,7 @@ namespace VisualStudioDocking.UserControls.建立入庫單
     {
         CollectionViewSource materialinfoViewSource;
         CollectionViewSource customerViewSource;
-
+        CollectionViewSource employeeViewSource;
 
         StockInList stkInList = new StockInList();
         public StockInList StockInList
@@ -218,16 +218,18 @@ namespace VisualStudioDocking.UserControls.建立入庫單
                 TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
                 //stockInListMaterialViewSource = ((CollectionViewSource)(FindResource("stockInListMaterialViewSource")));
                 customerViewSource = ((CollectionViewSource)(FindResource("customerViewSource")));
-
+                employeeViewSource = ((CollectionViewSource)(FindResource("employeeViewSource")));
+                
                 materialinfoViewSource = ((CollectionViewSource)(FindResource("materialinfoViewSource")));
 
                 db.StockInListMaterials.Load();
                 db.StockInListPallets.Load();
                 db.Customers.Load();
+                db.Employees.Load(); 
 
                 customerViewSource.Source = db.Customers.Local;
 
-
+                employeeViewSource.Source = db.Employees.Local; 
 
                 if (String.IsNullOrEmpty(StockInList.單號))
                 {
@@ -857,187 +859,197 @@ namespace VisualStudioDocking.UserControls.建立入庫單
         {
             //test(); return; 
 
-            if (StockInListMaterialData.Count == 0)
+            try
             {
-                MaterialMessageBox.ShowError("至少輸入一項物料編號");
-                return;
-            }
 
-            //if (String.IsNullOrEmpty(StockInListMaterialData.First().物料編號))
-            //{
-            //    MaterialMessageBox.ShowError("至少輸入一項物料編號");
-            //    return;
-            //}
-            if (String.IsNullOrEmpty(StockInList.單號))
-            {
-                MaterialMessageBox.ShowError("尚未輸入單號");
-                return;
-            }
-
-            if (String.IsNullOrEmpty(StockInList.客戶名稱))
-            {
-                MaterialMessageBox.ShowError("尚未輸入客戶名稱");
-                return;
-            }
-            if (String.IsNullOrEmpty(StockInList.客戶編號))
-            {
-                MaterialMessageBox.ShowError("尚未輸入客戶編號");
-                return;
-            }
-
-            foreach (var m in StockInListMaterialData)
-            {
-                if (String.IsNullOrEmpty(m.物料編號))
+                if (StockInListMaterialData.Count == 0)
                 {
-                    MaterialMessageBox.ShowError("有物料為空!");
-                    return;
-                }
-            }
-            TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
-            if (!db.Customers.Where(s => s.客戶名.Equals(StockInList.客戶名稱) && s.客戶編號.Equals(StockInList.客戶編號)).Any())
-            {
-                MaterialMessageBox.ShowError("此客戶編號[" + StockInList.客戶編號 + "]和客戶名稱[" + StockInList.客戶名稱 + "]不存在");
-                return;
-
-            }
-
-
-            //檢查物料總數一致 
-            while (true)
-            {
-                IEnumerable<String> duplicates = StockInListPalletData
-                            .GroupBy(i => i.入庫編號)
-                            .Where(g => g.Count() > 1)
-                            .Select(g => g.Key);
-
-                if (duplicates.Any() == false) { break;  }
-                int 流水號 = getGetNext入庫編號fromPallets(StockInListPalletData); //  StockInList.流水號 == null ? 0 : (int)(StockInList.流水號);
-
-                foreach (var d in duplicates)
-                {
-                    String 入庫編號 = (String)d;
-                    String 未處理 = HelpFul_Enum.GetDescript(PROGRESS_STATUS.INITIAL);
-                    var p = StockInListPalletData.Where(s => s.入庫編號.Equals(入庫編號) && s.狀態 == 未處理).First();
-
-                   
-                    p.入庫編號 = p.單號 + "_" + 流水號.ToString("0000"); 流水號++;
-                }
-                StockInList.流水號 = 流水號;
-            }
-            
-
-
-            foreach (var p in StockInListPalletData)
-            {
-                 
-                if (String.IsNullOrEmpty(p.客戶編號)) p.客戶編號 = StockInList.客戶編號;
-                if (String.IsNullOrEmpty(p.客戶名稱)) p.客戶名稱 = StockInList.客戶名稱;
-                if (String.IsNullOrEmpty(p.管制碼)) p.管制碼 = StockInList.管制碼;
-
-                if (p.列印次數 == null) p.列印次數 = 0;
-
-
-                if (p.數量 == 0)
-                {
-                    MaterialMessageBox.ShowError("此儲位" + p.位置.Trim() + "數量不可為空/0!");
+                    MaterialMessageBox.ShowError("至少輸入一項物料編號");
                     return;
                 }
 
-                if (!String.IsNullOrEmpty(p.位置))
-                {
-                    if (db.Locs.Where(s => s.位置.Equals(p.位置.Trim())).Any() == false)
-                    {
-                        MaterialMessageBox.ShowError("此儲位" + p.位置.Trim() + "位置不存在!");
-                        return;
-                    }
-                }
-
-
-                //while (true)
+                //if (String.IsNullOrEmpty(StockInListMaterialData.First().物料編號))
                 //{
-                //    if (db.StockInListPallets.Where(s => s.入庫編號.Equals(p.入庫編號) && !(s.序號 == p.序號 && s.次序號 == p.次序號 && s.物料編號 == p.物料編號)).Any() == false)
-                //    {
-                //        break; 
-                //    }
-                //    else 
-                //        //檢查入庫編號重複//....                 
-                //        //if (db.StockInListPallets.Where(s => s.入庫編號.Equals(p.入庫編號) && !(s.序號 == p.序號 && s.次序號 == p.次序號 && s.物料編號 == p.物料編號)).Any())
-                //    {
-                //        int 流水號 = getGetNext入庫編號fromPallets(StockInListPalletData);
-                       
-                //        p.入庫編號 = p.單號 + "_" + 流水號.ToString("0000"); 
-                //        StockInList.流水號 = 流水號;
-                //    }
+                //    MaterialMessageBox.ShowError("至少輸入一項物料編號");
+                //    return;
                 //}
-            }
-
-            String 已取消 = HelpFul_Enum.GetDescript(PROGRESS_STATUS.CANCELED);
-
-            foreach (var t in StockInListMaterialData)
-            {
-                decimal material_總數量 = (decimal)t.總數量;
-                decimal pallet_總數量 = (decimal)StockInListPalletData.Where(s => s.序號 == t.序號 && !s.狀態.Equals(已取消)).Sum(s => s.數量);
-                if (material_總數量 != pallet_總數量)
+                if (String.IsNullOrEmpty(StockInList.單號))
                 {
-                    MaterialMessageBox.ShowError("此物料[" + t.物料品名 + "]登記的總數量[" + material_總數量 + "]和棧板加總數量[" + pallet_總數量 + "]不符合!重新輸入棧板數量會自動重新加總");
+                    MaterialMessageBox.ShowError("尚未輸入單號");
                     return;
                 }
 
-                int pallet_總棧板數 = StockInListPalletData.Where(s => s.序號 == t.序號 && !s.狀態.Equals(已取消)).Count();
-                if (pallet_總棧板數 != t.總板數)
+                if (String.IsNullOrEmpty(StockInList.客戶名稱))
                 {
-                    MaterialMessageBox.ShowError("此物料[" + t.物料品名 + "]總板數[" + t.總板數 + "]和總棧板數量[" + pallet_總棧板數 + "]不符合! ");
+                    MaterialMessageBox.ShowError("尚未輸入客戶名稱");
+                    return;
+                }
+                if (String.IsNullOrEmpty(StockInList.客戶編號))
+                {
+                    MaterialMessageBox.ShowError("尚未輸入客戶編號");
                     return;
                 }
 
-                if (!String.IsNullOrEmpty(t.廠商編號) || !String.IsNullOrEmpty(t.廠商名稱))
+                StockInList.LockKey = false;
+                StockInList.LockTime = DateTime.Now;
+
+                foreach (var m in StockInListMaterialData)
                 {
-                    if (!db.Vendors.Where(s => s.廠商編號.Equals(t.廠商編號) && s.廠商名稱.Equals(t.廠商名稱)).Any())
+                    if (String.IsNullOrEmpty(m.物料編號))
                     {
-                        MaterialMessageBox.ShowError("廠商編號[" + t.廠商編號 + "]廠商名稱[" + t.廠商名稱 + "]不存在");
+                        MaterialMessageBox.ShowError("有物料為空!");
                         return;
                     }
                 }
-            }
 
-            UC_00入庫單狀態.調整訂單狀態(StockInListPalletData.ToList(), StockInList);
+                TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
+                if (!db.Customers.Where(s => s.客戶名.Equals(StockInList.客戶名稱) && s.客戶編號.Equals(StockInList.客戶編號)).Any())
+                {
+                    MaterialMessageBox.ShowError("此客戶編號[" + StockInList.客戶編號 + "]和客戶名稱[" + StockInList.客戶名稱 + "]不存在");
+                    return;
 
-            if (mode == 模式.創建)
+                }
+
+
+                //檢查物料總數一致 
+                while (true)
+                {
+                    IEnumerable<String> duplicates = StockInListPalletData
+                                .GroupBy(i => i.入庫編號)
+                                .Where(g => g.Count() > 1)
+                                .Select(g => g.Key);
+
+                    if (duplicates.Any() == false) { break; }
+                    int 流水號 = getGetNext入庫編號fromPallets(StockInListPalletData); //  StockInList.流水號 == null ? 0 : (int)(StockInList.流水號);
+
+                    foreach (var d in duplicates)
+                    {
+                        String 入庫編號 = (String)d;
+                        String 未處理 = HelpFul_Enum.GetDescript(PROGRESS_STATUS.INITIAL);
+                        var p = StockInListPalletData.Where(s => s.入庫編號.Equals(入庫編號) && s.狀態 == 未處理).First();
+
+
+                        p.入庫編號 = p.單號 + "_" + 流水號.ToString("0000"); 流水號++;
+                    }
+                    StockInList.流水號 = 流水號;
+                }
+
+
+
+                foreach (var p in StockInListPalletData)
+                {
+
+                    if (String.IsNullOrEmpty(p.客戶編號)) p.客戶編號 = StockInList.客戶編號;
+                    if (String.IsNullOrEmpty(p.客戶名稱)) p.客戶名稱 = StockInList.客戶名稱;
+                    if (String.IsNullOrEmpty(p.管制碼)) p.管制碼 = StockInList.管制碼;
+
+                    if (p.列印次數 == null) p.列印次數 = 0;
+
+
+                    if (p.數量 == 0)
+                    {
+                        MaterialMessageBox.ShowError("此儲位" + p.位置.Trim() + "數量不可為空/0!");
+                        return;
+                    }
+
+                    if (!String.IsNullOrEmpty(p.位置))
+                    {
+                        if (db.Locs.Where(s => s.位置.Equals(p.位置.Trim())).Any() == false)
+                        {
+                            MaterialMessageBox.ShowError("此儲位" + p.位置.Trim() + "位置不存在!");
+                            return;
+                        }
+                    }
+
+
+                    //while (true)
+                    //{
+                    //    if (db.StockInListPallets.Where(s => s.入庫編號.Equals(p.入庫編號) && !(s.序號 == p.序號 && s.次序號 == p.次序號 && s.物料編號 == p.物料編號)).Any() == false)
+                    //    {
+                    //        break; 
+                    //    }
+                    //    else 
+                    //        //檢查入庫編號重複//....                 
+                    //        //if (db.StockInListPallets.Where(s => s.入庫編號.Equals(p.入庫編號) && !(s.序號 == p.序號 && s.次序號 == p.次序號 && s.物料編號 == p.物料編號)).Any())
+                    //    {
+                    //        int 流水號 = getGetNext入庫編號fromPallets(StockInListPalletData);
+
+                    //        p.入庫編號 = p.單號 + "_" + 流水號.ToString("0000"); 
+                    //        StockInList.流水號 = 流水號;
+                    //    }
+                    //}
+                }
+
+                String 已取消 = HelpFul_Enum.GetDescript(PROGRESS_STATUS.CANCELED);
+
+                foreach (var t in StockInListMaterialData)
+                {
+                    decimal material_總數量 = (decimal)t.總數量;
+                    decimal pallet_總數量 = (decimal)StockInListPalletData.Where(s => s.序號 == t.序號 && !s.狀態.Equals(已取消)).Sum(s => s.數量);
+                    if (material_總數量 != pallet_總數量)
+                    {
+                        MaterialMessageBox.ShowError("此物料[" + t.物料品名 + "]登記的總數量[" + material_總數量 + "]和棧板加總數量[" + pallet_總數量 + "]不符合!重新輸入棧板數量會自動重新加總");
+                        return;
+                    }
+
+                    int pallet_總棧板數 = StockInListPalletData.Where(s => s.序號 == t.序號 && !s.狀態.Equals(已取消)).Count();
+                    if (pallet_總棧板數 != t.總板數)
+                    {
+                        MaterialMessageBox.ShowError("此物料[" + t.物料品名 + "]總板數[" + t.總板數 + "]和總棧板數量[" + pallet_總棧板數 + "]不符合! ");
+                        return;
+                    }
+
+                    if (!String.IsNullOrEmpty(t.廠商編號) || !String.IsNullOrEmpty(t.廠商名稱))
+                    {
+                        if (!db.Vendors.Where(s => s.廠商編號.Equals(t.廠商編號) && s.廠商名稱.Equals(t.廠商名稱)).Any())
+                        {
+                            MaterialMessageBox.ShowError("廠商編號[" + t.廠商編號 + "]廠商名稱[" + t.廠商名稱 + "]不存在");
+                            return;
+                        }
+                    }
+                }
+
+                UC_00入庫單狀態.調整訂單狀態(StockInListPalletData.ToList(), StockInList);
+
+                if (mode == 模式.創建)
+                {
+
+                    db.StockInLists.Add(StockInList);
+                    db.StockInListMaterials.AddRange(StockInListMaterialData);
+                    db.StockInListPallets.AddRange(StockInListPalletData);
+                    db.SaveChanges();
+
+                    MaterialMessageBox.Show("建檔成功!", "通知");
+
+                    StockInList.單號 = "";
+                    LoadingData();
+                }
+                else
+                {
+
+
+                    db.StockInLists.RemoveRange(db.StockInLists.Where(s => s.單號.Equals(StockInList.單號)));
+                    db.StockInLists.Add(StockInList);
+                    db.StockInListMaterials.RemoveRange(db.StockInListMaterials.Where(s => s.單號.Equals(StockInList.單號)));
+                    db.StockInListMaterials.AddRange(StockInListMaterialData);
+
+                    db.StockInListPallets.RemoveRange(db.StockInListPallets.Where(s => s.單號.Equals(StockInList.單號)));
+                    db.StockInListPallets.AddRange(StockInListPalletData);
+
+                    db.SaveChanges();
+
+                    var myWindow = Window.GetWindow(this);
+                    myWindow.DialogResult = true;
+
+                    MaterialMessageBox.Show("更新成功!", "通知");
+
+                    myWindow.Close();
+
+                }
+            } catch(Exception ex)
             {
-
-                db.StockInLists.Add(StockInList);
-                db.StockInListMaterials.AddRange(StockInListMaterialData);
-                db.StockInListPallets.AddRange(StockInListPalletData);
-                db.SaveChanges();
-
-                MaterialMessageBox.Show("建檔成功!", "通知");
-
-                StockInList.單號 = "";
-                LoadingData();
+                MaterialMessageBox.ShowError(ex.Message); 
             }
-            else
-            {
-
-
-                db.StockInLists.RemoveRange(db.StockInLists.Where(s => s.單號.Equals(StockInList.單號)));
-                db.StockInLists.Add(StockInList);
-                db.StockInListMaterials.RemoveRange(db.StockInListMaterials.Where(s => s.單號.Equals(StockInList.單號)));
-                db.StockInListMaterials.AddRange(StockInListMaterialData);
-
-                db.StockInListPallets.RemoveRange(db.StockInListPallets.Where(s => s.單號.Equals(StockInList.單號)));
-                db.StockInListPallets.AddRange(StockInListPalletData);
-
-                db.SaveChanges();
-
-                var myWindow = Window.GetWindow(this);
-                myWindow.DialogResult = true;
-
-                MaterialMessageBox.Show("更新成功!", "通知");
-
-                myWindow.Close();
-
-            }
-
 
         }
 

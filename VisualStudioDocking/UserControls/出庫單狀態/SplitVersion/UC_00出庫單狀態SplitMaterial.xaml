@@ -607,6 +607,10 @@
                                  HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                  Header="派送日期" />
 
+                    <DataGridTextColumn Binding="{Binding 派送人員}"
+                        HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                        Header="派送人員" />
+                    
                     <DataGridTextColumn Binding="{Binding 執行出庫人員}"
                                  HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                  Header="執行出庫人員" />

@@ -34,12 +34,29 @@ namespace VisualStudioDocking.UserControls
 
         private void LoadingData()
         {
-            Workbook workbook = new Workbook();
-            String f = mysql.GetLocationFilePath();
-            workbook.LoadFromFile(f, ExcelVersion.Version97to2003);
-            Worksheet myWorksheet = workbook.Worksheets[0];
+            
+            List<List<int>> lsts = new List<List<int>>();
 
-            datagrid儲位.ItemsSource = myWorksheet.ExportDataTable().DefaultView;
+            for (int i = 0; i < 5; i++)
+            {
+                lsts.Add(new List<int>());
+
+                for (int j = 0; j < 5; j++)
+                {
+                    lsts[i].Add(i * 10 + j);
+                }
+            }
+
+            InitializeComponent();
+
+            lst.ItemsSource = lsts;
+
+            //Workbook workbook = new Workbook();
+            //String f = mysql.GetLocationFilePath();
+            //workbook.LoadFromFile(f, ExcelVersion.Version97to2003);
+            //Worksheet myWorksheet = workbook.Worksheets[0];
+
+            //datagrid儲位.ItemsSource = myWorksheet.ExportDataTable().DefaultView;
             
         }
 

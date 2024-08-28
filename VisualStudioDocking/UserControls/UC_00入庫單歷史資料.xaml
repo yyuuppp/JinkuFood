@@ -670,11 +670,16 @@
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                     Header="派送日期" />
 
-                <DataGridTextColumn Binding="{Binding 執行入庫人員}"
+                    <DataGridTextColumn Binding="{Binding 派送人員}"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
-                                    Header="執行入庫人員" />
+                                    Header="派送人員" />
 
-                <DataGridTextColumn Binding="{Binding 入庫日期, StringFormat={}{0:yyyy/MM/dd HH:mm}}"
+                    <DataGridTextColumn Binding="{Binding 執行入庫人員}"
+                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                     Header="執行入庫人員" />
+                
+
+                    <DataGridTextColumn Binding="{Binding 入庫日期, StringFormat={}{0:yyyy/MM/dd HH:mm}}"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                     Header="入庫日期" />
 
