@@ -1,0 +1,261 @@
+﻿<UserControl x:Class="VisualStudioDocking.UserControls.轉入庫作業.U入庫單建立"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:VisualStudioDocking.UserControls.轉入庫作業"
+             mc:Ignorable="d"
+             d:DesignHeight="1500"
+             d:DesignWidth="1400"
+             Loaded="UserControl_Loaded"
+             Background="#F5F7FA">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/WarehouseSharedStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="14" Background="{StaticResource PageBackgroundBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" Name="Row1"/>
+                <RowDefinition Height="Auto" Name="Row2"/>
+                <RowDefinition Height="Auto" Name="Row3"/>
+                <RowDefinition Height="Auto" Name="Row4"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Style="{StaticResource CardBorderStyle}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="入庫單管理" Style="{StaticResource SectionTitleStyle}"/>
+                            <TextBlock Text="狀態" Style="{StaticResource FieldLabelStyle}" Margin="24,0,8,0" Visibility="Collapsed"/>
+                            <ComboBox x:Name="cbo狀態"
+                                  Width="140"
+                                  Visibility="Collapsed"
+                                  SelectionChanged="cbo狀態_SelectionChanged"/>
+                        </StackPanel>
+
+                        <TextBlock Grid.Column="1"
+                               Text="查詢與操作"
+                               Foreground="{StaticResource SubtleForegroundBrush}"
+                               FontSize="12"
+                               VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <Grid Grid.Row="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <WrapPanel Grid.Row="0" Margin="0,0,0,12" VerticalAlignment="Center">
+                            <TextBlock Text="客戶編號" Style="{StaticResource FieldLabelStyle}" Margin="0,0,10,0"/>
+                            <ComboBox x:Name="cbo客戶編號"
+                                  Width="280"
+                                  Margin="0,0,10,0"
+                                  SelectedValuePath="客戶編號">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="80"/>
+                                                <ColumnDefinition Width="14"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding 客戶編號}"/>
+                                            <TextBlock Grid.Column="1" Text="-" HorizontalAlignment="Center"/>
+                                            <TextBlock Grid.Column="2" Text="{Binding 客戶名}" Margin="4,0,0,0"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+
+                            <Button x:Name="btn過濾"
+                                Content="查詢"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Click="btn過濾_Click"/>
+                            <Button x:Name="btn重新整理"
+                                Content="重新整理"
+                                Style="{StaticResource ActionButtonStyle}"
+                                Click="btn重新整理_Click"/>
+                        </WrapPanel>
+
+                        <WrapPanel Grid.Row="1" VerticalAlignment="Center">
+                            <Button x:Name="btn建立入庫單"
+                                Content="建立入庫單"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Click="btn建立入庫單_Click"/>
+                            <Button x:Name="btn修改入庫單"
+                                Content="修改入庫單"
+                                Style="{StaticResource ActionButtonStyle}"
+                                Click="btn修改入庫單_Click"/>
+                            <Button x:Name="btn刪除入庫單"
+                                Content="刪除入庫單"
+                                Style="{StaticResource DangerButtonStyle}"
+                                Click="btn刪除入庫單_Click"/>
+                            <Button x:Name="btn匯出簽收單"
+                                Content="匯出簽收單"
+                                Style="{StaticResource ActionButtonStyle}"
+                                Click="btn匯出簽收單_Click"/>
+                            <Button x:Name="btn執行"
+                                Content="執行"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Click="btn執行_Click"/>
+                        </WrapPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Grid.Row="0" Margin="0,0,0,12">
+                        <TextBlock Text="入庫單列表" Style="{StaticResource SectionTitleStyle}" DockPanel.Dock="Left"/>
+                        <TextBlock Text="主表資料" Foreground="{StaticResource SubtleForegroundBrush}" FontSize="12" VerticalAlignment="Center"/>
+                    </DockPanel>
+
+                    <DataGrid x:Name="dg入庫單"
+                          Grid.Row="1"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          SelectionMode="Single"
+                          SelectionUnit="FullRow"
+                          SelectionChanged="dg入庫單_SelectionChanged"
+                          AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"
+                          ColumnWidth="SizeToHeader"
+                          VerticalAlignment="Top"
+                          MaxHeight="680"
+                          MinHeight="280"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto"
+                          ScrollViewer.CanContentScroll="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="單號" Binding="{Binding [單號]}" Width="160" ElementStyle="{StaticResource DataGridTextLeftStyle}"/>
+                            <DataGridTextColumn Header="客戶編號" Binding="{Binding [客戶編號]}" Width="110" ElementStyle="{StaticResource DataGridTextLeftStyle}"/>
+                            <DataGridTextColumn Header="客戶名" Binding="{Binding [客戶名]}" Width="160" ElementStyle="{StaticResource DataGridTextLeftStyle}"/>
+                            <DataGridTextColumn Header="合約編號" Binding="{Binding [合約編號]}" Width="120" ElementStyle="{StaticResource DataGridTextLeftStyle}"/>
+                            <DataGridTextColumn Header="創建人員" Binding="{Binding [創建人員]}" Width="100" ElementStyle="{StaticResource DataGridTextLeftStyle}"/>
+                            <DataGridTextColumn Header="收貨日期" Binding="{Binding [收貨日期], StringFormat=yyyy/MM/dd}" Width="110" ElementStyle="{StaticResource DataGridTextLeftStyle}"/>
+                            <DataGridTextColumn Header="入庫日期" Binding="{Binding [入庫日期], StringFormat=yyyy/MM/dd}" Width="110" ElementStyle="{StaticResource DataGridTextLeftStyle}"/>
+                            <DataGridTextColumn Header="狀態" Binding="{Binding [狀態]}" Width="100" ElementStyle="{StaticResource DataGridTextLeftStyle}"/>
+                            <DataGridTemplateColumn x:Name="col添加物料" Header="操作" Width="128">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="添加物料"
+                                            Style="{StaticResource GridActionButtonStyle}"
+                                            Click="Btn添加物料_Click"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Grid.Row="0" Margin="0,0,0,12">
+                        <TextBlock Text="入庫單內容" Style="{StaticResource SectionTitleStyle}" DockPanel.Dock="Left"/>
+                        <TextBlock Text="明細資料與配位操作" Foreground="{StaticResource SubtleForegroundBrush}" FontSize="12" VerticalAlignment="Center"/>
+                    </DockPanel>
+
+                    <DataGrid x:Name="dg入庫單內容"
+                          Grid.Row="1"
+                          AutoGenerateColumns="True"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          ColumnWidth="Auto"        
+                          SelectionMode="Single"
+                          SelectionUnit="FullRow"
+                          SelectionChanged="dg入庫單內容_SelectionChanged"
+                          AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"
+                         
+                          VerticalAlignment="Top"
+                          MaxHeight="560"
+                          MinHeight="280"    
+                          ScrollViewer.VerticalScrollBarVisibility="Auto"
+                          ScrollViewer.CanContentScroll="True">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn x:Name="col刪除" Header="刪除" Width="96">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="刪除"
+                                            Style="{StaticResource GridDangerButtonStyle}"
+                                            Click="Btn刪除物料_Click"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn x:Name="col配位" Header="配位" Width="96">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="配位"
+                                            Style="{StaticResource GridActionButtonStyle}"
+                                            Click="Btn配位_Click"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="3" Style="{StaticResource CardBorderStyle}" Margin="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Grid.Row="0" Margin="0,0,0,12">
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                            <TextBlock Text="租賃棧板與儲位資訊" Style="{StaticResource SectionTitleStyle}"/>
+                            <TextBlock x:Name="txtPalletSummary"
+                                   Margin="14,1,0,0"
+                                   VerticalAlignment="Center"
+                                   Foreground="{StaticResource SubtleForegroundBrush}"
+                                   FontSize="12"/>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <DataGrid x:Name="dg棧板"
+                          Grid.Row="1"
+                          AutoGenerateColumns="True"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          SelectionMode="Single"
+                          SelectionUnit="FullRow"
+                          AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"
+                          
+                          VerticalAlignment="Top"
+                          MaxHeight="460"
+                          ColumnWidth="Auto"    
+                          ScrollViewer.VerticalScrollBarVisibility="Auto"
+                          ScrollViewer.CanContentScroll="True"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

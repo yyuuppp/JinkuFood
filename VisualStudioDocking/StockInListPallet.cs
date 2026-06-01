@@ -10,7 +10,7 @@
 namespace VisualStudioDocking
 {
     using System;
-    using System.Collections.ObjectModel ;
+    using System.Collections.Generic;
     
     public partial class StockInListPallet
     {
@@ -22,13 +22,14 @@ namespace VisualStudioDocking
         public string 物料品名 { get; set; }
         public string 位置 { get; set; }
         public string 單位 { get; set; }
+        public string 批號 { get; set; }
         public Nullable<double> 數量 { get; set; }
         public string 棧板類型 { get; set; }
         public string 租賃棧板 { get; set; }
         public string 客戶編號 { get; set; }
         public string 客戶名稱 { get; set; }
-        public string 廠商編號 { get; set; }
-        public string 廠商名稱 { get; set; }
+        public string 供應商編號 { get; set; }
+        public string 供應商名稱 { get; set; }
         public string 合約編號 { get; set; }
         public string 合約明細名稱 { get; set; }
         public Nullable<System.DateTime> 有效期限 { get; set; }
@@ -38,11 +39,12 @@ namespace VisualStudioDocking
         public string 說明 { get; set; }
         public string 狀態 { get; set; }
         public Nullable<System.DateTime> 派送日期 { get; set; }
+        public string 派送人員 { get; set; }
         public string 執行入庫人員 { get; set; }
         public Nullable<System.DateTime> 入庫日期 { get; set; }
         public string 規格 { get; set; }
         public string 顏色 { get; set; }
         public Nullable<int> 列印次數 { get; set; }
-        public string 派送人員 { get; set; }
+        public Nullable<bool> PDA掃描上傳 { get; set; }
     }
 }

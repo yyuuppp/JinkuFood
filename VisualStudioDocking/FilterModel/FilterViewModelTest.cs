@@ -14,6 +14,7 @@ namespace VisualStudioDocking.FilterModel
      
         public class FilterViewModelTest : INotifyPropertyChanged
     {
+
         private CollectionViewSource  dataSource;
         public CollectionViewSource  DataSource
         {
@@ -25,9 +26,9 @@ namespace VisualStudioDocking.FilterModel
         }
         public FilterViewModelTest()
         {
-            TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
-            db.Customers.Load(); 
-            DataSource.Source = db.Customers.Local;           
+            //TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
+            //db.Customers.Load(); 
+            //DataSource.Source = db.Customers.Local;           
 
         }
         public event PropertyChangedEventHandler PropertyChanged;

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -18,15 +19,113 @@ namespace VisualStudioDocking.Model
         private string m_exePath = string.Empty;
 
 
+        public static void ShowFullException(Exception ex, string title = "錯誤")
+        {
+            try
+            {
+                var sb = new StringBuilder();
+                sb.AppendLine(title);
+                sb.AppendLine(new string('=', 100));
+                sb.AppendLine($"時間        : {DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}");
+                sb.AppendLine($"程式        : {Assembly.GetEntryAssembly()?.GetName().Name}");
+                sb.AppendLine($"執行緒      : {Environment.CurrentManagedThreadId}");
+                sb.AppendLine(new string('=', 100));
+
+                int level = 1;
+                Exception current = ex;
+
+                while (current != null)
+                {
+                    sb.AppendLine($"[Exception Level {level}]");
+                    sb.AppendLine($"例外型別    : {current.GetType().FullName}");
+                    sb.AppendLine($"訊息        : {current.Message}");
+                    sb.AppendLine($"來源        : {current.Source}");
+                    sb.AppendLine($"TargetSite  : {current.TargetSite}");
+
+                    var st = new StackTrace(current, true);
+                    var frames = st.GetFrames();
+
+                    if (frames != null && frames.Length > 0)
+                    {
+                        sb.AppendLine("呼叫堆疊:");
+                        sb.AppendLine(new string('-', 100));
+
+                        for (int i = 0; i < frames.Length; i++)
+                        {
+                            StackFrame frame = frames[i];
+                            MethodBase method = frame.GetMethod();
+
+                            string typeName = method?.DeclaringType?.FullName ?? "(未知類別)";
+                            string methodName = method?.Name ?? "(未知方法)";
+                            string fileName = frame.GetFileName();
+                            int line = frame.GetFileLineNumber();
+                            int column = frame.GetFileColumnNumber();
+                            int ilOffset = frame.GetILOffset();
+
+                            sb.AppendLine($"#{i + 1}");
+                            sb.AppendLine($"Class       : {typeName}");
+                            sb.AppendLine($"Function    : {methodName}");
+                            sb.AppendLine($"File        : {(string.IsNullOrWhiteSpace(fileName) ? "(無法取得檔案路徑)" : fileName)}");
+                            sb.AppendLine($"Line        : {(line > 0 ? line.ToString() : "(無法取得行號)")}");
+                            sb.AppendLine($"Column      : {(column > 0 ? column.ToString() : "(無法取得欄號)")}");
+                            sb.AppendLine($"IL Offset   : {ilOffset}");
+                            sb.AppendLine(new string('-', 100));
+                        }
+                    }
+                    else
+                    {
+                        sb.AppendLine("呼叫堆疊    : (無法取得 StackFrame，改顯示原始 StackTrace)");
+                        sb.AppendLine(current.StackTrace ?? "(null)");
+                    }
+
+                    if (current.Data != null && current.Data.Count > 0)
+                    {
+                        sb.AppendLine("Exception.Data:");
+                        foreach (var key in current.Data.Keys)
+                        {
+                            sb.AppendLine($"  {key} = {current.Data[key]}");
+                        }
+                    }
+
+                    current = current.InnerException;
+                    level++;
+
+                    if (current != null)
+                    {
+                        sb.AppendLine();
+                        sb.AppendLine(">>> Inner Exception >>>");
+                        sb.AppendLine(new string('=', 100));
+                    }
+                }
+
+                string msg = sb.ToString();
+
+                MessageBox.Show(
+                    msg,
+                    title,
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+            catch (Exception showEx)
+            {
+                MessageBox.Show(
+                    ex.ToString() + Environment.NewLine + Environment.NewLine +
+                    "另外，ShowFullException 自己又發生錯誤：" + Environment.NewLine +
+                    showEx,
+                    "錯誤",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
+        }
         public static void ShowErrMsg(Exception ex)
         {
-            MaterialMessageBox.ShowError("[" + LogWriter.GetExceptionFunction(ex) + "]" + ex.Message);             
-            LogWriter.WriteExceptionLog(ex);
+            MaterialMessageBox.ShowError("[" + LogWriter.GetExceptionFunction(ex) + "]" + ex.Message);
+            //LogWriter.WriteExceptionLog(ex);
         }
         public static void ShowDBErrMsg(Exception ex)
         {
-            MaterialMessageBox.ShowError("[" + LogWriter.GetExceptionFunction(ex) + "]SQLDB連線失敗!");   
-            LogWriter.WriteExceptionLog(ex);
+            MaterialMessageBox.ShowError("[" + LogWriter.GetExceptionFunction(ex) + "]SQLDB連線失敗!");
+            //LogWriter.WriteExceptionLog(ex);
         }
 
 
@@ -76,6 +175,30 @@ namespace VisualStudioDocking.Model
                 throw e;
             }
 
+        }
+
+        public static String GetExceptionLineNo(Exception ex)
+        {
+            try
+            {
+                WriteErrorLog("[error]" + ex.ToString());
+                StackTrace trace = new System.Diagnostics.StackTrace(ex, true);
+                StackFrame[] frames = trace.GetFrames();
+
+                String strMsg = "";
+
+                for (int i = 0; i < frames.Length; i++)
+                {
+                    int lineno = frames[i].GetFileLineNumber();
+                    strMsg += ("[error](frames_" + i + ")(" + LogWriter.GetExceptionFile(ex) + ")" + " (" + frames[i].GetMethod().Name + ")" + ex.Message.Replace("\n", "") + " at line : " + lineno.ToString()) + "\n";
+                }
+                return strMsg;
+            }
+            catch (Exception e)
+            {
+                //LogWriter.ShowErrMsg(e);
+                throw e;
+            }
         }
         public static void WriteExceptionLog(Exception ex)
         {
@@ -153,7 +276,7 @@ namespace VisualStudioDocking.Model
                 throw e;
             }
         }
-       
+
         public static void WriteTraceLog(string strText)
         {
             try

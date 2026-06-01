@@ -1,0 +1,62 @@
+﻿<Window x:Class="VisualStudioDocking.UserControls.轉入庫作業.W入庫單新增多物料"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VisualStudioDocking.UserControls.轉入庫作業"
+        mc:Ignorable="d"
+        Title="入庫單新增多物料"    
+        WindowStartupLocation="CenterScreen"
+        Height="560"
+        Width="920">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" BorderBrush="#DDD" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+            <DockPanel LastChildFill="False">
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="btn加入物料"
+                            Content="+加入物料"
+                            Width="110"
+                            Height="30"
+                            Margin="0,0,12,0"
+                            Click="btn加入物料_Click"/>
+
+                    <Button x:Name="btn刪除物料"
+                            Content="+刪除物料"
+                            Width="110"
+                            Height="30"
+                            Margin="0,0,12,0"
+                            Click="btn刪除物料_Click"/>
+
+                    <Button x:Name="btn取消"
+                            Content="取消"
+                            Width="110"
+                            Height="30"
+                            Margin="220,0,12,0"
+                            Click="btn取消_Click"
+                            IsCancel="True"/>
+
+                    <Button x:Name="btn確定"
+                            Content="確定"
+                            Width="110"
+                            Height="30"
+                            Click="btn確定_Click"
+                            IsDefault="True"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <DataGrid x:Name="grid貨品"
+                  Grid.Row="1"
+                  AutoGenerateColumns="True"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  Margin="0"/>
+    </Grid>
+</Window>

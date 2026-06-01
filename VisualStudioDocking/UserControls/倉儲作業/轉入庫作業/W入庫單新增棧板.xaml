@@ -1,0 +1,155 @@
+﻿<Window x:Class="VisualStudioDocking.UserControls.轉入庫作業.W入庫單新增棧板"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VisualStudioDocking.UserControls.轉入庫作業"
+        mc:Ignorable="d"
+       
+        Title="編輯儲位資訊"
+        Height="700"
+        Width="980"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI"
+        FontSize="14">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" BorderBrush="#DDD" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="物料編號" VerticalAlignment="Center"/>
+                <TextBox x:Name="txt物料編號" Grid.Row="0" Grid.Column="1" Height="30" IsReadOnly="True"/>
+
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="物料品名" VerticalAlignment="Center" Margin="20,0,0,0"/>
+                <TextBox x:Name="txt物料品名" Grid.Row="0" Grid.Column="3" Height="30" Margin="20,0,0,0" IsReadOnly="True"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="合約明細名稱" VerticalAlignment="Center" Margin="0,12,0,0"/>
+                <ComboBox x:Name="cbo合約明細名稱"
+                          Grid.Row="1" Grid.Column="1"
+                          Height="30"
+                          Margin="0,12,0,0"
+                          DisplayMemberPath="合約明細名稱"
+                          SelectedValuePath="合約明細名稱"
+                          IsEditable="True"
+                          IsTextSearchEnabled="True"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="單位" VerticalAlignment="Center" Margin="20,12,0,0"/>
+                <TextBox x:Name="txt單位" Grid.Row="1" Grid.Column="3" Height="30" Margin="20,12,0,0" IsReadOnly="True"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="板數" VerticalAlignment="Center" Margin="0,12,0,0"/>
+                <TextBox x:Name="txt板數" Grid.Row="2" Grid.Column="1" Height="30" Margin="0,12,0,0" IsReadOnly="True"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="2" Text="有效期限" VerticalAlignment="Center" Margin="20,12,0,0"/>
+                <DatePicker x:Name="dt有效日" Grid.Row="2" Grid.Column="3" Height="30" Margin="20,12,0,0"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="棧板類型" VerticalAlignment="Center" Margin="0,12,0,0"/>
+                <ComboBox x:Name="cbo棧板類型"
+                          Grid.Row="3" Grid.Column="1"
+                          Height="30"
+                          Margin="0,12,0,0"
+                          DisplayMemberPath="棧板類型"
+                          SelectedValuePath="棧板類型"
+                          IsEditable="True"
+                          IsTextSearchEnabled="True"
+                          SelectionChanged="cbo棧板類型_SelectionChanged"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="2" Text="製造日期" VerticalAlignment="Center" Margin="20,12,0,0"/>
+                <DatePicker x:Name="dt製造日期" Grid.Row="3" Grid.Column="3" Height="30" Margin="20,12,0,0"/>
+
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="物品數量&#10;(單一棧板)" VerticalAlignment="Center" Margin="0,12,0,0"/>
+                <TextBox x:Name="txt預設數量"
+                         Grid.Row="4" Grid.Column="1"
+                         Height="30"
+                         Margin="0,12,0,0"
+                         PreviewTextInput="txt數字_PreviewTextInput"/>
+
+                <TextBlock Grid.Row="4" Grid.Column="2" Text="說明" VerticalAlignment="Center" Margin="20,12,0,0"/>
+                <TextBox x:Name="txt說明" Grid.Row="4" Grid.Column="3" Height="30" Margin="20,12,0,0"/>
+
+                <TextBlock Grid.Row="5" Grid.Column="0" Text="物品總數量" VerticalAlignment="Center" Margin="0,12,0,0"/>
+                <TextBox x:Name="txt物品總數量" Grid.Row="5" Grid.Column="1" Height="30" Margin="0,12,0,0" IsReadOnly="True"/>
+
+                <TextBlock Grid.Row="5" Grid.Column="2" Text="到期通知" VerticalAlignment="Center" Margin="20,12,0,0"/>
+                <StackPanel Grid.Row="5" Grid.Column="3" Orientation="Horizontal" Margin="20,12,0,0">
+                    <TextBox x:Name="txt到期通知"
+                             Width="160"
+                             Height="30"
+                             PreviewTextInput="txt數字_PreviewTextInput"/>
+                    <TextBlock Text="天前" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <DataGrid x:Name="grid多儲位"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  Margin="0,0,0,10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="編號" Binding="{Binding 編號}" Width="70"/>
+                <DataGridTextColumn Header="數量" Binding="{Binding 數量}" Width="90"/>
+                <DataGridTextColumn Header="位置" Binding="{Binding 位置}" Width="120"/>
+                <DataGridTextColumn Header="管制碼" Binding="{Binding 管制碼}" Width="120"/>
+                <DataGridTextColumn Header="租棧板" Binding="{Binding 租棧板}" Width="90"/>
+                <DataGridTextColumn Header="有效期限" Binding="{Binding 有效期限}" Width="110"/>
+                <DataGridTextColumn Header="製造日期" Binding="{Binding 製造日期}" Width="110"/>
+                <DataGridTextColumn Header="說明" Binding="{Binding 說明}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <DockPanel Grid.Row="2" LastChildFill="False">
+            <Button x:Name="btn選擇多儲位"
+                    Content="選擇多儲位"
+                    Width="110"
+                    Height="32"
+                    DockPanel.Dock="Left"
+                    Click="btn選擇多儲位_Click"/>
+
+            <TextBlock x:Name="txtSummary"
+                       Text="總數量=0, 尚差=0"
+                       VerticalAlignment="Center"
+                       Margin="20,0,0,0"/>
+
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                <Button x:Name="btn取消"
+                        Content="取消"
+                        Width="110"
+                        Height="32"
+                        Margin="0,0,12,0"
+                        Click="btn取消_Click"
+                        IsCancel="True"/>
+                <Button x:Name="btn確認"
+                        Content="確認"
+                        Width="110"
+                        Height="32"
+                        Click="btn確認_Click"
+                        IsDefault="True"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

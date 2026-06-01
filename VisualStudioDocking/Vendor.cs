@@ -10,14 +10,17 @@
 namespace VisualStudioDocking
 {
     using System;
-    using System.Collections.ObjectModel ;
+    using System.Collections.Generic;
     
     public partial class Vendor
     {
-        public string 廠商編號 { get; set; }
-        public string 廠商名稱 { get; set; }
+        public string 供應商編號 { get; set; }
+        public string 供應商名稱 { get; set; }
+        public string 供應商全稱 { get; set; }
+        public string 聯絡人 { get; set; }
         public string 地址 { get; set; }
-        public string 電話 { get; set; }
+        public string 電話一 { get; set; }
+        public string 電話二 { get; set; }
         public string 傳真 { get; set; }
     }
 }

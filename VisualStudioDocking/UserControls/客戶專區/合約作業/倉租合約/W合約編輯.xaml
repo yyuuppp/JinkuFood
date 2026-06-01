@@ -1,0 +1,172 @@
+﻿<Window x:Class="VisualStudioDocking.UserControls.客戶端作業.W合約編輯"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VisualStudioDocking.UserControls.客戶端作業"
+        mc:Ignorable="d"
+        Title="W合約編輯" Height="450" Width="800"
+        WindowStartupLocation="CenterScreen"
+        Loaded="Window_Loaded"
+        Closing="Window_Closing">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 第 1 排 -->
+        <Grid Grid.Row="0" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="185"/>
+                <ColumnDefinition Width="22"/>
+                <ColumnDefinition Width="185"/>
+                <ColumnDefinition Width="22"/>
+                <ColumnDefinition Width="185"/>
+                <ColumnDefinition Width="22"/>
+                <ColumnDefinition Width="185"/>
+                <ColumnDefinition Width="22"/>
+                <ColumnDefinition Width="185"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="客戶編號" Margin="0,0,0,6"/>
+                <!--<ComboBox x:Name="cbo客戶編號"
+                          Height="30"
+                          IsEditable="True"
+                          IsTextSearchEnabled="True"
+                          SelectionChanged="cbo客戶編號_SelectionChanged"/> -->
+
+                <ComboBox x:Name="cbo客戶編號"
+                    Height="30"      
+                    SelectionChanged="cbo客戶編號_SelectionChanged"
+                    SelectedValuePath="客戶編號">       
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="80"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Column="0" Text="{Binding 客戶編號}" />
+                                <TextBlock Grid.Column="1" Text="-" HorizontalAlignment="Center"/>
+                                <TextBlock Grid.Column="2" Text="{Binding 客戶名}" Margin="5,0,0,0"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="客戶簡稱" Margin="0,0,0,6"/>
+                <TextBox x:Name="txt客戶簡稱"
+                         Height="30"
+                         IsReadOnly="True"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="4">
+                <TextBlock Text="合約編號" Margin="0,0,0,6"/>
+                <TextBox x:Name="txt合約編號" Height="30"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="6">
+                <TextBlock Text="合約名稱" Margin="0,0,0,6"/>
+                <TextBox x:Name="txt合約名稱" Height="30"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="8">
+                <TextBlock Text="合約描述" Margin="0,0,0,6"/>
+                <TextBox x:Name="txt合約描述" Height="30"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- 第 2 排 -->
+        <Grid Grid.Row="1" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="185"/>
+                <ColumnDefinition Width="22"/>
+                <ColumnDefinition Width="185"/>
+                <ColumnDefinition Width="22"/>
+                <ColumnDefinition Width="185"/>
+                <ColumnDefinition Width="22"/>
+                <ColumnDefinition Width="185"/>
+                <ColumnDefinition Width="22"/>
+                <ColumnDefinition Width="185"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="稅額計算方式" Margin="0,0,0,6"/>
+                <ComboBox x:Name="cbo稅額計算方式" Height="30"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="業務人員" Margin="0,0,0,6"/>
+                <TextBox x:Name="txt業務人員" Height="30"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="4">
+                <TextBlock Text="合約起始日" Margin="0,0,0,6"/>
+                <DatePicker x:Name="dt合約起始日" Height="30"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="6">
+                <TextBlock Text="合約結束日" Margin="0,0,0,6"/>
+                <DatePicker x:Name="dt合約結束日" Height="30"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="8">
+                <TextBlock Text="預估數量" Margin="0,0,0,6"/>
+                <TextBox x:Name="txt預估數量"
+                         Height="30"
+                         PreviewTextInput="Integer_PreviewTextInput"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- 第 3 排 -->
+        <Grid Grid.Row="2" Margin="0,0,0,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="185"/>
+                <ColumnDefinition Width="22"/>
+                <ColumnDefinition Width="185"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="預估放置天數" Margin="0,0,0,6"/>
+                <TextBox x:Name="txt預估放置天數"
+                         Height="30"
+                         PreviewTextInput="Integer_PreviewTextInput"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="備註" Margin="0,0,0,6"/>
+                <TextBox x:Name="txt備註" Height="30"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- 底部按鈕 -->
+        <StackPanel Grid.Row="4"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right">
+            <Button x:Name="btn取消"
+                    Content="取消"
+                    Width="153"
+                    Height="40"
+                    Margin="0,0,16,0"
+                    Click="btn取消_Click"/>
+            <Button x:Name="btn確認"
+                    Content="確認"
+                    Width="153"
+                    Height="40"
+                    Click="btn確認_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

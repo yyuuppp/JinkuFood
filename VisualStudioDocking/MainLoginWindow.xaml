@@ -8,7 +8,7 @@
         mc:Ignorable="d"
         WindowStartupLocation="CenterScreen" SizeToContent="WidthAndHeight" SnapsToDevicePixels="True"
         Background="{DynamicResource WindowBackgroundBrush}" AllowsTransparency="True" WindowStyle="None" ResizeMode="NoResize"
-        Title="MainLoginWindow"  >
+        Title="MainLoginWindow" Loaded="Window_Loaded"   >
   
         <Window.Resources>
             <!--<Storyboard x:Key="FadeIn">
@@ -101,12 +101,12 @@
                             <Grid Margin="0,0,0,8">
 
                                 <TextBox Style="{StaticResource LoginTextBoxStyle}" Name="LocalUserNameTextBox" 
-                                         Text=""
+                                         Text="admin"
                                          />
                             </Grid>
                             <Grid Margin="0,0,0,8">
                                 <PasswordBox Background="Transparent" HorizontalContentAlignment="Center" 
-                                              KeyDown="OnKeyDownHandler" Password =""
+                                              KeyDown="OnKeyDownHandler" Password ="0000"
                                            
                                              BorderBrush="{StaticResource MainBlackFontColor}" HorizontalAlignment="Center" VerticalContentAlignment="Center" Name="LocalPasswordBox" Height="36" Width="220" TabIndex="5" />
                             </Grid>
@@ -122,13 +122,16 @@
                             <Button Name="LocalLoginButton" Content="Login" Width="220" Height="36" Margin="0,0,0,32" TabIndex="8"
                                     Command="{StaticResource loginCommand}" />
 
-                            <Label Content="主機ip"
-                                   Name="lblIP"
-                                   Margin="0,4,0,12"
-                                   HorizontalAlignment="Center"
-                                   Foreground="{DynamicResource MainBlackFontColor}"
-                                   FontFamily="Segoe UI Semilight"
-                                   FontSize="26"></Label>
+                            <!--<StackPanel Orientation="Horizontal">
+                                <Label Content="主機ip"
+                                    Name="lblIP"
+                                    Margin="0,4,0,12"
+                                    HorizontalAlignment="Center"
+                                    Foreground="{DynamicResource MainBlackFontColor}"
+                                    FontFamily="Segoe UI Semilight"
+                                    FontSize="26"></Label>  
+                            </StackPanel>-->
+                           
                             
                             
                         </StackPanel>

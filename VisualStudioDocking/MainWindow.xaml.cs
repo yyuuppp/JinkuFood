@@ -1,5 +1,6 @@
 ﻿using BespokeFusion;
 using System;
+using System.Data;
 using System.Deployment.Application;
 using System.Diagnostics;
 using System.IO;
@@ -23,8 +24,8 @@ namespace VisualStudioDocking
     /// </summary>
     public partial class MainWindow : Window
     {
+         
 
-    
         public MainWindow()
         {
             InitializeComponent();
@@ -66,7 +67,7 @@ namespace VisualStudioDocking
                 */ 
 
                 
-                System.Version myVersion;
+                System.Version myVersion = null ;
                 if (System.Deployment.Application.ApplicationDeployment.IsNetworkDeployed)
                 {
                     myVersion = ApplicationDeployment.CurrentDeployment.CurrentVersion;
@@ -85,29 +86,94 @@ namespace VisualStudioDocking
                 {
                     viewModel.SaveAction = new Action<Stream>((str) => { this.radDocking.SaveLayout(str); });
                     viewModel.LoadAction = new Action<Stream>((str) => { this.radDocking.LoadLayout(str); });
-                    viewModel.Load(null);
-
-                   
+                    viewModel.Load(null);                   
                   
                     if (MyStaticValues.ReadConnection())
                     {
 
-                        Debug.WriteLine("MyStaticValues  ReadConnection true  ");
+                        Debug.WriteLine("MyStaticValues ReadConnection true  ");
                         SQLDB mysql = new SQLDB();
                         //if (mysql.GetDocument(SQLDB.儲位編號檔案名稱).Rows.Count > 0)
                         {
                             mysql.Download範本File();                             
                         }
+
+                        TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
+                        Version versionindb = db.Versions.FirstOrDefault();
+                        if (myVersion != null)
+                        {
+                            if (versionindb.systemversion == null)
+                            {
+                                versionindb.id = 1;
+                                versionindb.systemversion = myVersion == null ? "" : myVersion.ToString();
+                            }
+                            else
+                            {
+                                if (System.Version.TryParse(versionindb.systemversion, out var vA))
+                                {
+                                    var vB = myVersion;
+                                    int result = vA.CompareTo(vB);
+
+                                    if (result > 0)
+                                    {
+                                        Console.WriteLine("A 比 B 新");
+                                        MaterialMessageBox.ShowWarning("此程式非最新版!請更新!");
+                                    }
+                                    else if (result < 0)
+                                    {
+                                        Console.WriteLine("A 比 B 舊"); //
+                                        versionindb.systemversion = myVersion.ToString();
+
+                                        db.SaveChangesAsync(); 
+                                    }
+                                    else
+                                        Console.WriteLine("兩個版本相同");
+                                }
+                                else
+                                {
+                                    MaterialMessageBox.ShowWarning($"DB 版本格式不正確：{versionindb.systemversion}");
+                                }
+                                 
+
+                            }
+                        }
+
+                    } else
+                    {
+                        MaterialMessageBox.ShowWarning("無法確認程式為最新版!請檢察Server連線!");
                     }
                      
                 }
             }catch(Exception ex)
             {
+                var msg = BuildExceptionMessage(ex);
                 MaterialMessageBox.ShowError(ex.Message);
             }
         }
 
-       
+        private static string BuildExceptionMessage(Exception ex)
+        {
+            var sb = new System.Text.StringBuilder();
+
+            int level = 0;
+            while (ex != null)
+            {
+                sb.AppendLine($"[Level {level}] {ex.GetType().FullName}");
+                sb.AppendLine(ex.Message);
+
+                if (!string.IsNullOrWhiteSpace(ex.StackTrace))
+                {
+                    sb.AppendLine("---- StackTrace ----");
+                    sb.AppendLine(ex.StackTrace);
+                }
+
+                sb.AppendLine();
+                ex = ex.InnerException;
+                level++;
+            }
+
+            return sb.ToString();
+        }
 
         private void OnPreviewShowCompass(object sender, PreviewShowCompassEventArgs e)
         {
@@ -128,7 +194,7 @@ namespace VisualStudioDocking
             }
         }
 
-        private void OnClose(object sender, StateChangeEventArgs e)
+        private void OnClose(object sender, Telerik.Windows.Controls.Docking.StateChangeEventArgs e)
         {
             var documents = e.Panes.Select(p => p.DataContext).OfType<PaneViewModel>().Where(vm => vm.IsDocument).ToList();
             foreach (var document in documents)

@@ -5,6 +5,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:VisualStudioDocking.UserControls"
+             xmlns:converters="clr-namespace:VisualStudioDocking.Converters"
              xmlns:copycontent="clr-namespace:VisualStudioDocking.CopyContentEx"
              xmlns:VisualStudioDocking="clr-namespace:VisualStudioDocking"
              xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
@@ -23,6 +24,10 @@
              Background="{DynamicResource MaterialDesignPaper}"
              FontFamily="{DynamicResource MaterialDesignFont}">
     <UserControl.Resources>
+
+        <converters:支援PDA_Visibility_Converter x:Key="支援PDA_Visibility_Converter" />
+        <converters:支援製令單_Visibility_Converter x:Key="支援製令單_Visibility_Converter" />
+        
         <RoutedUICommand x:Key="searchCommand"
                          Text="Search" />
 
@@ -183,26 +188,26 @@
                          Grid.Row="1"
                          Grid.Column="1" />
 
-                <TextBlock Text="廠商名稱"
+                <TextBlock Text="供應商名稱"
                            VerticalAlignment="Center"
                            HorizontalAlignment="Right"
                            Grid.Row="1"
                            Grid.Column="2" />
-                <TextBox x:Name="txt廠商名稱"
+                <TextBox x:Name="txt供應商名稱"
                          Style="{StaticResource SearchTextBox}"
-                         Text="{Binding 廠商名稱}"
+                         Text="{Binding 供應商名稱}"
                          Height="25"
                          Grid.Row="1"
                          Grid.Column="3" />
 
-                <TextBlock Text="廠商編號"
+                <TextBlock Text="供應商編號"
                            VerticalAlignment="Center"
                            HorizontalAlignment="Right"
                            Grid.Row="1"
                            Grid.Column="4" />
-                <TextBox x:Name="txt廠商編號"
+                <TextBox x:Name="txt供應商編號"
                          Style="{StaticResource SearchTextBox}"
-                         Text="{Binding 廠商編號}"
+                         Text="{Binding 供應商編號}"
                          Height="25"
                          Grid.Row="1"
                          Grid.Column="5" />
@@ -278,13 +283,15 @@
                            VerticalAlignment="Center"
                            HorizontalAlignment="Right"
                            Grid.Row="2"
-                           Grid.Column="4" />
+                           Grid.Column="4"
+                           Visibility="{Binding Source={x:Static model:MyStaticValues.支援製令單} , Converter= {StaticResource 支援製令單_Visibility_Converter} }"         />
                 <TextBox x:Name="txt製令單"
                          Style="{StaticResource SearchTextBox}"
                          Text="{Binding 管制碼}"
                          Height="25"
                          Grid.Row="2"
-                         Grid.Column="5" />
+                         Grid.Column="5"
+                         Visibility="{Binding Source={x:Static model:MyStaticValues.支援製令單} , Converter= {StaticResource 支援製令單_Visibility_Converter} }"         />
                 <StackPanel Orientation="Horizontal"
                             Grid.Row="2"
                             Grid.Column="6"
@@ -401,7 +408,8 @@
                     <DataGridTextColumn x:Name="製令單Column"
                                         Binding="{Binding 管制碼}"
                                         HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
-                                        Header="製令單">
+                                        Header="製令單"
+                                        Visibility="{Binding Source={x:Static model:MyStaticValues.支援製令單} , Converter= {StaticResource 支援製令單_Visibility_Converter} }"         >
 
                     </DataGridTextColumn>
 
@@ -504,13 +512,13 @@
                                         HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                         Binding="{Binding 英文名稱}" />
 
-                    <DataGridTextColumn Header="廠商編號"
+                    <DataGridTextColumn Header="供應商編號"
                                         HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
-                                        Binding="{Binding 廠商編號}" />
+                                        Binding="{Binding 供應商編號}" />
 
-                    <DataGridTextColumn Header="廠商名稱"
+                    <DataGridTextColumn Header="供應商名稱"
                                         HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
-                                        Binding="{Binding 廠商名稱}" />
+                                        Binding="{Binding 供應商名稱}" />
 
                     <DataGridTextColumn Header="總數量"
                                         HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
@@ -523,7 +531,8 @@
                     <DataGridTextColumn x:Name="製令單物料Column"
                                         Binding="{Binding 管制碼}"
                                         HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
-                                        Header="製令單">
+                                        Header="製令單"
+                                        Visibility="{Binding Source={x:Static model:MyStaticValues.支援製令單} , Converter= {StaticResource 支援製令單_Visibility_Converter} }"         >
 
                     </DataGridTextColumn>
 
@@ -653,8 +662,14 @@
                     <DataGridTextColumn x:Name="管制碼Column"
                                         Binding="{Binding 管制碼}"
                                         HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
-                                        Header="製令單" />
+                                        Header="製令單"
+                                        Visibility="{Binding Source={x:Static model:MyStaticValues.支援製令單} , Converter= {StaticResource 支援製令單_Visibility_Converter} }"         />
 
+                    <DataGridTextColumn x:Name="PDA掃描上傳Column"
+                            Binding="{Binding PDA掃描上傳}"
+                            HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                            Header="PDA掃描出庫" />
+                    
                     <DataGridTextColumn HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                         Binding="{Binding 備註1}"
                                         Header="備註1" />

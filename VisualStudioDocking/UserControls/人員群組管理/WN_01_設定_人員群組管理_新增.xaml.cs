@@ -68,15 +68,45 @@ namespace VisualStudioDocking.UserControls.人員群組管理
                 MaterialMessageBox.ShowError("此群組名稱已存在");
                 return; 
             }
-            db.EmployeeGroups.Add(new EmployeeGroup { 群組名稱 = 群組名稱 , 
-                儲位管理 = false , 
-                入庫單歷史資料 = false , 
-                入庫單狀態 = false,  出庫單歷史資料 = false , 出庫單狀態 = false , 
-                員工管理 = false, 客戶管理 = false, 廠商管理 = false, 建立入庫單 = false, 
-                建立出庫單 = false, 挪位單作業 = false, 挪位單歷史資料 = false, 
-                挪位單狀態 = false, 查詢庫存物料 = false, 物料管理 = false, 資料庫設定 = false, 
-                進出庫總表 = false , 儲位總表 = false 
+            var 功能清單 = new[]
+            {
+                "儲位管理",
+                "入庫單歷史資料",
+                "入庫單狀態",
+                "出庫單歷史資料",
+                "出庫單狀態",
+                "員工管理",
+                "客戶管理",
+                "供應商管理",
+                "建立入庫單",
+                "建立出庫單",
+                "挪位單作業",
+                "挪位單歷史資料",
+                "挪位單狀態",
+                "查詢庫存物料",
+                "物料管理",
+                "資料庫設定",
+                "進出庫總表",
+                "儲位總表"
+            };
+            foreach (var 功能 in 功能清單)
+            {
+                db.EmployeeGroups.Add(new EmployeeGroup
+                {
+                    群組名稱 = 群組名稱,
+                    功能名稱 = 功能,
+                    啟用狀態 = false
                 });
+            }
+            //db.EmployeeGroups.Add(new EmployeeGroup { 群組名稱 = 群組名稱 , 
+            //    儲位管理 = false , 
+            //    入庫單歷史資料 = false , 
+            //    入庫單狀態 = false,  出庫單歷史資料 = false , 出庫單狀態 = false , 
+            //    員工管理 = false, 客戶管理 = false, 供應商管理 = false, 建立入庫單 = false, 
+            //    建立出庫單 = false, 挪位單作業 = false, 挪位單歷史資料 = false, 
+            //    挪位單狀態 = false, 查詢庫存物料 = false, 物料管理 = false, 資料庫設定 = false, 
+            //    進出庫總表 = false , 儲位總表 = false 
+            //    });
             db.SaveChanges(); 
 
             this.DialogResult = true;

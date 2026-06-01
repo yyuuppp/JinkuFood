@@ -31,15 +31,15 @@ namespace VisualStudioDocking.Converters
                 }
                 else if (((String)value).Equals("客戶管理"))
                 {
-                    return new UserControls.UC_01設定_客戶管理();
+                    return new UserControls.客戶管理.UC_01設定_客戶管理();
                 }
                 else if (((String)value).Equals("員工管理"))
                 {
                     return new UserControls.UC_01設定_人員管理();
                 }
-                else if (((String)value).Equals("廠商管理"))
+                else if (((String)value).Equals("供應商管理"))
                 {
-                    return new UserControls.UC_01設定_廠商管理();
+                    return new UserControls.UC_01設定_供應商管理();
                 }
                 else if (((String)value).Equals("資料庫設定"))
                 {
@@ -47,13 +47,16 @@ namespace VisualStudioDocking.Converters
                 }
                 else if (((String)value).Equals("挪位單作業"))
                 {
-                    return new UserControls.UC_00挪位單作業();
+                    return new UserControls.U挪位單作業();
                 }
                 else if (((String)value).Equals("挪位歷史資料"))
                 {
-                    return new UserControls.UC_00挪位單歷史資料();
+                    return new UserControls.U挪位單歷史資料();
                 }
-
+                else if (((String)value).Equals("選擇_儲位_後退式料架"))
+                {
+                    return new UserControls.UC_03選擇_儲位_後退式料架();
+                }
                 //UC_01設定_客戶設定.xaml
             }
             return new UserControls.建立入庫單.UC_00建立入庫單();

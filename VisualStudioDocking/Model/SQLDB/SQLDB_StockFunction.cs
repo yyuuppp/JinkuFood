@@ -10,6 +10,66 @@ namespace VisualStudioDocking.Model.SQLDB
 {
     public partial class SQLDB
     {
+        virtual public DataTable GetChgLogTable(
+                RCMD 執行作業, String 客戶編號 = "",
+                DateTime? 開始時間 = null, DateTime? 結束時間 = null,
+                String 單號 = "", String 編號 = ""
+               )
+        {
+            DataTable d = null;
+            string _ConnectionString = Constr();
+            string tablename = "";
+            if ((執行作業 == RCMD.STKIN)) tablename = "StockInListChgLog";
+            else if ((執行作業 == RCMD.STKOT)) tablename = "StockOutListChgLog";
+
+
+            String condition = "";
+
+            if ((開始時間 != null) && (結束時間 != null))
+                if ((開始時間.HasValue) && (結束時間.HasValue))
+                {
+
+                    condition += OrderType.執行日期 + ">='" + 開始時間.Value.ToString("yyyy-MM-dd HH:mm:ss") + "' AND ";
+                    condition += OrderType.執行日期 + "<='" + 結束時間.Value.ToString("yyyy-MM-dd HH:mm:ss") + "' AND ";
+
+                }
+            if (!String.IsNullOrEmpty(客戶編號)) condition += " 客戶編號='" + 客戶編號 + "' AND ";
+
+
+
+            string queryString = "";
+            if ((執行作業 == RCMD.STKIN))
+            {
+                if (!String.IsNullOrEmpty(單號)) condition += " 單號='" + 單號 + "' AND ";
+                if (!String.IsNullOrEmpty(編號)) condition += " 入庫編號='" + 編號 + "' AND ";
+
+                queryString = @"SELECT  
+                               *  FROM[dbo].[StockInListChgLog] " +
+                " WHERE " + condition + "   1=1";
+            }
+            else if ((執行作業 == RCMD.STKOT))
+            {
+                if (!String.IsNullOrEmpty(單號)) condition += " 單號='" + 單號 + "' AND ";
+                if (!String.IsNullOrEmpty(編號)) condition += " 出庫編號='" + 編號 + "' AND ";
+
+                queryString = @"SELECT * FROM [dbo].[StockOutListChgLog]" + "  WHERE " + condition + "   1=1 ";
+            }
+
+            try
+            {
+                d = DbConnection(_ConnectionString, queryString, new string[] { });
+            }
+            catch (Exception ex)
+            {
+                LogWriter.ShowErrMsg(ex);
+                throw ex;
+            }
+            finally
+            {
+                LogWriter.WriteTraceLog("{" + MethodBase.GetCurrentMethod().Name + "}");
+            }
+            return d;
+        }
         public virtual Boolean Check單號Exists(String order_no, RCMD r)
         {
             string _ConnectionString = Constr();
@@ -115,13 +175,13 @@ namespace VisualStudioDocking.Model.SQLDB
                             物料編號 nvarchar(60)　NOT NULL,
                             總出庫數量 float NOT NULL );
                         INSERT INTO  @Tmp出庫Table1 (物料編號, 總出庫數量)
-                        select 物料編號,  sum(數量) as 總出庫數量  from StockOutListPalletHistory 
+                        select 物料編號,  sum(數量) as 總出庫數量  from StockOutRequestListPalletHistory 
                         where   出庫日期<= '" + 區間訖.Value.ToString("yyyy/MM/dd HH:mm:ss") + @"' AND 出庫日期>= '"
                         + 區間起.Value.ToString("yyyy/MM/dd HH:mm:ss") + "' AND 狀態='已出庫' " + condition +
                         @"group by 物料編號
 
                         INSERT INTO  @Tmp出庫Table1 (物料編號, 總出庫數量)
-                        select 物料編號,  sum(數量) as 總出庫數量  from StockOutListPallet
+                        select 物料編號,  sum(數量) as 總出庫數量  from StockOutRequestListPallet
                         where   出庫日期<= '" + 區間訖.Value.ToString("yyyy/MM/dd HH:mm:ss") + @"' AND 出庫日期>= '"
                         + 區間起.Value.ToString("yyyy/MM/dd HH:mm:ss") + "' AND  狀態='已出庫' " + condition +
                         @"group by 物料編號

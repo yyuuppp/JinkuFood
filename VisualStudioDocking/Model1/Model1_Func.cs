@@ -16,12 +16,10 @@ namespace VisualStudioDocking
             // Build the connection string from the provided datasource and database
             String DataSource = MyStaticValues.連線主機;  // "114.33.118.128";  //"114.35.139.138"; // MyStaticValues.連線主機;  //"127.0.0.1"; // MyStaticValues.連線主機;
             
-            
-            
-            String Database = "TaiJinn";
+             
                           
             String connString = @"data source=" + DataSource + ";initial catalog=" +
-            Database + ";integrated security=false;MultipleActiveResultSets=True;App=EntityFramework;User ID=PDA_USER;Password=wms;";
+            MyStaticValues.資料庫名稱 + ";integrated security=false;MultipleActiveResultSets=True;App=EntityFramework;User ID=PDA_USER;Password=wms;";
            // Database + ";User ID=PDA_USER;Password=wms;";
 
             var entityBuilder = new EntityConnectionStringBuilder();

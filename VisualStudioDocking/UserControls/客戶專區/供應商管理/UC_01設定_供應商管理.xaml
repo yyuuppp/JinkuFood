@@ -1,0 +1,251 @@
+﻿<UserControl x:Class="VisualStudioDocking.UserControls.UC_01設定_供應商管理"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:VisualStudioDocking.UserControls"
+             xmlns:converter="clr-namespace:VisualStudioDocking.Converters"
+             xmlns:control="clr-namespace:VisualStudioDocking;assembly=FilterDataGrid" 
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             xmlns:VisualStudioDocking="clr-namespace:VisualStudioDocking"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes" 
+             xmlns:control1="clr-namespace:VisualStudioDocking;assembly=FilterDataGrid"
+             Loaded="UserControl_Loaded"
+             TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+             TextElement.FontWeight="Regular"
+             TextElement.FontSize="13"
+             TextOptions.TextFormattingMode="Ideal"
+             TextOptions.TextRenderingMode="Auto"
+             Background="{DynamicResource MaterialDesignPaper}"
+             FontFamily="{DynamicResource MaterialDesignFont}"
+             
+             >
+    <UserControl.Resources>
+        <RoutedUICommand x:Key="DeleteCommand"
+                         Text="Delete" />
+        <RoutedUICommand x:Key="UpdateCommand"
+                         Text="Update" />
+        <RoutedUICommand x:Key="AddCommand"
+                         Text="Add" />
+        <RoutedUICommand x:Key="ImportCommand"
+                         Text="Import" />
+        <CollectionViewSource x:Key="vendorViewSource"
+                              d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:Vendor}}" />
+    </UserControl.Resources>
+    <UserControl.CommandBindings>
+        <CommandBinding Command="{StaticResource DeleteCommand}"
+                        Executed="DeleteCommandHandler" />
+        <CommandBinding Command="{StaticResource UpdateCommand}"
+                        Executed="UpdateCommandHandler" />
+        <CommandBinding Command="{StaticResource AddCommand}"
+                        Executed="AddCommandHandler" />
+        <CommandBinding Command="{StaticResource ImportCommand}"
+                        Executed="ImportCommandHandler" />
+    </UserControl.CommandBindings>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*" />
+
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" 
+                    Orientation="Horizontal"
+                    Margin="2,2,2,0"
+                    Height="36"
+                    VerticalAlignment="Top"
+                    Background="Gainsboro"
+                    d:LayoutOverrides="LeftMargin, RightMargin, TopMargin, BottomMargin">
+
+            <Button x:Name="btnAdd"
+                    Content="新增供應商"
+                    Command="{StaticResource AddCommand}"
+                    FontSize="12"
+                    Margin="5,0,5,0"
+                    Padding="7"
+                    Background="#4da7e3" />
+
+            <Button x:Name="btnDelte"
+                    Content="刪除供應商"
+                    Command="{StaticResource DeleteCommand}"
+                    FontSize="12"
+                    Margin="5,0,5,0"
+                    Padding="7"
+                    Background="#4da7e3" />
+
+            <Button x:Name="btnUpdate"
+                    Content="修改供應商"
+                    Command="{StaticResource UpdateCommand}"
+                    FontSize="12"
+                    Margin="5,0,5,0"
+                    Padding="7"
+                    Background="#4da7e3" />
+
+            <Button x:Name="btnImport"
+                 Content="匯入供應商"
+                 Command="{StaticResource ImportCommand}"
+                 FontSize="12"
+                 Margin="5,0,5,0"
+                 Padding="7"
+                 IsEnabled="false"   
+                 Background="#4da7e3" />
+
+        </StackPanel>
+        <Grid Grid.Row="1">
+
+            <control:FilterDataGrid
+                  x:Name="vendorDataGrid"
+                
+                  Margin="10,10,0,2"
+                  AlternatingRowBackground="WhiteSmoke"
+                  AlternationCount="2"
+                 
+                  Background="Transparent"
+                 
+                  ColumnWidth="*"
+                 
+                
+                  HorizontalGridLinesBrush="LightGray"
+                 
+                 
+                  RowHeaderWidth="40"
+                  ShowElapsedTime="True"
+                  ShowStatusBar="True"
+                  VerticalGridLinesBrush="LightGray"
+                  VerticalScrollBarVisibility="Visible"
+                  VirtualizingStackPanel.IsVirtualizing="True"
+                
+                
+                AutoGenerateColumns="False"
+                EnableRowVirtualization="True"
+                CanUserAddRows="false"
+ 
+                SelectionMode="Extended"
+                SelectionUnit="FullRow"
+
+                IsReadOnly="true"                      
+                SelectedItem="{Binding Path=SelectedVendor, Mode=OneWayToSource}"
+                ItemsSource="{Binding Source={StaticResource vendorViewSource}}"
+                MinRowHeight="30"
+                ScrollViewer.CanContentScroll="True"
+                ScrollViewer.VerticalScrollBarVisibility="Auto"
+                ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                >
+                <control:FilterDataGrid.Columns>
+                   
+
+                    <!--<control:DataGridTextColumn
+                      Binding="{Binding FirstName}"
+                      Header="First name"
+                      IsColumnFiltered="True" />-->
+
+                    <control:DataGridTextColumn x:Name="供應商編號Column"
+                       Binding="{Binding 供應商編號}"
+                       Header="供應商編號"
+                       Width="Auto"
+                       IsColumnFiltered="True" />
+                    <control:DataGridTextColumn x:Name="供應商名稱Column"
+                       Binding="{Binding 供應商名稱}"
+                       Header="供應商名稱"
+                       Width="Auto"
+                       IsColumnFiltered="True" />
+                    <control:DataGridTextColumn x:Name="供應商全稱Column"
+                       Binding="{Binding 供應商全稱}"
+                       Header="供應商全稱"
+                       Width="Auto" IsColumnFiltered="True" />
+                    
+                    <control:DataGridTextColumn x:Name="聯絡人Column"
+                       Binding="{Binding 聯絡人}"
+                       Header="聯絡人"
+                       Width="Auto" IsColumnFiltered="True" />  
+
+                    <control:DataGridTextColumn x:Name="地址Column"
+                       Binding="{Binding 地址}"
+                       Header="地址"
+                       Width="Auto" IsColumnFiltered="True" />
+
+                    <control:DataGridTextColumn x:Name="電話一Column"
+                       Binding="{Binding 電話一}"
+                       Header="電話一"
+                       Width="Auto" IsColumnFiltered="True" />
+
+                    <control:DataGridTextColumn x:Name="電話二Column"
+                       Binding="{Binding 電話二}"
+                       Header="電話二"
+                       Width="Auto" IsColumnFiltered="True" />
+
+                    <control:DataGridTextColumn x:Name="傳真Column"
+                       Binding="{Binding 傳真}"
+                       Header="傳真"
+                       Width="Auto" IsColumnFiltered="True" />
+                    
+                </control:FilterDataGrid.Columns>
+            </control:FilterDataGrid>
+            
+             
+            <!--<DataGrid x:Name="vendorDataGrid2"
+                      AutoGenerateColumns="False"
+                      EnableRowVirtualization="True"
+                      CanUserAddRows="false"
+                       
+                      SelectionMode="Extended"
+                      SelectionUnit="FullRow"
+                      
+                      IsReadOnly="true"                      
+                      SelectedItem="{Binding Path=SelectedVendor, Mode=OneWayToSource}"
+                      ItemsSource="{Binding Source={StaticResource vendorViewSource}}"
+                      MinRowHeight="30"
+                      ScrollViewer.CanContentScroll="True"
+                      ScrollViewer.VerticalScrollBarVisibility="Auto"
+                      ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                       >
+                --><!--SelectedItem="{Binding Source =UC_01設定_供應商管理 , Path=SelectedVendor, Mode=OneWayToSource}"--><!--
+                <DataGrid.Columns>
+
+                    --><!--<DataGridTextColumn Binding="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, 
+                        Converter={converter:RowToIndexConverter}}" />--><!--
+
+                    <DataGridTextColumn x:Name="供應商編號Column"
+                                        Binding="{Binding 供應商編號}"
+                                        Header="供應商編號"
+                                        Width="Auto" />
+                    <DataGridTextColumn x:Name="供應商名稱Column"
+                                        Binding="{Binding 供應商名稱}"
+                                        Header="供應商名稱"
+                                        Width="Auto" />
+                    <DataGridTextColumn x:Name="供應商全稱Column"
+                            Binding="{Binding 供應商全稱}"
+                            Header="供應商全稱"
+                            Width="Auto" />
+                    <DataGridTextColumn x:Name="聯絡人Column"
+                            Binding="{Binding 聯絡人}"
+                            Header="聯絡人"
+                            Width="Auto" />
+
+                    <DataGridTextColumn x:Name="地址Column"
+                                        Binding="{Binding 地址}"
+                                        Header="地址"
+                                        Width="Auto" />
+
+                    <DataGridTextColumn x:Name="電話一Column"
+                                        Binding="{Binding 電話一}"
+                                        Header="電話一"
+                                        Width="Auto" />
+
+                    <DataGridTextColumn x:Name="電話二Column"
+                                        Binding="{Binding 電話二}"
+                                        Header="電話二"
+                                        Width="Auto" />
+
+                    <DataGridTextColumn x:Name="傳真Column"
+                                        Binding="{Binding 傳真}"
+                                        Header="傳真"
+                                        Width="Auto" />
+
+                </DataGrid.Columns>
+            </DataGrid>--> 
+
+        </Grid>
+    </Grid>
+</UserControl>

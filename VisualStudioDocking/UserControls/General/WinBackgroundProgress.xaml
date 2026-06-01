@@ -1,0 +1,52 @@
+﻿<Window x:Class="VisualStudioDocking.UserControls.General.WinBackgroundProgress"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VisualStudioDocking.UserControls.General"
+        mc:Ignorable="d"
+         Title="匯入資料"
+        Height="220"
+        Width="560"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="28"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="lblMsg"
+                   Grid.Row="0"
+                   FontSize="14"
+                   TextWrapping="Wrap" />
+
+        <ProgressBar x:Name="progressBar1"
+                     Grid.Row="2"
+                     Height="24"
+                     Minimum="0"
+                     Maximum="100"
+                     Value="0" />
+
+        <StackPanel Grid.Row="4"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center">
+            <Button x:Name="btn暫停"
+                    Width="115"
+                    Height="43"
+                    Margin="0,0,24,0"
+                    Click="btn暫停_Click"
+                    Content="暫停" />
+
+            <Button x:Name="btn取消"
+                    Width="115"
+                    Height="43"
+                    Click="btn取消_Click"
+                    Content="取消" />
+        </StackPanel>
+    </Grid>
+</Window>

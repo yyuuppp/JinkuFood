@@ -29,7 +29,7 @@ namespace VisualStudioDocking.FilterModel
 
             foreach (var a in db.Vendors)
             {
-                dataSource.Add(a.廠商編號);
+                dataSource.Add(a.供應商編號);
             }
 
         }

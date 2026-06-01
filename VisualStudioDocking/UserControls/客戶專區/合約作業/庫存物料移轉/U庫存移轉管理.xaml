@@ -1,0 +1,147 @@
+﻿<UserControl x:Class="VisualStudioDocking.UserControls.客戶端作業.U庫存移轉管理"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:VisualStudioDocking.UserControls.客戶端作業"
+             mc:Ignorable="d" 
+              >
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="8"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 查詢區 -->
+        <Border Grid.Row="0" BorderBrush="#D0D0D0" BorderThickness="1" Padding="10" CornerRadius="4">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="90"/>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="90"/>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="90"/>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Text="客戶編號"/>
+                <ComboBox x:Name="cbo客戶編號"
+                          Grid.Row="0" Grid.Column="1"
+                          Height="30"
+                          IsEditable="True"
+                          DisplayMemberPath="客戶編號"
+                          SelectedValuePath="客戶編號"
+                          SelectionChanged="cbo客戶編號_SelectionChanged"/>
+
+                <TextBlock Grid.Row="0" Grid.Column="2" VerticalAlignment="Center" Margin="15,0,0,0" Text="物料編號"/>
+                <ComboBox x:Name="cbo物料編號"
+                          Grid.Row="0" Grid.Column="3"
+                          Height="30"
+                          IsEditable="True"
+                          DisplayMemberPath="物料編號"
+                          SelectedValuePath="物料編號"/>
+
+                <TextBlock Grid.Row="0" Grid.Column="4" VerticalAlignment="Center" Margin="15,0,0,0" Text="狀態"/>
+                <ComboBox x:Name="cbo狀態"
+                          Grid.Row="0" Grid.Column="5"
+                          Height="30"
+                          IsEditable="False"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" Text="日期開始"/>
+                <DatePicker x:Name="dt日期起"
+                            Grid.Row="2" Grid.Column="1"
+                            Height="30"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="2" VerticalAlignment="Center" Margin="15,0,0,0" Text="日期結束"/>
+                <DatePicker x:Name="dt日期迄"
+                            Grid.Row="2" Grid.Column="3"
+                            Height="30"/>
+
+                <Button x:Name="btn搜尋"
+                        Grid.Row="2" Grid.Column="5"
+                        Width="100"
+                        Height="30"
+                        HorizontalAlignment="Left"
+                        Content="搜尋"
+                        Click="btn搜尋_Click"/>
+            </Grid>
+        </Border>
+
+        <GridSplitter Grid.Row="1" Height="8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#E5E5E5"/>
+
+        <!-- 主區 -->
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="8"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- 上方主單 -->
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="170"/>
+                </Grid.ColumnDefinitions>
+
+                <DataGrid x:Name="grid庫存物料移轉"
+                          Grid.Column="0"
+                          AutoGenerateColumns="True"
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          SelectionUnit="FullRow"
+                          SelectionChanged="grid庫存物料移轉_SelectionChanged"/>
+
+                <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                    <Button x:Name="btn刪除移轉單"
+                            Height="32"
+                            Margin="0,10,0,0"
+                            Content="刪除移轉單"
+                            Click="btn刪除_Click"/>
+                    <Button x:Name="btn新增庫存移轉"
+                            Height="32"
+                            Margin="0,10,0,0"
+                            Content="新增庫存移轉"
+                            Click="btn新增庫存移轉_Click"/>
+                    <Button x:Name="btn執行庫存移轉"
+                            Height="32"
+                            Margin="0,10,0,0"
+                            Content="執行庫存移轉"
+                            Click="btn執行庫存移轉_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <GridSplitter Grid.Row="1" Height="8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#E5E5E5"/>
+
+            <!-- 下方明細 -->
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="170"/>
+                </Grid.ColumnDefinitions>
+
+                <DataGrid x:Name="grid庫存物料移轉明細"
+                          Grid.Column="0"
+                          AutoGenerateColumns="True"
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          SelectionUnit="FullRow"/>
+
+                <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                    <Button x:Name="btn刪除物料移轉"
+                            Height="32"
+                            Margin="0,10,0,0"
+                            Content="刪除物料移轉"
+                            Click="btn刪除物料移轉_Click"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

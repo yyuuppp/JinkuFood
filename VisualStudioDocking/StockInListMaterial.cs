@@ -10,17 +10,18 @@
 namespace VisualStudioDocking
 {
     using System;
-    using System.Collections.ObjectModel ;
+    using System.Collections.Generic;
     
     public partial class StockInListMaterial
     {
         public string 單號 { get; set; }
         public int 序號 { get; set; }
-        public string 廠商編號 { get; set; }
-        public string 廠商名稱 { get; set; }
+        public string 供應商編號 { get; set; }
+        public string 供應商名稱 { get; set; }
         public string 物料編號 { get; set; }
         public string 物料品名 { get; set; }
         public string 英文名稱 { get; set; }
+        public string 批號 { get; set; }
         public Nullable<double> 總數量 { get; set; }
         public Nullable<int> 總板數 { get; set; }
         public Nullable<double> 工令數量 { get; set; }

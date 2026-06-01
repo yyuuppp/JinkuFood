@@ -145,7 +145,7 @@ namespace VisualStudioDocking.Model.SQLDB
                 connected = false;
 
                 //Tools.ShowMsgBox("SQL DB連線異常, 請設定伺服器引擎!", "錯誤", MessageBoxButton.OK, MessageBoxImage.Error);
-                LogWriter.WriteExceptionLog(sqlex);
+                //LogWriter.WriteExceptionLog(sqlex);
                 result = "Error";
 
                 MyStaticValues.semaphore_db.Release();
@@ -162,8 +162,8 @@ namespace VisualStudioDocking.Model.SQLDB
             finally
             {
                 String lower = queryString.ToLower();
-                if (lower.Contains("select") == false)
-                    LogWriter.WriteDBTrxLog("[" + result + "]" + queryString);
+                //if (lower.Contains("select") == false)
+                //    LogWriter.WriteDBTrxLog("[" + result + "]" + queryString);
             }
 
             MyStaticValues.semaphore_db.Release();

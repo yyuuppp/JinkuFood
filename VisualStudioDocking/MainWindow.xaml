@@ -11,8 +11,6 @@
         Icon="Images/icons/24.ico"
         Title="大進精工倉儲管理程式" WindowState="Maximized"
          >
-    
-    
     <Window.DataContext>
         <local:MainWindowViewModel />
     </Window.DataContext>

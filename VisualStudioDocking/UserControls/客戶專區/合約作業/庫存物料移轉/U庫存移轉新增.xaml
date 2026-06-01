@@ -1,0 +1,211 @@
+﻿<UserControl x:Class="VisualStudioDocking.UserControls.客戶端作業.U庫存移轉新增"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:VisualStudioDocking.UserControls.客戶端作業"    
+             mc:Ignorable="d"
+             d:DesignWidth="1162"
+             d:DesignHeight="504">
+
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="8"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="8"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- 上方查詢區 -->
+            <Border Grid.Row="0"
+                Padding="10"
+                BorderBrush="#DDDDDD"
+                BorderThickness="1"
+                CornerRadius="4">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="180"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="180"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0"
+                           VerticalAlignment="Center"
+                           Margin="0,0,8,0"
+                           FontSize="14"
+                           Text="客戶編號"/>
+
+                    <ComboBox x:Name="cbo客戶編號"
+                          Grid.Column="1"
+                          Height="30"
+                          IsEditable="True"
+                          IsTextSearchEnabled="True"
+                          DisplayMemberPath="客戶編號"
+                          SelectedValuePath="客戶編號"
+                          SelectionChanged="cbo客戶編號_SelectionChanged"/>
+
+                    <TextBlock Grid.Column="3"
+                           VerticalAlignment="Center"
+                           Margin="0,0,8,0"
+                           FontSize="14"
+                           Text="物料編號"/>
+
+                    <ComboBox x:Name="cbo物料編號"
+                          Grid.Column="4"
+                          Height="30"
+                          IsEditable="True"
+                          IsTextSearchEnabled="True"
+                          DisplayMemberPath="物料編號"
+                          SelectedValuePath="物料編號"
+                          SelectionChanged="cbo物料編號_SelectionChanged"/>
+                </Grid>
+            </Border>
+
+            <GridSplitter Grid.Row="1"
+                      Height="8"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Stretch"
+                      Background="Transparent"
+                      ResizeDirection="Rows"
+                      ResizeBehavior="PreviousAndNext"/>
+
+            <!-- 上半：庫存物料 -->
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="8"/>
+                    <ColumnDefinition Width="160"/>
+                </Grid.ColumnDefinitions>
+
+                <DataGrid x:Name="grid物料"
+                      Grid.Column="0"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      IsReadOnly="False"
+                      SelectionMode="Single"
+                      SelectionUnit="FullRow">
+                    <DataGrid.Columns>
+                        <DataGridCheckBoxColumn Header="選取" Binding="{Binding 選取, Mode=TwoWay}" Width="60"/>
+                        <DataGridTextColumn Header="狀態" Binding="{Binding 狀態}" Width="120"/>
+                        <DataGridTextColumn Header="合約編號" Binding="{Binding 合約編號}" Width="120"/>
+                        <DataGridTextColumn Header="合約明細名稱" Binding="{Binding 合約明細名稱}" Width="140"/>
+                        <DataGridTextColumn Header="入庫編號" Binding="{Binding 入庫編號}" Width="180"/>
+                        <DataGridTextColumn Header="數量" Binding="{Binding 數量}" Width="80"/>
+                        <DataGridTextColumn Header="位置" Binding="{Binding 位置}" Width="100"/>
+                        <DataGridTextColumn Header="收貨日期" Binding="{Binding 收貨日期, StringFormat=yyyy/MM/dd}" Width="110"/>
+                        <DataGridTextColumn Header="有效期限" Binding="{Binding 有效期限, StringFormat=yyyy/MM/dd}" Width="110"/>
+                        <DataGridTextColumn Header="入庫日期" Binding="{Binding 入庫日期, StringFormat=yyyy/MM/dd}" Width="110"/>
+                        <DataGridTextColumn Header="租賃棧板" Binding="{Binding 租賃棧板}" Width="90"/>
+                    </DataGrid.Columns>
+
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding 選取唯讀}" Value="True">
+                                    <Setter Property="IsEnabled" Value="False"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>
+                </DataGrid>
+
+                <GridSplitter Grid.Column="1"
+                          Width="8"
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch"
+                          Background="Transparent"
+                          ResizeDirection="Columns"
+                          ResizeBehavior="PreviousAndNext"/>
+
+                <StackPanel Grid.Column="2" Margin="12,20,0,0">
+                    <Button x:Name="btn選擇新合約"
+                        Height="36"
+                        Margin="0,0,0,12"
+                        Click="btn移轉_Click"
+                        Content="選擇新合約"/>
+                </StackPanel>
+            </Grid>
+
+            <GridSplitter Grid.Row="3"
+                      Height="8"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Stretch"
+                      Background="Transparent"
+                      ResizeDirection="Rows"
+                      ResizeBehavior="PreviousAndNext"/>
+
+            <!-- 下半：庫存移轉 -->
+            <Grid Grid.Row="4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="8"/>
+                    <ColumnDefinition Width="160"/>
+                </Grid.ColumnDefinitions>
+
+                <DataGrid x:Name="grid庫存移轉"
+                      Grid.Column="0"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      SelectionUnit="FullRow">
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Header="刪除" Width="70">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="刪除"
+                                        Padding="6,2"
+                                        Click="btn刪除_Click"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTextColumn Header="序號" Binding="{Binding ID}" Width="60"/>
+                        <DataGridTextColumn Header="狀態" Binding="{Binding 狀態}" Width="90"/>
+                        <DataGridTextColumn Header="入庫編號" Binding="{Binding 入庫編號}" Width="180"/>
+                        <DataGridTextColumn Header="數量" Binding="{Binding 數量}" Width="80"/>
+                        <DataGridTextColumn Header="位置" Binding="{Binding 位置}" Width="90"/>
+                        <DataGridTextColumn Header="收貨日期" Binding="{Binding 收貨日期, StringFormat=yyyy/MM/dd}" Width="110"/>
+                        <DataGridTextColumn Header="入庫日期" Binding="{Binding 入庫日期, StringFormat=yyyy/MM/dd}" Width="110"/>
+                        <DataGridTextColumn Header="有效期限" Binding="{Binding 有效期限, StringFormat=yyyy/MM/dd}" Width="110"/>
+                        <DataGridTextColumn Header="租賃棧板" Binding="{Binding 租賃棧板}" Width="90"/>
+                        <DataGridTextColumn Header="舊合約編號" Binding="{Binding 舊合約編號}" Width="120"/>
+                        <DataGridTextColumn Header="舊合約明細名稱" Binding="{Binding 舊合約明細名稱}" Width="140"/>
+                        <DataGridTextColumn Header="物料舊合約結束日" Binding="{Binding 物料舊合約結束日, StringFormat=yyyy/MM/dd}" Width="130"/>
+                        <DataGridTextColumn Header="新物料編號" Binding="{Binding 新物料編號}" Width="120"/>
+                        <DataGridTextColumn Header="新物料品名" Binding="{Binding 新物料品名}" Width="140"/>
+                        <DataGridTextColumn Header="新客戶編號" Binding="{Binding 新客戶編號}" Width="120"/>
+                        <DataGridTextColumn Header="新客戶簡稱" Binding="{Binding 新客戶簡稱}" Width="120"/>
+                        <DataGridTextColumn Header="新合約編號" Binding="{Binding 新合約編號}" Width="120"/>
+                        <DataGridTextColumn Header="新合約明細名稱" Binding="{Binding 新合約明細名稱}" Width="140"/>
+                        <DataGridTextColumn Header="物料新合約起始日" Binding="{Binding 物料新合約起始日, StringFormat=yyyy/MM/dd}" Width="130"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <GridSplitter Grid.Column="1"
+                          Width="8"
+                          HorizontalAlignment="Stretch"
+                          VerticalAlignment="Stretch"
+                          Background="Transparent"
+                          ResizeDirection="Columns"
+                          ResizeBehavior="PreviousAndNext"/>
+
+                <StackPanel Grid.Column="2" Margin="12,20,0,0">
+                    <Button x:Name="btn設定"
+                        Height="36"
+                        Margin="0,0,0,12"
+                        Click="btn確認_Click"
+                        Content="設定移轉"/>
+
+                    <Button x:Name="btn取消"
+                        Height="36"
+                        Click="btn取消_Click"
+                        Content="取消"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </UserControl>

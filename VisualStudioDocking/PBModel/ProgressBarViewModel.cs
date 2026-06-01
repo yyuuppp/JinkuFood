@@ -275,6 +275,7 @@ namespace VisualStudioDocking.PBModel
                 if (檢查資料(FileName) == false) return;
 
                 TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
+                ExcelPackage.License.SetNonCommercialOrganization("yyuuppp");
                 using (ExcelPackage xlPackage = new ExcelPackage(new FileInfo(FileName))) // @"" + dialog.FileName )))
                 {
                     Boolean doall = false;
@@ -379,11 +380,12 @@ namespace VisualStudioDocking.PBModel
         {
             try
             {
+                ExcelPackage.License.SetNonCommercialOrganization("yyuuppp");
                 TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
                 using (ExcelPackage xlPackage = new ExcelPackage(new FileInfo(檔案名稱))) // @"" + dialog.FileName )))
                 {
                     Boolean doall = false;
-
+                    
                     ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial;
                     foreach (ExcelWorksheet myWorksheet in xlPackage.Workbook.Worksheets)
                     {

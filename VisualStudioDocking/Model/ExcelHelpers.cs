@@ -90,7 +90,8 @@ namespace VisualStudioDocking.Model
             try
             {
 
-                ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial;
+                //ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial;
+                ExcelPackage.License.SetNonCommercialOrganization("yyuuppp");
 
                 SaveFileDialog saveFileDialog1 = new SaveFileDialog();
                 saveFileDialog1.Filter = "xls files (*.*)|*.xlsx";

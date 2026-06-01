@@ -73,12 +73,11 @@ namespace VisualStudioDocking.FilterModel
                   MyComboBox.TextBoxSelectionStartMap[textBox] = textBoxSelectionStart;
 
                   string changedTextOnAutocomplete = textBox.Text.Substring(0, textBoxSelectionStart);
-                  if (MyComboBox.TextBoxComboBoxMap.TryGetValue(
-              textBox, out ComboBox comboBox))
+                  if (MyComboBox.TextBoxComboBoxMap.TryGetValue(textBox, out ComboBox comboBox))
                   {
-                      comboBox.Items.Filter = item => item.ToString().StartsWith(
-                  changedTextOnAutocomplete,
-                  StringComparison.OrdinalIgnoreCase);
+                      comboBox.Items.Filter = item => item.ToString().Contains(
+                  changedTextOnAutocomplete);
+                   //,StringComparison.OrdinalIgnoreCase);
                   }
               },
               DispatcherPriority.Background);

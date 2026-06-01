@@ -10,18 +10,21 @@
 namespace VisualStudioDocking
 {
     using System;
-    using System.Collections.ObjectModel ;
+    using System.Collections.Generic;
     
     public partial class Customer
     {
         public string 客戶編號 { get; set; }
         public string 客戶名 { get; set; }
+        public string 客戶全稱 { get; set; }
         public string 登入帳號 { get; set; }
         public string 登入密碼 { get; set; }
         public string 統一編號 { get; set; }
         public string 聯絡人 { get; set; }
-        public string 地址 { get; set; }
+        public string 公司地址 { get; set; }
         public string 電話 { get; set; }
         public string 傳真 { get; set; }
+        public string 發票地址 { get; set; }
+        public string 送貨地址 { get; set; }
     }
 }

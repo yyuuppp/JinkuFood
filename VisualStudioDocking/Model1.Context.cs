@@ -12,6 +12,8 @@ namespace VisualStudioDocking
     using System;
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
+    using System.Data.Entity.Core.Objects;
+    using System.Linq;
     
     public partial class TaiJinnEntities : DbContext
     {
@@ -26,53 +28,172 @@ namespace VisualStudioDocking
         }
     
         public virtual DbSet<C_Child> C_Child { get; set; }
+        public virtual DbSet<BillingList> BillingLists { get; set; }
         public virtual DbSet<ChgLocList> ChgLocLists { get; set; }
         public virtual DbSet<ChgLocListHistory> ChgLocListHistories { get; set; }
         public virtual DbSet<ContractGood> ContractGoods { get; set; }
+        public virtual DbSet<ContractGoodsTransfer> ContractGoodsTransfers { get; set; }
         public virtual DbSet<ContractList> ContractLists { get; set; }
         public virtual DbSet<ContractListDetail> ContractListDetails { get; set; }
         public virtual DbSet<Customer> Customers { get; set; }
         public virtual DbSet<Document> Documents { get; set; }
         public virtual DbSet<Employee> Employees { get; set; }
-        public virtual DbSet<employee_child> employee_child { get; set; }
         public virtual DbSet<EmployeeGroup> EmployeeGroups { get; set; }
         public virtual DbSet<Loc> Locs { get; set; }
-        public virtual DbSet<LogMessage> LogMessages { get; set; }
-        public virtual DbSet<MappingListCombination> MappingListCombinations { get; set; }
+        public virtual DbSet<Material> Materials { get; set; }
         public virtual DbSet<MaterialChangeLog> MaterialChangeLogs { get; set; }
+        public virtual DbSet<MaterialHist> MaterialHists { get; set; }
         public virtual DbSet<MaterialInfo> MaterialInfoes { get; set; }
+        public virtual DbSet<MaterialsTransfer> MaterialsTransfers { get; set; }
+        public virtual DbSet<MaterialsTransferDetail> MaterialsTransferDetails { get; set; }
+        public virtual DbSet<MiscellaneousItemName> MiscellaneousItemNames { get; set; }
+        public virtual DbSet<MiscellaneousListContract> MiscellaneousListContracts { get; set; }
+        public virtual DbSet<MiscellaneousListDetailsContract> MiscellaneousListDetailsContracts { get; set; }
+        public virtual DbSet<MiscellaneousListOrder> MiscellaneousListOrders { get; set; }
         public virtual DbSet<PalletQuantity> PalletQuantities { get; set; }
+        public virtual DbSet<PalletRentalOutStatistic> PalletRentalOutStatistics { get; set; }
         public virtual DbSet<PalletRentContract> PalletRentContracts { get; set; }
         public virtual DbSet<SerialNo> SerialNoes { get; set; }
-        public virtual DbSet<SeriesName> SeriesNames { get; set; }
+        public virtual DbSet<StockInList> StockInLists { get; set; }
         public virtual DbSet<StockInListHistory> StockInListHistories { get; set; }
         public virtual DbSet<StockInListMaterial> StockInListMaterials { get; set; }
         public virtual DbSet<StockInListMaterialHistory> StockInListMaterialHistories { get; set; }
+        public virtual DbSet<StockInListPallet> StockInListPallets { get; set; }
+        public virtual DbSet<StockInListPalletHistory> StockInListPalletHistories { get; set; }
         public virtual DbSet<StockOutList> StockOutLists { get; set; }
         public virtual DbSet<StockOutListHistory> StockOutListHistories { get; set; }
         public virtual DbSet<StockOutListMaterial> StockOutListMaterials { get; set; }
         public virtual DbSet<StockOutListMaterialHistory> StockOutListMaterialHistories { get; set; }
-        public virtual DbSet<Unit> Units { get; set; }
-        public virtual DbSet<Vendor> Vendors { get; set; }
-        public virtual DbSet<CompanyHistory> CompanyHistories { get; set; }
-        public virtual DbSet<EmployeeHistory> EmployeeHistories { get; set; }
-        public virtual DbSet<InventoryList> InventoryLists { get; set; }
-        public virtual DbSet<InventoryListHistory> InventoryListHistories { get; set; }
-        public virtual DbSet<LocationTableLock> LocationTableLocks { get; set; }
-        public virtual DbSet<StockInListChgLog> StockInListChgLogs { get; set; }
-        public virtual DbSet<StockOutListChgLog> StockOutListChgLogs { get; set; }
-        public virtual DbSet<SystemStatu> SystemStatus { get; set; }
-        public virtual DbSet<TableLock> TableLocks { get; set; }
-        public virtual DbSet<Tool> Tools { get; set; }
-        public virtual DbSet<ToolsHistory> ToolsHistories { get; set; }
-        public virtual DbSet<TrxInList> TrxInLists { get; set; }
-        public virtual DbSet<TrxM2P> TrxM2P { get; set; }
-        public virtual DbSet<TrxP2M> TrxP2M { get; set; }
-        public virtual DbSet<StockInList> StockInLists { get; set; }
-        public virtual DbSet<Material> Materials { get; set; }
-        public virtual DbSet<StockInListPallet> StockInListPallets { get; set; }
-        public virtual DbSet<StockInListPalletHistory> StockInListPalletHistories { get; set; }
         public virtual DbSet<StockOutListPallet> StockOutListPallets { get; set; }
         public virtual DbSet<StockOutListPalletHistory> StockOutListPalletHistories { get; set; }
+        public virtual DbSet<StockOutRequestList> StockOutRequestLists { get; set; }
+        public virtual DbSet<StockOutRequestListHistory> StockOutRequestListHistories { get; set; }
+        public virtual DbSet<StockOutRequestListMaterial> StockOutRequestListMaterials { get; set; }
+        public virtual DbSet<StockOutRequestListMaterialHistory> StockOutRequestListMaterialHistories { get; set; }
+        public virtual DbSet<StockOutRequestListPallet> StockOutRequestListPallets { get; set; }
+        public virtual DbSet<StockOutRequestListPalletHistory> StockOutRequestListPalletHistories { get; set; }
+        public virtual DbSet<StorageStatistic> StorageStatistics { get; set; }
+        public virtual DbSet<StorageTransactionLog> StorageTransactionLogs { get; set; }
+        public virtual DbSet<Unit> Units { get; set; }
+        public virtual DbSet<Vendor> Vendors { get; set; }
+        public virtual DbSet<Version> Versions { get; set; }
+        public virtual DbSet<BillingListDetails_Mis> BillingListDetails_Mis { get; set; }
+        public virtual DbSet<BillingListDetails_PalletRent> BillingListDetails_PalletRent { get; set; }
+        public virtual DbSet<BillingListDetails_Rent> BillingListDetails_Rent { get; set; }
+        public virtual DbSet<BillingListDetailsRentByContractDetail> BillingListDetailsRentByContractDetails { get; set; }
+        public virtual DbSet<EmployeeHistory> EmployeeHistories { get; set; }
+        public virtual DbSet<HisBillingList> HisBillingLists { get; set; }
+        public virtual DbSet<HisBillingListDetails_Mis> HisBillingListDetails_Mis { get; set; }
+        public virtual DbSet<HisBillingListDetails_PalletRent> HisBillingListDetails_PalletRent { get; set; }
+        public virtual DbSet<HisBillingListDetails_Rent> HisBillingListDetails_Rent { get; set; }
+        public virtual DbSet<HisBillingListDetailsRentByContractDetail> HisBillingListDetailsRentByContractDetails { get; set; }
+        public virtual DbSet<HisMiscellaneousListOrder> HisMiscellaneousListOrders { get; set; }
+        public virtual DbSet<HisPalletRentalOutStatistic> HisPalletRentalOutStatistics { get; set; }
+        public virtual DbSet<HisStockInListChgLog> HisStockInListChgLogs { get; set; }
+        public virtual DbSet<HisStockInListHistory> HisStockInListHistories { get; set; }
+        public virtual DbSet<HisStockInListMaterialHistory> HisStockInListMaterialHistories { get; set; }
+        public virtual DbSet<HisStockInListPalletHistory> HisStockInListPalletHistories { get; set; }
+        public virtual DbSet<HisStockOutListHistory> HisStockOutListHistories { get; set; }
+        public virtual DbSet<HisStockOutListMaterialHistory> HisStockOutListMaterialHistories { get; set; }
+        public virtual DbSet<HisStockOutListPalletHistory> HisStockOutListPalletHistories { get; set; }
+        public virtual DbSet<HisStorageStatistic> HisStorageStatistics { get; set; }
+        public virtual DbSet<InventoryList> InventoryLists { get; set; }
+        public virtual DbSet<InventoryListHistory> InventoryListHistories { get; set; }
+        public virtual DbSet<LocationOccupyLog> LocationOccupyLogs { get; set; }
+        public virtual DbSet<LocationTableLock> LocationTableLocks { get; set; }
+        public virtual DbSet<PalletRentalOutLog> PalletRentalOutLogs { get; set; }
+        public virtual DbSet<StockInListChgLog> StockInListChgLogs { get; set; }
+        public virtual DbSet<StockOutListChgLog> StockOutListChgLogs { get; set; }
+        public virtual DbSet<TableLock> TableLocks { get; set; }
+        public virtual DbSet<BillingView> BillingViews { get; set; }
+        public virtual DbSet<ContractGoodsView> ContractGoodsViews { get; set; }
+        public virtual DbSet<ContractListDetailView> ContractListDetailViews { get; set; }
+        public virtual DbSet<LocDetailView> LocDetailViews { get; set; }
+        public virtual DbSet<MaterialDetailView> MaterialDetailViews { get; set; }
+        public virtual DbSet<MaterialsTransferDetailsView> MaterialsTransferDetailsViews { get; set; }
+        public virtual DbSet<ViewForBillingListDetails_Rent> ViewForBillingListDetails_Rent { get; set; }
+        public virtual DbSet<ViewForStockInListMaterial> ViewForStockInListMaterials { get; set; }
+        public virtual DbSet<ViewForStockInListMaterialHistory> ViewForStockInListMaterialHistories { get; set; }
+        public virtual DbSet<ViewForStockOutListMaterial> ViewForStockOutListMaterials { get; set; }
+        public virtual DbSet<ViewForStockOutListMaterialHistory> ViewForStockOutListMaterialHistories { get; set; }
+    
+        public virtual int DailyProcedure產生到今日的30天歷史庫存統計表()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("DailyProcedure產生到今日的30天歷史庫存統計表");
+        }
+    
+        public virtual ObjectResult<Daily檢查合約效期_Result> Daily檢查合約效期()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Daily檢查合約效期_Result>("Daily檢查合約效期");
+        }
+    
+        public virtual ObjectResult<Nullable<System.DateTime>> Daily檢查庫存物料合約效期()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Nullable<System.DateTime>>("Daily檢查庫存物料合約效期");
+        }
+    
+        public virtual ObjectResult<GetAllMembers_Result> GetAllMembers()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<GetAllMembers_Result>("GetAllMembers");
+        }
+    
+        public virtual int procedure產生今日的板租統計表()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("procedure產生今日的板租統計表");
+        }
+    
+        public virtual int procedure產生今日的庫存統計表(Nullable<System.DateTime> 開始日期)
+        {
+            var 開始日期Parameter = 開始日期.HasValue ?
+                new ObjectParameter("開始日期", 開始日期) :
+                new ObjectParameter("開始日期", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("procedure產生今日的庫存統計表", 開始日期Parameter);
+        }
+    
+        public virtual int procedure產生到今日的板租統計表(Nullable<System.DateTime> 開始日期)
+        {
+            var 開始日期Parameter = 開始日期.HasValue ?
+                new ObjectParameter("開始日期", 開始日期) :
+                new ObjectParameter("開始日期", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("procedure產生到今日的板租統計表", 開始日期Parameter);
+        }
+    
+        public virtual int procedure產生到今日的庫存統計表(Nullable<System.DateTime> 開始日期)
+        {
+            var 開始日期Parameter = 開始日期.HasValue ?
+                new ObjectParameter("開始日期", 開始日期) :
+                new ObjectParameter("開始日期", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("procedure產生到今日的庫存統計表", 開始日期Parameter);
+        }
+    
+        public virtual int Procedure棧板外租統計表(Nullable<System.DateTime> 結存日期)
+        {
+            var 結存日期Parameter = 結存日期.HasValue ?
+                new ObjectParameter("結存日期", 結存日期) :
+                new ObjectParameter("結存日期", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Procedure棧板外租統計表", 結存日期Parameter);
+        }
+    
+        public virtual int Proc庫存統計表(Nullable<System.DateTime> 結存日期)
+        {
+            var 結存日期Parameter = 結存日期.HasValue ?
+                new ObjectParameter("結存日期", 結存日期) :
+                new ObjectParameter("結存日期", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Proc庫存統計表", 結存日期Parameter);
+        }
+    
+        public virtual int Proc庫存統計表SingleUpdate(Nullable<System.DateTime> 結存日期)
+        {
+            var 結存日期Parameter = 結存日期.HasValue ?
+                new ObjectParameter("結存日期", 結存日期) :
+                new ObjectParameter("結存日期", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("Proc庫存統計表SingleUpdate", 結存日期Parameter);
+        }
     }
 }

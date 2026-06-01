@@ -1,0 +1,484 @@
+﻿<UserControl x:Class="VisualStudioDocking.UserControls.借貨銷帳.UC_01需求單狀態SplitMain"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:VisualStudioDocking.UserControls.借貨銷帳"
+           
+              xmlns:vm="clr-namespace:VisualStudioDocking.UserCnontrolVM"
+              xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+              xmlns:behaviors="http://schemas.microsoft.com/xaml/behaviors"
+              xmlns:mybehaviors="clr-namespace:VisualStudioDocking.Behaviors"
+   
+              xmlns:VisualStudioDocking="clr-namespace:VisualStudioDocking"
+              xmlns:sys="clr-namespace:System;assembly=mscorlib"   
+              xmlns:ignore="http://www.galasoft.ch/ignore"
+              mc:Ignorable="d ignore"
+  
+              xmlns:model="clr-namespace:VisualStudioDocking.Model"
+              xmlns:converters="clr-namespace:VisualStudioDocking.Converters"
+  
+              d:DesignHeight="450"
+              d:DesignWidth="800"
+              x:Name="UC出庫單狀態"
+              xmlns:converers="clr-namespace:VisualStudioDocking.Converters"
+              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+              TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+              TextElement.FontWeight="Regular"
+              TextElement.FontSize="13"
+              TextOptions.TextFormattingMode="Ideal"
+              TextOptions.TextRenderingMode="Auto"
+              Background="{DynamicResource MaterialDesignPaper}"
+              FontFamily="{DynamicResource MaterialDesignFont}">
+    <UserControl.Resources>
+
+        <converters:支援PagingDataGrid_Visibility_Converter x:Key="支援PagingDataGrid_Visibility_Converter" />
+
+        <converters:支援製令單_Visibility_Converter x:Key="支援製令單_Visibility_Converter" />
+        <converters:需求單狀態_單號_修改_Converter x:Key="需求單狀態_單號_修改_Converter" />
+        <converters:需求單狀態_單號_結帳_Converter x:Key="需求單狀態_單號_結帳_Converter" />
+        <converters:需求單狀態_單號_出帳_Converter x:Key="需求單狀態_單號_出帳_Converter" />
+        <converters:需求單狀態_單號_取消_Converter x:Key="需求單狀態_單號_取消_Converter" />
+        
+
+        <!--<converers:出庫單狀態_物料_派送_Converter x:Key="出庫單狀態_物料_派送_Converter" />
+        <converers:出庫單狀態_物料_出帳_Converter x:Key="出庫單狀態_物料_出帳_Converter" />
+        <converers:出庫單狀態_物料_取消_Converter x:Key="出庫單狀態_物料_取消_Converter" />
+
+        <converers:出庫單狀態_棧板_派送_Converter x:Key="出庫單狀態_棧板_派送_Converter" />
+        <converers:出庫單狀態_棧板_出帳_Converter x:Key="出庫單狀態_棧板_出帳_Converter" />
+        <converers:出庫單狀態_棧板_取消_Converter x:Key="出庫單狀態_棧板_取消_Converter" />
+
+        <converers:出庫單狀態_棧板_取消派送_Converter x:Key="出庫單狀態_棧板_取消派送_Converter" />-->
+
+        <CollectionViewSource x:Key="stockOutListViewSource"
+                           d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:StockOutList}}" />
+        <!--<CollectionViewSource x:Key="stockOutListMaterialViewSource"
+                           d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:StockOutListMaterial}}" />
+
+        <CollectionViewSource x:Key="stockOutListPalletViewSource"
+                           d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:StockOutListPallet}}" />-->
+        <RoutedCommand x:Key="輸入製令單EnterCommand" />
+        <RoutedUICommand x:Key="modifyCommand"
+                      Text="Modify" />
+
+        <!--<RoutedUICommand x:Key="cancelCommand"
+                      Text="Modify" />-->
+
+        <!--<RoutedUICommand x:Key="cancelPalletCommand"
+                      Text="Cancel" />-->
+
+        <!--<RoutedUICommand x:Key="sendCommand"
+                      Text="Send" />
+        <RoutedUICommand x:Key="directCommand"
+                      Text="Direct" />-->
+
+        <RoutedUICommand x:Key="closeCommand"
+                      Text="Close" />
+
+
+        <RoutedUICommand x:Key="OpenDetailCommand"
+                      Text="OpenDetail" />
+
+        <RoutedUICommand x:Key="PrintCommand"
+                Text="Print" />
+
+        <!--<RoutedUICommand x:Key="sendMaterialCommand"
+                      Text="SendMaterial" />
+        <RoutedUICommand x:Key="directMaterialCommand"
+                      Text="DirectMaterial" />
+        <RoutedUICommand x:Key="cancelMaterialCommand"
+                      Text="CancelMaterial" />
+
+        <RoutedUICommand x:Key="sendPalletCommand"
+                      Text="SendPallet" />
+        <RoutedUICommand x:Key="directPalletCommand"
+                      Text="DirectPallet" />
+        <RoutedUICommand x:Key="cancelSendPDAPalletCommand"
+                      Text="cancelSendPDAPallet" />-->
+
+        <RoutedUICommand x:Key="copyCommand"
+                      Text="Copy" />
+        <RoutedUICommand x:Key="gridListChangeCommand"
+                      Text="ChangeList" />
+        <!--<RoutedUICommand x:Key="gridMaterialChangeCommand"
+                      Text="ChangeMaterial" />-->
+
+    </UserControl.Resources>
+
+    <UserControl.CommandBindings>
+        <CommandBinding Command="{StaticResource 輸入製令單EnterCommand}"
+                     Executed="輸入製令單EnterCommandHandler" />
+        <CommandBinding Command="{StaticResource modifyCommand}"
+                     Executed="ModifyCommandHandler" />
+        <!--<CommandBinding Command="{StaticResource cancelCommand}"
+                     Executed="CancelCommandHandler" />-->
+        <!--<CommandBinding Command="{StaticResource cancelPalletCommand}"
+                     Executed="CancelPalletCommandHandler" />-->
+
+        <!--<CommandBinding Command="{StaticResource sendCommand}"
+                     Executed="SendCommandHandler" />
+        <CommandBinding Command="{StaticResource directCommand}"
+                     Executed="DirectCommandHandler" />-->
+
+        <CommandBinding Command="{StaticResource closeCommand}"
+                     Executed="CloseCommandHandler" />
+
+        <CommandBinding Command="{StaticResource PrintCommand}"
+              Executed="PrintCommandHandler" />
+        
+        <!--<CommandBinding Command="{StaticResource sendMaterialCommand}"
+                     Executed="SendMaterialCommandHandler" />
+        <CommandBinding Command="{StaticResource directMaterialCommand}"
+                     Executed="DirectMaterialCommandHandler" />
+        <CommandBinding Command="{StaticResource cancelMaterialCommand}"
+                     Executed="CancelMaterialCommandHandler" />
+
+        <CommandBinding Command="{StaticResource sendPalletCommand}"
+                     Executed="SendPalletCommandHandler" />
+        <CommandBinding Command="{StaticResource cancelSendPDAPalletCommand}"
+                     Executed="CancelSendPDAPalletCommandHandler" />
+        <CommandBinding Command="{StaticResource directPalletCommand}"
+                     Executed="DirectPalletCommandHandler" />-->
+
+        <CommandBinding Command="{StaticResource copyCommand}"
+                     Executed="CopyCommandHandler" />
+
+        <CommandBinding Command="{StaticResource OpenDetailCommand}"
+       Executed="OpenDetailCommandHandler" />
+
+        <CommandBinding Command="{StaticResource gridListChangeCommand}"
+                     Executed="gridListChangeCommandHandler" />
+
+        <!--<CommandBinding Command="{StaticResource gridMaterialChangeCommand}"
+                     Executed="gridMaterialChangeCommandHandler" />-->
+    </UserControl.CommandBindings>
+
+    <Grid  Name="gridMain">
+        <!--<Grid.RowDefinitions>
+            <RowDefinition />
+        </Grid.RowDefinitions>-->
+        <!--<i:Interaction.Behaviors>
+            <mybehaviors:LoadGridRowHeightBehavior SettingName="出庫單狀態gridMain" />
+        </i:Interaction.Behaviors>-->
+
+        <Grid  Grid.Row="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="35" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="35" />
+            </Grid.RowDefinitions>
+
+
+            <StackPanel Grid.Row="0"
+                     Background="LightGray"
+                     Orientation="Horizontal">
+                <Label Content="需求單列表"
+                    FontSize="16"                   
+                    HorizontalContentAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    HorizontalAlignment="Center"></Label>
+                <Button x:Name="btnUpdateView"
+                     Content="更新"
+                     Click="btnUpdateView_Click"
+                     Margin="5,2,5,2"
+                     Padding="4"
+                     FontSize="12"
+                     Height="30"
+                     Width="70"
+                     Background="#4da7e3"
+                     BorderThickness="0"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     HorizontalContentAlignment="Center"
+                     VerticalContentAlignment="Center"></Button>
+
+                <Label VerticalContentAlignment="Center"
+                    HorizontalAlignment="Center"
+                    HorizontalContentAlignment="Center"
+                    Visibility="{Binding Source={x:Static model:MyStaticValues.支援製令單} , Converter= {StaticResource 支援製令單_Visibility_Converter} }"  >製令單</Label>
+                <TextBox Width="100"
+                      Background="WhiteSmoke"
+                      Margin="4"
+                      Visibility="{Binding Source={x:Static model:MyStaticValues.支援製令單} , Converter= {StaticResource 支援製令單_Visibility_Converter} }"            
+                      Text="{Binding 輸入製令單編號, UpdateSourceTrigger=PropertyChanged}">
+
+                    <TextBox.InputBindings>
+                        <KeyBinding Command="{StaticResource 輸入製令單EnterCommand}"
+                                 Key="Return" />
+                    </TextBox.InputBindings>
+
+                </TextBox>
+            </StackPanel >
+            <DataGrid x:Name="gridStockOutRequestLists"
+                   Grid.Row="1"
+                   CellStyle="{StaticResource Body_Content_DataGrid_Centering}"
+                    
+                   AutoGenerateColumns="False"
+                   EnableRowVirtualization="false"
+                   HeadersVisibility="All"
+                   ColumnWidth="Auto"
+                                  
+                   CanUserAddRows="false"
+                   SelectionMode="Extended"
+                   SelectionUnit="FullRow"
+                   IsReadOnly="true"
+                   ItemsSource="{Binding DataCollection}" 
+                   ignore:ItemsSource="{Binding Source={StaticResource stockOutListViewSource}}"
+                   SelectedItem="{Binding SelectedList, Mode=TwoWay}"
+                   IsSynchronizedWithCurrentItem="true"
+                   FrozenColumnCount="1"
+                      
+                   
+                   ScrollViewer.CanContentScroll="True"
+                   ScrollViewer.VerticalScrollBarVisibility="Auto"
+                   ScrollViewer.HorizontalScrollBarVisibility="Auto">
+
+
+                <DataGrid.Resources>
+                    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}"
+                                  Color="LightGoldenrodYellow" />
+                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}"
+                                  Color="CadetBlue" />
+                </DataGrid.Resources>
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="SelectionChanged">
+                        <i:InvokeCommandAction Command="{StaticResource gridListChangeCommand}" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+
+                <DataGrid.Columns>
+
+                    <DataGridTextColumn x:Name="IndexColumn" Binding="{Binding No}" Header="No." Width="Auto"/>
+
+                    <DataGridTextColumn x:Name="單號Column"
+                                     Binding="{Binding Row.單號}"
+                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                                     Header="單號">
+
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn x:Name="狀態Column"
+                                     Binding="{Binding Row.狀態}"
+                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                                     Header="狀態">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="{x:Type TextBlock}">
+                                <Style.Triggers>
+                                    <Trigger Property="Text"
+                                          Value="全部已執行">
+                                        <Setter Property="Foreground"
+                                             Value="DarkGreen" />
+                                    </Trigger>
+                                    <Trigger Property="Text"
+                                          Value="部分已執行">
+                                        <Setter Property="Foreground"
+                                             Value="Blue" />
+                                    </Trigger>
+                                    <Trigger Property="Text"
+                                          Value="派送中">
+                                        <Setter Property="Foreground"
+                                             Value="Red" />
+                                    </Trigger>
+                                    <Trigger Property="Text"
+                                          Value="已取消">
+                                        <Setter Property="Foreground"
+                                             Value="Purple" />
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn x:Name="客戶編號Column"
+                                     Binding="{Binding Row.客戶編號}"
+                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                                     Header="客戶編號">
+
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn x:Name="客戶名稱Column"
+                                     Binding="{Binding Row.客戶名}"
+                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                                     Header="客戶名稱">
+
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn x:Name="創建人員Column"
+                                     Binding="{Binding Row.創建人員}"
+                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                                     Header="創建人員">
+
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn x:Name="製令單Column"
+                                     Binding="{Binding Row.管制碼}"
+                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                                     Header="製令單"
+                                     Visibility="{Binding Source={x:Static model:MyStaticValues.支援製令單} , Converter= {StaticResource 支援製令單_Visibility_Converter} }"            >
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn x:Name="需求日期Column"
+                       Binding="{Binding Row.需求日期,StringFormat={}{0:yyyy/MM/dd}}"
+                       HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                       Header="需求日期">
+
+                    </DataGridTextColumn>
+                    
+                    <DataGridTextColumn x:Name="備註Column"
+                                     Binding="{Binding Row.備註}"
+                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                                     Header="備註">
+
+                    </DataGridTextColumn>
+
+                    <DataGridTemplateColumn CellStyle="{StaticResource EditAndDeletedCellStyle}"
+                                         Header="修改"
+                                         Width="40"
+                                         HeaderStyle="{StaticResource OrderModifyGridHeaderStyle}"
+                                         IsReadOnly="False">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Button  Command="{StaticResource modifyCommand}"
+                                              CommandParameter="{Binding Row.單號}"
+                                          IsEnabled="{Binding Row.單號, Converter={StaticResource  需求單狀態_單號_修改_Converter} }"
+                                          Template="{StaticResource EditButton}" />
+                                </Grid>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn CellStyle="{StaticResource EditAndDeletedCellStyle}"
+                                         Header="複製"
+                                         Width="40"
+                                         HeaderStyle="{StaticResource OrderModifyGridHeaderStyle}"
+                                         IsReadOnly="False"
+                                         Visibility="Collapsed">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Button  Command="{StaticResource copyCommand}"
+                                              CommandParameter="{Binding Row.單號}"
+                                          Template="{StaticResource CopyButton}" />
+                                </Grid>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn CellStyle="{StaticResource EditAndDeletedCellStyle}"
+                                         Header="結束"
+                                         Width="40"
+                                         HeaderStyle="{StaticResource OrderActionGridHeaderStyle}"
+                                         IsReadOnly="False">
+
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Button Command="{StaticResource closeCommand}"
+                                             CommandParameter="{Binding Row.單號}"
+                                         IsEnabled="{Binding Row.單號, Converter={StaticResource  需求單狀態_單號_結帳_Converter} }"
+                                         Template="{StaticResource CloseButton}" />
+                                </Grid>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+
+                    <DataGridTemplateColumn CellStyle="{StaticResource EditAndDeletedCellStyle}"
+                      Header="內容"
+                      Width="40"
+                      HeaderStyle="{StaticResource OrderActionGridHeaderStyle}"
+                      IsReadOnly="False">
+
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Button Command="{StaticResource OpenDetailCommand}"
+                                             CommandParameter="{Binding Row.單號}"
+                  IsEnabled="True"
+                  Template="{StaticResource OpenDetailButton}" />
+                                </Grid>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn CellStyle="{StaticResource EditAndDeletedCellStyle}"
+                        Header="匯出"
+                        Width="40"
+                        HeaderStyle="{StaticResource OrderActionGridHeaderStyle}"
+                        IsReadOnly="False">
+
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Button Command="{StaticResource PrintCommand}"
+                                        CommandParameter="{Binding Row.單號}"
+                                        IsEnabled="True"
+                                        Template="{StaticResource PrintButton}" />
+                                </Grid>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn   Header="" Width="16"/>
+                </DataGrid.Columns>
+            </DataGrid>
+            <StackPanel x:Name="spPaging"
+                        Grid.Row="2" 
+                        Visibility="{Binding Source={x:Static model:MyStaticValues.Support_PagingDataGrid} , Converter= {StaticResource 支援PagingDataGrid_Visibility_Converter} }"   
+                        
+                        HorizontalAlignment="Right"  Orientation="Horizontal">
+
+                <TextBlock Text="Records per page" VerticalAlignment="Center" Margin="5"/>
+
+                <ComboBox Margin="5"  Width="100" SelectedItem="{Binding SelectedRecord,UpdateSourceTrigger=PropertyChanged}">
+                    <sys:Int32>200</sys:Int32>
+
+                    <sys:Int32>400</sys:Int32>
+
+                    <sys:Int32>500</sys:Int32>
+
+                    <sys:Int32>1000</sys:Int32>
+
+
+                </ComboBox>
+
+                <Button Content="&lt;&lt;" Width="40" IsEnabled="{Binding IsFirstEnabled}"
+                            Style="{x:Null}"
+                            ToolTip="First page" Margin="5" Command="{Binding FirstCommand}"/>
+
+                <Button Content="&lt;" Width="40" Margin="5" IsEnabled="{Binding IsPreviousEnabled}"
+                            Style="{x:Null}"
+ToolTip="Previous page" Command="{Binding PreviousCommand}"/>
+
+                <TextBlock VerticalAlignment="Center">
+
+                    <TextBlock.Text>
+
+                        <MultiBinding StringFormat="{} {0} of {1}">
+
+                            <Binding Path="CurrentPage"/>
+
+                            <Binding Path="NumberOfPages"/>
+
+                        </MultiBinding>
+
+                    </TextBlock.Text>
+
+                </TextBlock>
+
+
+
+                <Button Content=">" Width="40" Margin="5" IsEnabled="{Binding IsNextEnabled}"  Style="{x:Null}"
+
+ToolTip="Next page"  Command="{Binding NextCommand}"/>
+
+                <Button Content=">>" Width="40" Margin="5" IsEnabled="{Binding IsLastEnabled}" Style="{x:Null}"
+
+ToolTip="Last page" Command="{Binding LastCommand}"/>
+
+            </StackPanel>
+        </Grid>
+
+    </Grid>
+</UserControl>

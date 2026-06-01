@@ -20,7 +20,8 @@ namespace VisualStudioDocking.Model
                 {
                     var result = client.BeginConnect(host, port, null, null);
                     var success = result.AsyncWaitHandle.WaitOne(timeout);
-                    client.EndConnect(result);
+                    if (client != null)
+                        client.EndConnect(result);
                     return success;
                 }
             }

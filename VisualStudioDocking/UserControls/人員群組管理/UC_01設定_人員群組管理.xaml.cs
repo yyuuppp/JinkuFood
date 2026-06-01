@@ -7,6 +7,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -28,8 +29,8 @@ namespace VisualStudioDocking.UserControls.人員群組管理
     {
 
         
-        private EmployeeGroup selectedEmployeeGroup = new EmployeeGroup();
-        public EmployeeGroup SelectedEmployeeGroup
+        private String selectedEmployeeGroup = "";
+        public String SelectedEmployeeGroup
         {
             get
             {
@@ -43,8 +44,8 @@ namespace VisualStudioDocking.UserControls.人員群組管理
             }
         }
 
-        public ObservableCollection<EmployeeGroup> EmployeeGroupData { get; set; }
-            = new ObservableCollection<EmployeeGroup>();
+        public ObservableCollection<String> EmployeeGroupData { get; set; }
+            = new ObservableCollection<String>();
 
         //PrivilegeData
 
@@ -73,8 +74,11 @@ namespace VisualStudioDocking.UserControls.人員群組管理
             EmployeeGroupData.Clear(); 
 
             TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
-
-            foreach (var a in db.EmployeeGroups.ToList())
+            var groupNames = db.EmployeeGroups
+                    .Select(x => x.群組名稱)
+                    .Distinct()
+                    .ToList();
+            foreach (var a in groupNames)
             {
                 this.EmployeeGroupData.Add(a);
             }
@@ -85,28 +89,34 @@ namespace VisualStudioDocking.UserControls.人員群組管理
         private void ListView群組_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
            
-            if (SelectedEmployeeGroup == null) return; 
-            if (String.IsNullOrEmpty(SelectedEmployeeGroup.群組名稱)) { return;  }
+            
+            if (String.IsNullOrEmpty(SelectedEmployeeGroup)) { return;  }
 
             TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
-            EmployeeGroup 所選群組  = ((EmployeeGroup)SelectedEmployeeGroup);
+            String 所選群組  = ((String)SelectedEmployeeGroup);
 
-            EmployeeGroup db群組 = db.EmployeeGroups.Where(s => s.群組名稱.Equals(所選群組.群組名稱)).FirstOrDefault();
+            List<EmployeeGroup> db群組 = db.EmployeeGroups.Where(s => s.群組名稱.Equals(所選群組)).ToList();
 
             if (db群組 == null) return;
-            if (String.IsNullOrEmpty(db群組.群組名稱)) { return; }
-            PrivilegeData.Clear(); 
-            foreach (PropertyInfo propertyInfo in db群組.GetType().GetProperties())
+             
+            PrivilegeData.Clear();
+            
+            foreach(var g in db群組)
             {
-                String ColumnName = propertyInfo.Name; 
-                // do stuff here
-                if (!ColumnName.Equals("群組名稱"))
-                {
+                bool b = (bool)g.啟用狀態;
+                PrivilegeData.Add(new Privilege { IsChecked = b, Name = g.功能名稱});
+            }
+            //foreach (PropertyInfo propertyInfo in db群組.GetType().GetProperties())
+            //{
+            //    String ColumnName = propertyInfo.Name; 
+            //    // do stuff here
+            //    if (!ColumnName.Equals("群組名稱"))
+            //    {
                    
-                    bool b =  (bool)( propertyInfo.GetValue(db群組));  
-                    PrivilegeData.Add(new Privilege { IsChecked = b, Name = propertyInfo.Name });
-                }
-            }            
+            //        bool b =  (bool)( propertyInfo.GetValue(db群組));  
+            //        PrivilegeData.Add(new Privilege { IsChecked = b, Name = propertyInfo.Name });
+            //    }
+            //}            
         }
 
         public class Privilege:  INotifyPropertyChanged
@@ -156,19 +166,21 @@ namespace VisualStudioDocking.UserControls.人員群組管理
         private void UpdateGroupCommandHandler(object sender, ExecutedRoutedEventArgs e)
         {
             TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
-            EmployeeGroup 群組 = ((EmployeeGroup)SelectedEmployeeGroup);
+            //EmployeeGroup 群組 = ((EmployeeGroup)SelectedEmployeeGroup);
 
-            EmployeeGroup db群組 =  db.EmployeeGroups.Where(s=>s.群組名稱.Equals(群組.群組名稱)).FirstOrDefault();
+            //EmployeeGroup db群組 =  db.EmployeeGroups.Where(s=>s.群組名稱.Equals(群組.群組名稱)).FirstOrDefault();
 
             
             foreach (var p in PrivilegeData)
             {
-                Type type = db群組.GetType();
-                PropertyInfo prop = type.GetProperty(p.Name);
-                db群組.GetType().GetProperty(p.Name).SetValue(db群組, p.IsChecked, null);
+                var c = db.EmployeeGroups.Where(s => s.群組名稱.Equals(SelectedEmployeeGroup) && s.功能名稱.Equals(p.Name)).FirstOrDefault();
+                c.啟用狀態 = p.IsChecked;
+                //Type type = db群組.GetType();
+                //PropertyInfo prop = type.GetProperty(p.Name);
+                //db群組.GetType().GetProperty(p.Name).SetValue(db群組, p.IsChecked, null);
             }
 
-            db.SaveChanges();
+            db.SaveChangesAsync();
 
             MaterialMessageBox.Show("已更新!");
             return;
@@ -177,10 +189,10 @@ namespace VisualStudioDocking.UserControls.人員群組管理
 
         private void DeleteGroupCommandHandler(object sender, ExecutedRoutedEventArgs e)
         {
-            if (SelectedEmployeeGroup == null) return;
-            if (String.IsNullOrEmpty(SelectedEmployeeGroup.群組名稱)) { return; }
+            
+            if (String.IsNullOrEmpty(SelectedEmployeeGroup)) { return; }
 
-            String 群組名稱 = SelectedEmployeeGroup.群組名稱; 
+            String 群組名稱 = SelectedEmployeeGroup; 
 
             TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
 
@@ -193,8 +205,8 @@ namespace VisualStudioDocking.UserControls.人員群組管理
         
             if (existed)
             {
-                EmployeeGroup a = db.EmployeeGroups.Where(s => s.群組名稱.Equals(群組名稱)).FirstOrDefault();
-                db.EmployeeGroups.Remove(a); 
+                List<EmployeeGroup> a = db.EmployeeGroups.Where(s => s.群組名稱.Equals(群組名稱)).ToList();
+                db.EmployeeGroups.RemoveRange(a); 
             }
                          
             db.SaveChanges();

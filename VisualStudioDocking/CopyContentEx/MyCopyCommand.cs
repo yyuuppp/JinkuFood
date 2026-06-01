@@ -10,11 +10,18 @@ namespace VisualStudioDocking.CopyContentEx
 {
     public class MyCopyCommand : ICommand
     {
+        //[System.Runtime.InteropServices.DllImport("user32.dll")]
+        //static extern IntPtr CloseClipboard();
         public string Name { get { return "Copy"; } }
 
         public void Execute(object parameter)
         {
-            Clipboard.SetText(parameter != null ? parameter.ToString() : "<null>");
+            try {
+                Clipboard.Clear();
+                Clipboard.SetText(parameter != null ? parameter.ToString() : "<null>");
+            } catch (Exception ex) { 
+            }
+            
         }
 
         public bool CanExecute(object parameter)

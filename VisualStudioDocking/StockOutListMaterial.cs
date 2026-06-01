@@ -10,7 +10,7 @@
 namespace VisualStudioDocking
 {
     using System;
-    using System.Collections.ObjectModel ;
+    using System.Collections.Generic;
     
     public partial class StockOutListMaterial
     {
@@ -19,7 +19,7 @@ namespace VisualStudioDocking
         public string 物料編號 { get; set; }
         public string 物料品名 { get; set; }
         public string 管制碼 { get; set; }
-        public Nullable<double> 數量 { get; set; }
+        public Nullable<double> 總數量 { get; set; }
         public string 備註 { get; set; }
     }
 }

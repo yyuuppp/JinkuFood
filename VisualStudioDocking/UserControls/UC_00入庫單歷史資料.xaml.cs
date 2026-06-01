@@ -109,6 +109,7 @@ namespace VisualStudioDocking.UserControls
             
             TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
 
+            
             var predicate_pallet = PredicateBuilder.True<StockInListPalletHistory>(); 
             var predicate_list = PredicateBuilder.True<StockInListHistory>();
             var predicate_material = PredicateBuilder.True<StockInListMaterialHistory>();
@@ -117,60 +118,65 @@ namespace VisualStudioDocking.UserControls
             Boolean predicateList = false; 
             Boolean predicateMaterial = false; 
 
-            if (!String.IsNullOrEmpty(SearchViewModel.單號))
+            if (!String.IsNullOrEmpty(SearchViewModel.單號.Trim()))
             {
-                predicate_pallet = predicate_pallet.And(p => p.單號.Contains(SearchViewModel.單號));
+                predicate_pallet = predicate_pallet.And(p => p.單號.Contains(SearchViewModel.單號.Trim()));
                 predicatePallet = true; 
             }
 
-            if (!String.IsNullOrEmpty(SearchViewModel.物料編號))
+            if (!String.IsNullOrEmpty(SearchViewModel.物料編號.Trim()))
             {
                 predicatePallet = true;
-                predicate_pallet = predicate_pallet.And(p => p.物料編號.Contains(SearchViewModel.物料編號));
+                predicate_pallet = predicate_pallet.And(p => p.物料編號.Contains(SearchViewModel.物料編號.Trim()));
             }
 
-            if (!String.IsNullOrEmpty(SearchViewModel.物料品名))
+            if (!String.IsNullOrEmpty(SearchViewModel.物料品名.Trim()))
             {
                 predicatePallet = true;
-                predicate_pallet = predicate_pallet.And(p => p.物料品名.Contains(SearchViewModel.物料品名));
+                predicate_pallet = predicate_pallet.And(p => p.物料品名.Contains(SearchViewModel.物料品名.Trim()));
             }
-            if (!String.IsNullOrEmpty(SearchViewModel.客戶編號))
+            if (!String.IsNullOrEmpty(SearchViewModel.客戶編號.Trim()))
             {
-                predicate_pallet = predicate_pallet.And(p => p.客戶編號.Contains(SearchViewModel.客戶編號));
+                predicate_pallet = predicate_pallet.And(p => p.客戶編號.Contains(SearchViewModel.客戶編號.Trim()));
                 predicatePallet = true; 
             }
-            if (!String.IsNullOrEmpty(SearchViewModel.客戶名稱))
+            if (!String.IsNullOrEmpty(SearchViewModel.客戶名稱.Trim()))
             {
-                predicate_pallet = predicate_pallet.And(p => p.客戶名稱.Contains(SearchViewModel.客戶名稱));
+                predicate_pallet = predicate_pallet.And(p => p.客戶名稱.Contains(SearchViewModel.客戶名稱.Trim()));
                 predicatePallet = true;
             }
-            if (!String.IsNullOrEmpty(SearchViewModel.備註))
+            if (!String.IsNullOrEmpty(SearchViewModel.備註.Trim()))
             {
-                predicate_material = predicate_material.And(p => p.備註.Contains(SearchViewModel.備註));
+                predicate_material = predicate_material.And(p => p.備註.Contains(SearchViewModel.備註.Trim()));
                 predicateMaterial = true;
             }
 
-            if (!String.IsNullOrEmpty(SearchViewModel.創建人員))
+            if (!String.IsNullOrEmpty(SearchViewModel.創建人員.Trim()))
             {
-                predicate_list = predicate_list.And(p => p.創建人員.Contains(SearchViewModel.創建人員));
+                predicate_list = predicate_list.And(p => p.創建人員.Contains(SearchViewModel.創建人員.Trim()));
                 predicateList = true;
             }
-            if (!String.IsNullOrEmpty(SearchViewModel.廠商名稱))
+            if (!String.IsNullOrEmpty(SearchViewModel.供應商名稱.Trim()))
             {
-                predicate_material = predicate_material.And(p => p.廠商名稱.Contains(SearchViewModel.廠商名稱));
+                predicate_material = predicate_material.And(p => p.供應商名稱.Contains(SearchViewModel.供應商名稱.Trim()));
                 predicateMaterial = true; 
             }
                         
-            if (!String.IsNullOrEmpty(SearchViewModel.狀態))
+            if (!String.IsNullOrEmpty(SearchViewModel.狀態.Trim()))
             {
-                predicate_list = predicate_list.And(p => p.狀態.Contains(SearchViewModel.狀態));
+                predicate_list = predicate_list.And(p => p.狀態.Contains(SearchViewModel.狀態.Trim()));
                 predicateList = true;
             }
 
-            if (!String.IsNullOrEmpty(SearchViewModel.管制碼))
+            if (!String.IsNullOrEmpty(SearchViewModel.管制碼.Trim()))
             {
-                predicate_list = predicate_list.And(p => p.管制碼.Contains(SearchViewModel.管制碼));
+                predicate_list = predicate_list.And(p => p.管制碼.Contains(SearchViewModel.管制碼.Trim()));
                 predicateList = true;
+            }
+            if (!String.IsNullOrEmpty(SearchViewModel.批號.Trim()))
+            {
+                predicate_pallet = predicate_pallet.And(p => p.批號.Contains(SearchViewModel.批號.Trim()));
+                predicatePallet = true;
             }
             if (!String.IsNullOrEmpty(SearchViewModel.入庫日期起))
             {
@@ -211,31 +217,37 @@ namespace VisualStudioDocking.UserControls
             ILookup<String, StockInListMaterialHistory> materialListLookUp = db.StockInListMaterialHistories.Where(predicate_material).ToLookup(i => i.單號);
             ILookup<String, StockInListPalletHistory> palletListLookUp = db.StockInListPalletHistories.Where(predicate_pallet).ToLookup(i => i.單號);
 
-            var tmp = db.StockInListHistories.Where(predicate_list).ToDictionary(s => s.單號); 
+            var tmp = db.StockInListHistories.Where(predicate_list).ToDictionary(s => s.單號);
 
-            foreach (var l in ListLookUp)
+            if (ListLookUp != null)
             {
-                if (materialListLookUp.Contains(l.Key) == false)
+                foreach (var l in ListLookUp)
                 {
-                    tmp.Remove((string)l.Key); 
-                }
-                if (palletListLookUp.Contains(l.Key) == false)
-                {
-                    tmp.Remove((string)l.Key);
+                    if (materialListLookUp.Contains(l.Key) == false)
+                    {
+                        tmp.Remove((string)l.Key);
+                    }
+                    if (palletListLookUp.Contains(l.Key) == false)
+                    {
+                        tmp.Remove((string)l.Key);
+                    }
                 }
             }
 
             //var pallet_list = db.StockInListPalletHistories.Where(predicate_pallet).ToList();
             predicate_list = PredicateBuilder.False<StockInListHistory>();
 
-            if (tmp.Count > 500)
+            if (tmp != null)
             {
-                MaterialMessageBox.Show("數量過多 請增加檢索條件", "通知");
-                return;
-            }
-            foreach (KeyValuePair<string, StockInListHistory> item in tmp)
-            {
-                predicate_list = predicate_list.Or(s => s.單號.Equals(item.Key));
+                if (tmp.Count > 500)
+                {
+                    MaterialMessageBox.Show("數量過多 請增加檢索條件", "通知");
+                    return;
+                }
+                foreach (KeyValuePair<string, StockInListHistory> item in tmp)
+                {
+                    predicate_list = predicate_list.Or(s => s.單號.Equals(item.Key));
+                }
             }
 
 
@@ -245,11 +257,11 @@ namespace VisualStudioDocking.UserControls
             if (db.StockInListHistories.Where(predicate_list).ToList().Count <= 0)
             {
                 MaterialMessageBox.Show("查無資料", "通知");
-                return;
+                
             }
             //選第一個  
             StockInListHistory s = db.StockInListHistories.Where(predicate_list).FirstOrDefault();  
-            if (s == null)
+            if (s == null || s.單號 == null)
             {
                 stockInListMaterialViewSource.Source = null; 
                 stockInListPalletViewSource.Source = null;

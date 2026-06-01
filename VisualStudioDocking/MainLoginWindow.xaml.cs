@@ -20,6 +20,7 @@ using BespokeFusion;
 using VisualStudioDocking.Model;
 using System.Xml.Linq;
 using Telerik.Windows.Controls.ColorEditor.Pad;
+using Spire.Pdf.Exporting.XPS.Schema;
 
 namespace VisualStudioDocking
 {
@@ -47,47 +48,61 @@ namespace VisualStudioDocking
         public MainLoginWindow()
         {
             InitializeComponent();
-            int mainThreadId;
-            mainThreadId = System.Threading.Thread.CurrentThread.ManagedThreadId;
-            //MaterialMessageBox.Show("mainThreadId! " + mainThreadId);
 
-
-            if (ToolsShared.GetRegistData("SERVER_ENGINE") != null && String.IsNullOrEmpty(ToolsShared.GetRegistData("SERVER_ENGINE")) == false)
-                MyStaticValues.連線主機 = ToolsShared.GetRegistData("SERVER_ENGINE");
-
-            if (ToolsShared.GetRegistData("SERVER_PORT") != null && String.IsNullOrEmpty(ToolsShared.GetRegistData("SERVER_PORT")) == false)
-                MyStaticValues.連線埠口 = int.Parse(ToolsShared.GetRegistData("SERVER_PORT"));
-
-
-            if (ToolsShared.GetRegistData("PRINTER_IP") != null && String.IsNullOrEmpty(ToolsShared.GetRegistData("PRINTER_IP")) == false)
-                MyStaticValues.印表機IP = ToolsShared.GetRegistData("PRINTER_IP");
-
-            if (ToolsShared.GetRegistData("PRINTER_PORT") != null && String.IsNullOrEmpty(ToolsShared.GetRegistData("PRINTER_PORT")) == false)
-                MyStaticValues.印表機埠口 = int.Parse(ToolsShared.GetRegistData("PRINTER_PORT"));
-
-            if (ToolsShared.GetRegistData("PRINTER_USB") != null && String.IsNullOrEmpty(ToolsShared.GetRegistData("PRINTER_USB")) == false)
-                MyStaticValues.印表機USB = Boolean.Parse(ToolsShared.GetRegistData("PRINTER_USB"));
-
-            if (MyStaticValues.連線主機.Equals("192.168.1.118"))
+            try
             {
-                MyStaticValues.連線主機 = "192.168.1.142";
-                ToolsShared.WTRegedit("SERVER_ENGINE", MyStaticValues.連線主機); 
+                int mainThreadId;
+                mainThreadId = System.Threading.Thread.CurrentThread.ManagedThreadId;
+                //MaterialMessageBox.Show("mainThreadId! " + mainThreadId);
+
+
+                if (ToolsShared.GetRegistData("DB_NAME") != null && String.IsNullOrEmpty(ToolsShared.GetRegistData("DB_NAME")) == false)
+                    MyStaticValues.資料庫名稱 = ToolsShared.GetRegistData("DB_NAME");
+
+
+                if (ToolsShared.GetRegistData("SERVER_ENGINE") != null && String.IsNullOrEmpty(ToolsShared.GetRegistData("SERVER_ENGINE")) == false)
+                    MyStaticValues.連線主機 = ToolsShared.GetRegistData("SERVER_ENGINE");
+
+                if (ToolsShared.GetRegistData("SERVER_PORT") != null && String.IsNullOrEmpty(ToolsShared.GetRegistData("SERVER_PORT")) == false)
+                    MyStaticValues.連線埠口 = int.Parse(ToolsShared.GetRegistData("SERVER_PORT"));
+
+
+                if (ToolsShared.GetRegistData("PRINTER_IP") != null && String.IsNullOrEmpty(ToolsShared.GetRegistData("PRINTER_IP")) == false)
+                    MyStaticValues.印表機IP = ToolsShared.GetRegistData("PRINTER_IP");
+
+                if (ToolsShared.GetRegistData("PRINTER_PORT") != null && String.IsNullOrEmpty(ToolsShared.GetRegistData("PRINTER_PORT")) == false)
+                    MyStaticValues.印表機埠口 = int.Parse(ToolsShared.GetRegistData("PRINTER_PORT"));
+
+                if (ToolsShared.GetRegistData("PRINTER_USB") != null && String.IsNullOrEmpty(ToolsShared.GetRegistData("PRINTER_USB")) == false)
+                    MyStaticValues.印表機USB = Boolean.Parse(ToolsShared.GetRegistData("PRINTER_USB"));
+
+                if (MyStaticValues.連線主機.Equals("192.168.1.118"))
+                {
+                    MyStaticValues.連線主機 = "192.168.1.142";
+                    ToolsShared.WTRegedit("SERVER_ENGINE", MyStaticValues.連線主機);
+                }
+               
+                //lblIP.Content = MyStaticValues.連線主機; 
+
+                if (WebSiteIsAvailable("http://bunnydb.synology.me/joomla") == false)
+                {
+                    MaterialMessageBox.ShowWarning("更新程式無法確認更新!");
+                }
+
+                SystemFeature.LoadingSystemFeatures();
+
+                Boolean connected = Tools.IsPortOpen(MyStaticValues.連線主機, MyStaticValues.連線埠口, TimeSpan.FromSeconds(5));
+                MyStaticValues.WriteConnection(connected);
+
+
+                //thread = new Thread(checkConnection);
+                //thread.Start();
+
             }
-
-            lblIP.Content = MyStaticValues.連線主機; 
-
-            if (WebSiteIsAvailable("http://bunnydb.synology.me/joomla") == false)
+            catch (Exception ex)
             {
-                MaterialMessageBox.ShowWarning("更新程式無法確認更新!");
+                MaterialMessageBox.ShowError(ex.Message);
             }
-
-            Boolean connected = Tools.IsPortOpen(MyStaticValues.連線主機, MyStaticValues.連線埠口, TimeSpan.FromSeconds(5));
-            MyStaticValues.WriteConnection(connected);
-
-
-            thread = new Thread(checkConnection);
-            thread.Start();
-
 
             //Uncomment if you want to show only the Azure Login side.
             //SplitGrid.Visibility = Visibility.Collapsed;
@@ -109,11 +124,13 @@ namespace VisualStudioDocking
 
         }
 
-        Thread thread; 
+        Thread thread;
         private void checkConnection()
         {
-            
-            
+
+            try
+            {
+
                 int threadid = System.Threading.Thread.CurrentThread.ManagedThreadId;
 
                 Debug.WriteLine("MainLoginWindow  checkConnection  threadid! " + threadid);
@@ -127,10 +144,20 @@ namespace VisualStudioDocking
                     MyStaticValues.WriteConnection(connected);
 
                     Debug.WriteLine("MainLoginWindow  checkConnection  while  threadid! " + threadid);
-                //Task.Delay(TimeSpan.FromSeconds(5));
-                    Thread.Sleep(5000);
+                    //Task.Delay(TimeSpan.FromSeconds(5));
+
+                   
+                        Thread.Sleep(5000);
+                }
             }
-          
+            catch (Exception ex)
+            {
+                Application.Current.Dispatcher.Invoke((Action)delegate
+                {
+                    MaterialMessageBox.ShowError(ex.Message);
+                });
+
+            }
             /*
             Task.Run(() =>
             {
@@ -183,7 +210,33 @@ namespace VisualStudioDocking
 
         private void btnActionClose_Click(object sender, RoutedEventArgs e)
         {
-            Application.Current.Shutdown();
+            try
+            {
+                //thread.Suspend();
+                if (thread != null)
+                {
+                    thread.Abort();
+                    thread = null;
+                }
+                //this.Close();
+                //Application.Current.MainWindow.Close();
+
+                //foreach (Window window in Application.Current.Windows)
+                //{
+                //    if (window is MainWindow || window is MainLoginWindow )
+                //    {
+                //        window.Close();
+                //        break;
+                //    }
+
+                //}
+
+                Application.Current.Shutdown();
+            }
+            catch (Exception ex)
+            {
+                MaterialMessageBox.ShowError(ex.Message);
+            }
         }
 
         private void Thumb_OnDragDelta(object sender, DragDeltaEventArgs e)
@@ -197,7 +250,7 @@ namespace VisualStudioDocking
             檢查登入();
         }
 
-        public  void 檢查登入()
+        public void 檢查登入()
         {
             String name = LocalUserNameTextBox.Text;
             String pwd = LocalPasswordBox.Password;
@@ -205,21 +258,37 @@ namespace VisualStudioDocking
 
             try
             {
-
-                if (name.Equals("admin") && pwd.Equals("0000"))
+                if (name.Equals("sysadmin") && pwd.Equals("sysadmin123"))
                 {
-                    MyLogin.LoginUserName = "admin";
+                    MyLogin.LoginUserName = "sysadmin";
                     MyLogin.authority = "admin";
-                    MyLogin.LoginUserID = "admin";
+                    MyLogin.LoginUserID = "sysadmin";
 
-                    thread.Abort(); 
+                    if (thread != null) thread.Abort();
 
                     Debug.WriteLine("thread  abort ");
 
                     MainWindow win2 = new MainWindow();
                     win2.Show();
-                    
-                     
+
+                    this.Close();
+
+                }
+                else if (name.Equals("admin") && pwd.Equals("0000"))
+                {
+                    MyLogin.LoginUserName = "admin";
+                    MyLogin.authority = "admin";
+                    MyLogin.LoginUserID = "admin";
+
+                    if (thread != null)
+                        thread.Abort();
+
+                    Debug.WriteLine("thread  abort ");
+
+                    MainWindow win2 = new MainWindow();
+                    win2.Show();
+
+
                     this.Close();
                 }
                 else if (MyStaticValues.ReadConnection() == true)
@@ -241,7 +310,7 @@ namespace VisualStudioDocking
                             MainWindow win2 = new MainWindow();
                             win2.Show();
 
-                            thread.Abort();
+                            if (thread != null) thread.Abort();
                             this.Close();
 
                         }
@@ -271,7 +340,7 @@ namespace VisualStudioDocking
         }
 
 
-       
+
 
         public bool WebSiteIsAvailable(string Url)
         {
@@ -296,5 +365,24 @@ namespace VisualStudioDocking
 
             return (Message.Length == 0);
         }
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            //檢查登入();
+        }
+
+        //private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
+        //{
+        //    //base.OnClosed(e);
+        //    //Application.Current.Shutdown();
+        //    //e.Cancel = false;
+        //    //base.OnClosing(e);
+        //}
+        //protected override void OnClosed(EventArgs e)
+        //{
+        //    base.OnClosed(e);
+
+        //    //Application.Current.Shutdown();
+        //}
     }
 }

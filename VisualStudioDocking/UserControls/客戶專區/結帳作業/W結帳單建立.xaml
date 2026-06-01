@@ -1,0 +1,378 @@
+﻿<Window x:Class="VisualStudioDocking.UserControls.客戶端作業.W結帳單建立"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VisualStudioDocking.UserControls.客戶端作業"
+        mc:Ignorable="d"
+        Title="結帳單建立"
+        Height="760"
+        Width="1180"
+        MinHeight="700"
+        MinWidth="1080"
+        Loaded="Window_Loaded"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F7FA">
+
+    <Window.Resources>
+        <Style TargetType="TextBlock" x:Key="LabelTextStyle">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="#374151"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <!--<Style TargetType="DatePicker">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="{x:Type DatePickerTextBox}">
+            
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Padding" Value="8,0"/>
+                <Setter Property="MinHeight" Value="30"/>
+           
+        </Style>-->
+        <Style x:Key="CenteredDatePickerTextBoxStyle" TargetType="{x:Type DatePickerTextBox}">
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type DatePickerTextBox}">
+                        <Border x:Name="PART_Border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                      VerticalAlignment="Center"
+                                      Margin="0"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="DatePicker">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Style.Resources>
+                <Style TargetType="{x:Type DatePickerTextBox}" BasedOn="{StaticResource CenteredDatePickerTextBoxStyle}"/>
+            </Style.Resources>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="18,6"/>
+            <Setter Property="Margin" Value="6,0,0,0"/>
+        </Style>
+
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#2563EB"/>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#1F2937"/>
+            <Setter Property="BorderBrush" Value="#D1D5DB"/>
+        </Style>
+
+        <Style TargetType="GroupBox">
+            <Setter Property="Margin" Value="0,0,0,16"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#111827"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E5E7EB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="RowHeaderWidth" Value="0"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="BorderBrush" Value="#E5E7EB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#F9FAFB"/>
+            <Setter Property="AutoGenerateColumns" Value="True"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+        </Style>
+
+        <Style TargetType="TabControl">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E5E7EB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 上方基本資料 -->
+        <GroupBox Header="結帳單資料" Grid.Row="0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Row 0 -->
+                <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,12,0">
+                    <TextBlock Text="結帳單 No." Style="{StaticResource LabelTextStyle}"/>
+                    <TextBox x:Name="txt結帳單編號"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,12,0">
+                    <TextBlock Text="狀態" Style="{StaticResource LabelTextStyle}"/>
+                    <ComboBox x:Name="cbo狀態"
+                              DisplayMemberPath="Values"
+                              SelectedValuePath="Values"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,12,0">
+                    <TextBlock Text="記帳日開始" Style="{StaticResource LabelTextStyle}"/>
+                    <DatePicker x:Name="dt記帳日起"
+                                SelectedDateChanged="dt記帳日起_SelectedDateChanged"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="0" Grid.Column="3">
+                    <TextBlock Text="記帳日結束" Style="{StaticResource LabelTextStyle}"/>
+                    <DatePicker x:Name="dt記帳日迄"
+                                SelectedDateChanged="dt記帳日迄_SelectedDateChanged"/>
+                </StackPanel>
+
+                <!-- Row 1 -->
+                <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,12,0">
+                    <TextBlock Text="客戶編號" Style="{StaticResource LabelTextStyle}"/>
+                    <ComboBox x:Name="cbo客戶編號"
+                              DisplayMemberPath="客戶編號"
+                              SelectedValuePath="客戶編號"
+                              IsEditable="True"
+                              IsTextSearchEnabled="True"
+                              SelectionChanged="cbo客戶編號_SelectionChanged"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,0,12,0">
+                    <TextBlock Text="合約編號" Style="{StaticResource LabelTextStyle}"/>
+                    <ComboBox x:Name="cbo合約編號"
+                              DisplayMemberPath="合約編號"
+                              SelectedValuePath="合約編號"
+                              IsEditable="True"
+                              IsTextSearchEnabled="True"
+                              SelectionChanged="cbo合約編號_SelectionChanged"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,0,12,0">
+                    <TextBlock Text="貨幣名稱" Style="{StaticResource LabelTextStyle}"/>
+                    <ComboBox x:Name="cbo貨幣名稱">
+                        <ComboBoxItem Content="TWD"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Grid.Column="3">
+                    <TextBlock Text="發票號碼" Style="{StaticResource LabelTextStyle}"/>
+                    <TextBox x:Name="txt發票號碼"/>
+                </StackPanel>
+
+                <!-- Row 2 -->
+                <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,12,0">
+                    <TextBlock Text="備註" Style="{StaticResource LabelTextStyle}"/>
+                    <TextBox x:Name="txt備註" Height="34"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Grid.Column="2" Margin="0,0,12,0">
+                    <TextBlock Text="總金額" Style="{StaticResource LabelTextStyle}"/>
+                    <TextBox x:Name="txt總金額" IsReadOnly="True" Background="#F3F4F6"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Grid.Column="4" VerticalAlignment="Bottom" Orientation="Horizontal">
+                    <Button x:Name="btn計算"
+                            Width="100"
+                            Content="計算"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Click="btn計算_Click"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <!-- 中間明細 -->
+        <Border Grid.Row="1"
+                Background="White"
+                BorderBrush="#E5E7EB"
+                BorderThickness="1"
+                CornerRadius="4"
+                Padding="12">
+            <TabControl>
+                <TabItem Header="倉租計價">
+                    <DataGrid x:Name="grid倉租結帳"/>
+                </TabItem>
+                <TabItem Header="板租計價">
+                    <DataGrid x:Name="grid板租計價"/>
+                </TabItem>
+                <TabItem Header="出入庫計價">
+                    <DataGrid x:Name="grid出入庫計價"/>
+                </TabItem>
+                <TabItem Header="雜項單計價">
+                    <DataGrid x:Name="grid雜項單計價"/>
+                </TabItem>
+            </TabControl>
+        </Border>
+
+        <!-- 下方按鈕 -->
+        <Border Grid.Row="2"
+                Margin="0,16,0,0"
+                Background="White"
+                BorderBrush="#E5E7EB"
+                BorderThickness="1"
+                CornerRadius="4"
+                Padding="12">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="btn取消"
+                        Width="100"
+                        Content="取消"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Click="btn取消_Click"/>
+                <Button x:Name="btn確定"
+                        Width="100"
+                        Content="確定"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Click="btn確定_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window><!-- <Window x:Class="VisualStudioDocking.UserControls.客戶端作業.W結帳單建立"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VisualStudioDocking.UserControls.客戶端作業"
+        mc:Ignorable="d"
+        Title="結帳單建立"
+        Height="700"
+        Width="1080"
+        Loaded="Window_Loaded"
+        WindowStartupLocation="CenterScreen">
+
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="180"/>
+            <ColumnDefinition Width="180"/>
+            <ColumnDefinition Width="180"/>
+            <ColumnDefinition Width="180"/>
+            <ColumnDefinition Width="180"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" FontSize="16" Text="結帳單 No."/>
+        <TextBox x:Name="txt結帳單編號" Grid.Row="0" Grid.Column="1" Margin="5" FontSize="16"/>
+
+        <TextBlock Grid.Row="0" Grid.Column="2" VerticalAlignment="Center" FontSize="16" Text="狀態"/>
+        <ComboBox x:Name="cbo狀態" Grid.Row="0" Grid.Column="3" Margin="5" FontSize="16"
+                  DisplayMemberPath="Values"
+                  SelectedValuePath="Values"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" FontSize="16" Text="記帳日開始"/>
+        <DatePicker x:Name="dt記帳日起" Grid.Row="1" Grid.Column="0" Margin="0,30,10,0" SelectedDateChanged="dt記帳日起_SelectedDateChanged"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" FontSize="16" Text="記帳日結束"/>
+        <DatePicker x:Name="dt記帳日迄" Grid.Row="1" Grid.Column="1" Margin="0,30,10,0" SelectedDateChanged="dt記帳日迄_SelectedDateChanged"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" FontSize="16" Text="客戶編號"/>
+        <ComboBox x:Name="cbo客戶編號" Grid.Row="1" Grid.Column="2" Margin="0,30,10,0"
+                  DisplayMemberPath="客戶編號"
+                  SelectedValuePath="客戶編號"
+                  IsEditable="True"
+                  IsTextSearchEnabled="True"
+                  SelectionChanged="cbo客戶編號_SelectionChanged"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="3" VerticalAlignment="Center" FontSize="16" Text="合約編號"/>
+        <ComboBox x:Name="cbo合約編號" Grid.Row="1" Grid.Column="3" Margin="0,30,10,0"
+                  DisplayMemberPath="合約編號"
+                  SelectedValuePath="合約編號"
+                  IsEditable="True"
+                  IsTextSearchEnabled="True"
+                  SelectionChanged="cbo合約編號_SelectionChanged"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center" FontSize="16" Text="貨幣名稱"/>
+        <ComboBox x:Name="cbo貨幣名稱" Grid.Row="2" Grid.Column="0" Margin="0,30,10,0" FontSize="16">
+            <ComboBoxItem Content="TWD"/>
+        </ComboBox>
+
+        <TextBlock Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" FontSize="16" Text="發票號碼"/>
+        <TextBox x:Name="txt發票號碼" Grid.Row="2" Grid.Column="1" Margin="0,30,10,0" FontSize="16"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="2" VerticalAlignment="Center" FontSize="16" Text="備註"/>
+        <TextBox x:Name="txt備註" Grid.Row="2" Grid.Column="2" Margin="0,30,10,0" FontSize="16"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="3" VerticalAlignment="Center" FontSize="16" Text="總金額"/>
+        <TextBox x:Name="txt總金額" Grid.Row="2" Grid.Column="3" Margin="0,30,10,0" FontSize="16" IsReadOnly="True"/>
+
+        <Button x:Name="btn計算" Grid.Row="2" Grid.Column="4" Margin="10,30,10,0" Height="32" Content="計算" Click="btn計算_Click"/>
+
+        <TabControl Grid.Row="3" Grid.ColumnSpan="6" Margin="0,20,0,20">
+            <TabItem Header="倉租計價">
+                <DataGrid x:Name="grid倉租結帳" AutoGenerateColumns="True" IsReadOnly="True"/>
+            </TabItem>
+            <TabItem Header="板租計價">
+                <DataGrid x:Name="grid板租計價" AutoGenerateColumns="True" IsReadOnly="True"/>
+            </TabItem>
+            <TabItem Header="出入庫計價">
+                <DataGrid x:Name="grid出入庫計價" AutoGenerateColumns="True" IsReadOnly="True"/>
+            </TabItem>
+            <TabItem Header="雜項單計價">
+                <DataGrid x:Name="grid雜項單計價" AutoGenerateColumns="True" IsReadOnly="True"/>
+            </TabItem>
+        </TabControl>
+
+        <StackPanel Grid.Row="4" Grid.ColumnSpan="6" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="btn取消" Width="90" Height="32" Margin="0,0,10,0" Content="取消" Click="btn取消_Click"/>
+            <Button x:Name="btn確定" Width="90" Height="32" Content="確定" Click="btn確定_Click"/>
+        </StackPanel>
+    </Grid>
+</Window> --> 

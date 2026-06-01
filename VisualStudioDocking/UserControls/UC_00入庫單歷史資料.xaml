@@ -5,6 +5,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:VisualStudioDocking.UserControls"
+             xmlns:converters="clr-namespace:VisualStudioDocking.Converters"
              xmlns:copycontent="clr-namespace:VisualStudioDocking.CopyContentEx"
              xmlns:VisualStudioDocking="clr-namespace:VisualStudioDocking"
              xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
@@ -26,6 +27,9 @@
         <RoutedUICommand x:Key="searchCommand"
                          Text="Search" />
 
+        <converters:支援製令單_Visibility_Converter x:Key="支援製令單_Visibility_Converter" />
+        <converters:支援PDA_Visibility_Converter x:Key="支援PDA_Visibility_Converter" />
+        
         <copycontent:MyCopyCommand x:Key="CopyCommand" />
 
         <CollectionViewSource x:Key="stockInListViewSource"
@@ -81,7 +85,7 @@
         <i:Interaction.Behaviors>
             <mybehaviors:LoadGridRowHeightBehavior SettingName="入庫單歷史資料gridMain" />
         </i:Interaction.Behaviors>
-        
+
         <Grid Grid.Row="0"
               x:Name="檢索項目"
               Background="AliceBlue">
@@ -191,26 +195,26 @@
                          Grid.Row="1"
                          Grid.Column="1" />
 
-                <TextBlock Text="廠商名稱"
+                <TextBlock Text="供應商名稱"
                            VerticalAlignment="Center"
                            HorizontalAlignment="Right"
                            Grid.Row="1"
                            Grid.Column="2" />
-                <TextBox x:Name="txt廠商名稱"
+                <TextBox x:Name="txt供應商名稱"
                          Style="{StaticResource SearchTextBox}"
-                         Text="{Binding 廠商名稱}"
+                         Text="{Binding 供應商名稱}"
                          Height="25"
                          Grid.Row="1"
                          Grid.Column="3" />
 
-                <TextBlock Text="廠商編號"
+                <TextBlock Text="供應商編號"
                            VerticalAlignment="Center"
                            HorizontalAlignment="Right"
                            Grid.Row="1"
                            Grid.Column="4" />
-                <TextBox x:Name="txt廠商編號"
+                <TextBox x:Name="txt供應商編號"
                          Style="{StaticResource SearchTextBox}"
-                         Text="{Binding 廠商編號}"
+                         Text="{Binding 供應商編號}"
                          Height="25"
                          Grid.Row="1"
                          Grid.Column="5" />
@@ -237,18 +241,14 @@
                          Text="{Binding 備註}"
                          Height="25"
                          Grid.Row="1"
-                         Grid.Column="9" /> 
+                         Grid.Column="9" />
 
                 <TextBlock Text="入庫日期起"
                            VerticalAlignment="Center"
                            HorizontalAlignment="Right"
                            Grid.Row="2"
                            Grid.Column="0" />
-                <!--SelectedDate="{Binding 入庫日期起, Mode=OneWay}"
-                 SelectedDate="{Binding Path=入庫日期起, 
-                        Mode=TwoWay,                        
-                        TargetNullValue=''}"
-                -->
+                
 
                 <DatePicker x:Name="dp入庫日期起"
                             Text="{Binding 入庫日期起, Mode=TwoWay, TargetNullValue='', UpdateSourceTrigger=PropertyChanged}"
@@ -291,17 +291,36 @@
                            VerticalAlignment="Center"
                            HorizontalAlignment="Right"
                            Grid.Row="2"
-                           Grid.Column="4" />
+                           Grid.Column="6"
+                           Visibility="{Binding Source={x:Static model:MyStaticValues.支援製令單} , Converter= {StaticResource 支援製令單_Visibility_Converter} }" />
+                
                 <TextBox x:Name="txt製令單"
                          Style="{StaticResource SearchTextBox}"
                          Text="{Binding 管制碼}"
                          Height="25"
                          Grid.Row="2"
-                         Grid.Column="5" />
+                         Grid.Column="7"
+                         Visibility="{Binding Source={x:Static model:MyStaticValues.支援製令單} , Converter= {StaticResource 支援製令單_Visibility_Converter} }" />
+
+                <TextBlock Text="批號"
+                     VerticalAlignment="Center"
+                     HorizontalAlignment="Right"
+                     Grid.Row="2"
+                     Grid.Column="4"
+                      />
+
+
+                <TextBox x:Name="txt批號"
+                   Style="{StaticResource SearchTextBox}"
+                   Text="{Binding 批號}"
+                   Height="25"
+                   Grid.Row="2"
+                   Grid.Column="5"
+                    />
 
                 <StackPanel     Grid.Row="2"
-                                Grid.Column="6"
-                                Grid.ColumnSpan="4"
+                                Grid.Column="8"
+                                Grid.ColumnSpan="3"
                                 Orientation="Horizontal">
                     <Button x:Name="btn搜尋"
                             Content="搜尋"
@@ -324,7 +343,8 @@
                             Grid.ColumnSpan="2"
                             Height="30"
                             Width="100"
-                            Command="{StaticResource PrintCommand}" />
+                            Command="{StaticResource PrintCommand}" 
+                            Visibility="{Binding Source={x:Static model:MyStaticValues.支援PDA} , Converter= {StaticResource 支援PDA_Visibility_Converter} }"/>
                     <Button x:Name="btn匯出"
                             Content="匯出"
                             FontSize="14"
@@ -422,6 +442,23 @@
 
                     </DataGridTextColumn>
 
+
+                    <DataGridTextColumn x:Name="供應商編號Column"
+                                 Binding="{Binding Row.供應商編號}"
+                                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                                 Header="供應商編號"/>
+
+
+                    <DataGridTextColumn x:Name="供應商名稱Column"
+                                 Binding="{Binding Row.供應商名稱}"
+                                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                                 Header="供應商名稱"/>
+
+                    <DataGridTextColumn x:Name="批號Column"
+                                 Binding="{Binding Row.批號}"
+                                 HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                                 Header="批號"/>
+                    
                     <DataGridTextColumn x:Name="創建人員Column"
                                         Binding="{Binding 創建人員}"
                                         HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
@@ -439,7 +476,8 @@
                     <DataGridTextColumn Width="Auto"
                                         Header="製令單"
                                         HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
-                                        Binding="{Binding 管制碼}" />
+                                        Binding="{Binding 管制碼}"
+                                        Visibility="{Binding Source={x:Static model:MyStaticValues.支援製令單} , Converter= {StaticResource 支援製令單_Visibility_Converter} }"         />
 
                     <DataGridTextColumn x:Name="備註Column"
                                         Binding="{Binding 備註}"
@@ -533,13 +571,13 @@
                                         HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                         Binding="{Binding 英文名稱}" />
 
-                    <DataGridTextColumn Header="廠商編號"
+                    <DataGridTextColumn Header="供應商編號"
                                         HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
-                                        Binding="{Binding 廠商編號}" />
+                                        Binding="{Binding 供應商編號}" />
 
-                    <DataGridTextColumn Header="廠商名稱"
+                    <DataGridTextColumn Header="供應商名稱"
                                         HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
-                                        Binding="{Binding 廠商名稱}" />
+                                        Binding="{Binding 供應商名稱}" />
 
                     <DataGridTextColumn Header="總數量"
                                         HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
@@ -557,12 +595,13 @@
                     <DataGridTextColumn Width="Auto"
                     Header="列印備註"
                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
-                    Binding="{Binding 列印備註}" />
-                    
+                    Binding="{Binding 列印備註}"
+                    Visibility="{Binding Source={x:Static model:MyStaticValues.支援PDA} , Converter= {StaticResource 支援PDA_Visibility_Converter} }"                    />
+
                 </DataGrid.Columns>
             </DataGrid>
-       
-    </Grid>
+
+        </Grid>
 
         <GridSplitter Background="#4da7e3"
                       ResizeDirection="Rows"
@@ -576,14 +615,14 @@
         </GridSplitter>
 
         <Grid Grid.Row="6">
-        <Grid.RowDefinitions>
+            <Grid.RowDefinitions>
                 <RowDefinition Height="35" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
-        <Label Content="入庫棧板列表"
+            <Label Content="入庫棧板列表"
                Grid.Row="0"
                FontSize="16"></Label>
-        <DataGrid x:Name="gridPallet"
+            <DataGrid x:Name="gridPallet"
                   Grid.Row="1"
                   CellStyle="{StaticResource Body_Content_DataGrid_Centering}"
                   VerticalAlignment="Top"
@@ -605,68 +644,83 @@
                   ScrollViewer.VerticalScrollBarVisibility="Auto"
                   ScrollViewer.HorizontalScrollBarVisibility="Auto">
 
-            <i:Interaction.Behaviors>
-                <mybehaviors:SaveDatagridColumnOrderBehaviour SettingName="入庫單歷史資料欄位順序" />
-            </i:Interaction.Behaviors>
+                <i:Interaction.Behaviors>
+                    <mybehaviors:SaveDatagridColumnOrderBehaviour SettingName="入庫單歷史資料欄位順序" />
+                </i:Interaction.Behaviors>
 
-            <DataGrid.Resources>
-                <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}"
+                <DataGrid.Resources>
+                    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}"
                                  Color="LightGoldenrodYellow" />
-                <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}"
+                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}"
                                  Color="CadetBlue" />
-            </DataGrid.Resources>
-            <DataGrid.ContextMenu>
-                <ContextMenu>
-                    <MenuItem Command="Copy" />
-                </ContextMenu>
-            </DataGrid.ContextMenu>
+                </DataGrid.Resources>
+                <DataGrid.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Command="Copy" />
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
 
-            <DataGrid.Columns>
+                <DataGrid.Columns>
 
-                <DataGridTextColumn Binding="{Binding 單號}"
+                    <DataGridTextColumn Binding="{Binding 單號}"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                     Header="單號"
                                     IsReadOnly="true" />
 
-                <DataGridTextColumn Binding="{Binding 序號}"
+                    <DataGridTextColumn Binding="{Binding 序號}"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                     Header="序號"
                                     IsReadOnly="true" />
-                <DataGridTextColumn Binding="{Binding 次序號}"
+                    <DataGridTextColumn Binding="{Binding 次序號}"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                     Header="次序號"
                                     IsReadOnly="true" />
 
-                <DataGridTextColumn Binding="{Binding 入庫編號}"
+                    <DataGridTextColumn Binding="{Binding 入庫編號}"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                     Header="入庫編號"
                                     IsReadOnly="true" />
 
-                <DataGridTextColumn Binding="{Binding 物料編號}"
+                    <DataGridTextColumn Binding="{Binding 物料編號}"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                     Header="物料編號"
                                     IsReadOnly="true" />
 
-                <DataGridTextColumn Binding="{Binding 物料品名}"
+                    <DataGridTextColumn Binding="{Binding 物料品名}"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                     Header="物料品名"
                                     IsReadOnly="true" />
-
-                <DataGridTextColumn Binding="{Binding 狀態}"
+                    <DataGridTextColumn Binding="{Binding 批號}"
+                        HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                        Header="批號"
+                        IsReadOnly="true" />
+                    
+                    <DataGridTextColumn Binding="{Binding 狀態}"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                     Header="狀態"
                                     IsReadOnly="true" />
 
-                <DataGridTextColumn Binding="{Binding 數量}"
+                    <DataGridTextColumn Binding="{Binding 數量}"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                     Header="數量"
                                     IsReadOnly="false" />
 
-                <DataGridTextColumn Binding="{Binding 位置}"
+                    <DataGridTextColumn Binding="{Binding 位置}"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                     Header="位置" />
 
-                <DataGridTextColumn Binding="{Binding 派送日期, StringFormat={}{0:yyyy/MM/dd}}"
+
+                    <DataGridTextColumn Binding="{Binding 供應商編號}"
+                                    HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                                    Header="供應商編號" />
+
+
+
+                    <DataGridTextColumn Binding="{Binding 供應商名稱}"
+                                    HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
+                                    Header="供應商名稱" />
+
+                    <DataGridTextColumn Binding="{Binding 派送日期, StringFormat={}{0:yyyy/MM/dd}}"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                     Header="派送日期" />
 
@@ -677,21 +731,21 @@
                     <DataGridTextColumn Binding="{Binding 執行入庫人員}"
                      HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                      Header="執行入庫人員" />
-                
+
 
                     <DataGridTextColumn Binding="{Binding 入庫日期, StringFormat={}{0:yyyy/MM/dd HH:mm}}"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                     Header="入庫日期" />
 
-                <DataGridTextColumn x:Name="說明Column"
+                    <DataGridTextColumn x:Name="說明Column"
                                     Binding="{Binding 說明}"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                     Header="說明" />
 
-            </DataGrid.Columns>
-        </DataGrid>
+                </DataGrid.Columns>
+            </DataGrid>
 
-    </Grid>
+        </Grid>
 
     </Grid>
 </UserControl>

@@ -1,0 +1,165 @@
+﻿<Window x:Class="VisualStudioDocking.UserControls.轉出庫作業.W出庫單選擇出庫物料"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VisualStudioDocking.UserControls.轉出庫作業"
+        mc:Ignorable="d"
+        
+        Title="選擇出庫物料"
+        Height="620"
+        Width="1160"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI"
+        FontSize="14">
+
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- 上方資訊 -->
+            <Border Grid.Row="0" BorderBrush="#DDD" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="220"/>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="220"/>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="220"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="物料編號" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txt物料編號" Grid.Row="0" Grid.Column="1" Height="30" IsReadOnly="True"/>
+
+                    <TextBlock Grid.Row="0" Grid.Column="2" Text="物料品名" VerticalAlignment="Center" Margin="20,0,0,0"/>
+                    <TextBox x:Name="txt物料品名" Grid.Row="0" Grid.Column="3" Height="30" Margin="20,0,0,0" IsReadOnly="True"/>
+
+                    <TextBlock Grid.Row="0" Grid.Column="4" Text="管制碼" VerticalAlignment="Center" Margin="20,0,0,0"/>
+                    <TextBox x:Name="txt管制碼" Grid.Row="0" Grid.Column="5" Height="30" Margin="20,0,0,0" IsReadOnly="True"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="物料需求數量" VerticalAlignment="Center" Margin="0,12,0,0"/>
+                    <TextBox x:Name="txt物品總數量" Grid.Row="1" Grid.Column="1" Height="30" Margin="0,12,0,0" IsReadOnly="True"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="2" Text="單位" VerticalAlignment="Center" Margin="20,12,0,0"/>
+                    <TextBox x:Name="txt單位" Grid.Row="1" Grid.Column="3" Height="30" Margin="20,12,0,0" IsReadOnly="True"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="4" Text="說明" VerticalAlignment="Center" Margin="20,12,0,0"/>
+                    <TextBox x:Name="txt說明" Grid.Row="1" Grid.Column="5" Height="30" Margin="20,12,0,0"/>
+                </Grid>
+            </Border>
+
+            <!-- 明細表 -->
+            <DataGrid x:Name="grid出庫物料"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  CellEditEnding="grid出庫物料_CellEditEnding"
+                   
+                  Margin="0,0,0,10">
+                <DataGrid.Columns>
+                    <!--<DataGridCheckBoxColumn Header="勾選" Binding="{Binding 勾選, Mode=TwoWay}" Width="60"/> -->
+                <DataGridTemplateColumn Header="勾選" Width="70">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding 勾選, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"
+                      Checked="Chk勾選_Checked"
+                      Unchecked="Chk勾選_Unchecked"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridCheckBoxColumn Header="退租棧板" Binding="{Binding 退租棧板, Mode=TwoWay}" Width="90"/>
+                    <DataGridTextColumn Header="庫存數量" Binding="{Binding 庫存數量}" IsReadOnly="True" Width="90"/>
+                    <DataGridTextColumn Header="出庫中數量" Binding="{Binding 出庫中數量}" IsReadOnly="True" Width="100"/>
+                    <!-- <DataGridTextColumn Header="需求數量" Binding="{Binding 需求數量, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="90"/> -->
+
+                <DataGridTemplateColumn Header="需求數量" Width="120">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Border Width="72"
+                        Height="28"
+                        Padding="6,2"
+                        Background="White"
+                        BorderBrush="#808080"
+                        BorderThickness="1"
+                        CornerRadius="2"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"> 
+                                <TextBlock Text="{Binding 需求數量}"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center"
+                           TextAlignment="Right"/>
+                            </Border>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <TextBox Text="{Binding 需求數量, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     Width="72"
+                     Height="28"
+                     Padding="6,2"
+                     Background="White"
+                     BorderBrush="#808080"
+                     BorderThickness="1"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     HorizontalContentAlignment="Right"
+                     VerticalContentAlignment="Center"
+                     PreviewTextInput="NumberOnlyTextBox_PreviewTextInput"
+                     DataObject.Pasting="NumberOnlyTextBox_Pasting"
+                     LostFocus="NumberOnlyTextBox_LostFocus"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </DataGridTemplateColumn>
+                
+                <DataGridTextColumn Header="位置" Binding="{Binding 位置}" IsReadOnly="True" Width="120"/>
+                <DataGridTextColumn Header="入庫編號" Binding="{Binding 入庫編號}" IsReadOnly="True" Width="140"/>
+                <DataGridTextColumn Header="租賃棧板" Binding="{Binding 租賃棧板}" IsReadOnly="True" Width="90"/>
+                <DataGridTextColumn Header="單位" Binding="{Binding 單位}" IsReadOnly="True" Width="100"/>
+                <DataGridTextColumn Header="棧板類型" Binding="{Binding 棧板類型}" IsReadOnly="True" Width="100"/>
+                <DataGridTextColumn Header="合約編號" Binding="{Binding 合約編號}" IsReadOnly="True" Width="120"/>
+                <DataGridTextColumn Header="合約明細名稱" Binding="{Binding 合約明細名稱}" IsReadOnly="True" Width="140"/>
+                <DataGridTextColumn Header="入庫日期" Binding="{Binding 入庫日期, StringFormat=yyyy/MM/dd}" IsReadOnly="True" Width="110"/>
+                <DataGridTextColumn Header="收貨日期" Binding="{Binding 收貨日期, StringFormat=yyyy/MM/dd}" IsReadOnly="True" Width="110"/>
+                <DataGridTextColumn Header="有效期限" Binding="{Binding 有效期限, StringFormat=yyyy/MM/dd}" IsReadOnly="True" Width="110"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- 下方 -->
+            <DockPanel Grid.Row="2" LastChildFill="False">
+                <TextBlock x:Name="txtSummary"
+                       Text="已挑選數量=0, 尚差=0"
+                       VerticalAlignment="Center"
+                       DockPanel.Dock="Left"/>
+
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                    <Button x:Name="btn取消"
+                        Content="取消"
+                        Width="100"
+                        Height="32"
+                        Margin="0,0,12,0"
+                        Click="btn取消_Click"
+                        IsCancel="True"/>
+                    <Button x:Name="btn確認"
+                        Content="確認"
+                        Width="100"
+                        Height="32"
+                        Click="btn確認_Click"
+                        IsDefault="True"/>
+                </StackPanel>
+            </DockPanel>
+        </Grid>
+    </Window>

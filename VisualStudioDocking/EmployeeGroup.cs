@@ -10,28 +10,13 @@
 namespace VisualStudioDocking
 {
     using System;
-    using System.Collections.ObjectModel ;
+    using System.Collections.Generic;
     
     public partial class EmployeeGroup
     {
+        public int 識別碼 { get; set; }
         public string 群組名稱 { get; set; }
-        public Nullable<bool> 員工管理 { get; set; }
-        public Nullable<bool> 客戶管理 { get; set; }
-        public Nullable<bool> 廠商管理 { get; set; }
-        public Nullable<bool> 物料管理 { get; set; }
-        public Nullable<bool> 儲位管理 { get; set; }
-        public Nullable<bool> 資料庫設定 { get; set; }
-        public Nullable<bool> 建立入庫單 { get; set; }
-        public Nullable<bool> 入庫單狀態 { get; set; }
-        public Nullable<bool> 入庫單歷史資料 { get; set; }
-        public Nullable<bool> 建立出庫單 { get; set; }
-        public Nullable<bool> 出庫單狀態 { get; set; }
-        public Nullable<bool> 出庫單歷史資料 { get; set; }
-        public Nullable<bool> 挪位單作業 { get; set; }
-        public Nullable<bool> 挪位單狀態 { get; set; }
-        public Nullable<bool> 挪位單歷史資料 { get; set; }
-        public Nullable<bool> 查詢庫存物料 { get; set; }
-        public Nullable<bool> 進出庫總表 { get; set; }
-        public Nullable<bool> 儲位總表 { get; set; }
+        public string 功能名稱 { get; set; }
+        public bool 啟用狀態 { get; set; }
     }
 }

@@ -3,10 +3,15 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Diagnostics;
+using System.Drawing;
 using System.IO;
 using System.IO.IsolatedStorage;
+using System.Net.Sockets;
 using System.Reflection;
 using System.Runtime.Remoting.Messaging;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -16,19 +21,26 @@ using Telerik.Windows.Controls.Docking;
 using VisualStudioDocking.Model;
  
 using VisualStudioDocking.UserControls;
-using VisualStudioDocking.UserControls.新建出庫單;
-using VisualStudioDocking.UserControls.建立入庫單; 
-
-using VisualStudioDocking.View;
-using System.Threading;
-using System.Threading.Tasks;
-using System.Net.Sockets;
-using System.Drawing;
 using VisualStudioDocking.UserControls.人員群組管理;
-using System.Diagnostics;
-using VisualStudioDocking.UserControls.入庫單狀態.SplitVersion;
+using VisualStudioDocking.UserControls.修改作業;
+using VisualStudioDocking.UserControls.倉租統計;
+using VisualStudioDocking.UserControls.借貨銷帳;
+using VisualStudioDocking.UserControls.借貨銷帳;
 using VisualStudioDocking.UserControls.儲位管理;
+using VisualStudioDocking.UserControls.儲位管理.後退式料架;
+using VisualStudioDocking.UserControls.入庫單狀態.SplitVersion;
 using VisualStudioDocking.UserControls.出庫單狀態.SplitVersion;
+using VisualStudioDocking.UserControls.客戶端作業;
+using VisualStudioDocking.UserControls.客戶管理;
+using VisualStudioDocking.UserControls.建立入庫單; 
+using VisualStudioDocking.UserControls.新建出庫單;
+using VisualStudioDocking.UserControls.棧板作業;
+using VisualStudioDocking.UserControls.物料管理;
+using VisualStudioDocking.UserControls.移位作業;
+using VisualStudioDocking.UserControls.轉入庫作業;
+using VisualStudioDocking.UserControls.轉出庫作業;
+using VisualStudioDocking.UserControls.雜項單管理;
+using VisualStudioDocking.View;
 
 namespace VisualStudioDocking
 {
@@ -275,32 +287,18 @@ namespace VisualStudioDocking
         { 
             foreach (PaneViewModel model in this.Panes)
             {
-                if (model.TypeName.Contains(((String)param)))
+                if (/*model.TypeName.Contains(((String)param)) &&*/ (model.Header.Contains(((String)param))))
                 {
                     model.IsActive = true; return;
                 }
-                //if (((String)param).Equals("建立出庫單"))
-                //{
-                //    if (model.TypeName.Contains("UC_00建立出庫單A") && !model.TypeName.Contains("UC_00建立出庫單A2") )
-                //    {
-                //        model.IsActive = true; return;
-                //    }
-
-                //}
-                //if (((String)param).Equals("建立出庫單-由物料"))
-                //{
-                //    if (model.TypeName.Contains(("UC_00建立出庫單A2")))
-                //    {
-                //        model.IsActive = true; return;
-                //    }
-
-                //}
+                
             }  
             
             
             if (((String)param).Equals("建立入庫單"))
             {
-                PaneViewModel pvm = new PaneViewModel(typeof(UC_00建立入庫單), this)
+                PaneViewModel pvm = new PaneViewModel(typeof(U入庫單建立), this)                
+                //PaneViewModel pvm = new PaneViewModel(typeof(UC_00建立入庫單), this)
                 {
                     Header = "建立入庫單",
                     IsDocument = true,
@@ -308,27 +306,29 @@ namespace VisualStudioDocking
                
                 this.Panes.Add(pvm); 
             }
-            else if (((String)param).Equals("入庫單狀態"))
+            else if (((String)param).Equals("入庫單管理"))
             {
+                this.Panes.Add(new PaneViewModel(typeof(U入庫單管理), this)
                 //UC_00入庫單狀態
-                this.Panes.Add(new PaneViewModel(typeof(UC_00入庫單狀態SplitMain), this)
+                //this.Panes.Add(new PaneViewModel(typeof(UC_00入庫單狀態SplitMain), this)
                 //this.Panes.Add(new PaneViewModel(typeof(UC_00入庫單狀態), this)
                 {
-                    Header = "入庫單狀態",
+                    Header = "入庫單管理",
                     IsDocument = true,
                 });
             }
-            else if (((String)param).Equals("入庫單歷史資料"))
+            else if (((String)param).Equals("入庫單查詢"))
             {
-                this.Panes.Add(new PaneViewModel(typeof(UC_00入庫單歷史資料), this)
+                this.Panes.Add(new PaneViewModel(typeof(U入庫單歷史), this)
                 {
-                    Header = "入庫單歷史資料",
+                    Header = "入庫單查詢",
                     IsDocument = true,
                 });
             }
             else if (((String)param).Equals("建立出庫單"))
             {
-                PaneViewModel pvm = new PaneViewModel(typeof(UC_00建立出庫單A), this)
+                PaneViewModel pvm = new PaneViewModel(typeof(U出庫單建立), this)
+                //PaneViewModel pvm = new PaneViewModel(typeof(UC_00建立出庫單A), this)
                 {
                     Header = "建立出庫單",
                     IsDocument = true,
@@ -336,36 +336,38 @@ namespace VisualStudioDocking
 
                 this.Panes.Add(pvm);
             }
-            //else if (((String)param).Equals("建立出庫單-由物料"))
-            //{
-            //    PaneViewModel pvm = new PaneViewModel(typeof(UC_00建立出庫單A2), this)
-            //    {
-            //        Header = "建立出庫單-由物料",
-            //        IsDocument = true,
-            //    };
-
-            //    this.Panes.Add(pvm);
-            //}
-            else if (((String)param).Equals("出庫單狀態"))
+          
+            else if (((String)param).Equals("出庫單管理"))
             {
-                this.Panes.Add(new PaneViewModel(typeof(UC_00出庫單狀態SplitMain), this)
+                this.Panes.Add(new PaneViewModel(typeof(U入庫單管理), this)
+                //this.Panes.Add(new PaneViewModel(typeof(UC_00出庫單狀態SplitMain), this)
                 {
-                    Header = "出庫單狀態",
+                    Header = "出庫單管理",
                     IsDocument = true,
                 });
             }
             else if (((String)param).Equals("出庫單歷史資料"))
             {
-                this.Panes.Add(new PaneViewModel(typeof(UC_00出庫單歷史資料), this)
+                this.Panes.Add(new PaneViewModel(typeof(U入庫單歷史), this)
+                //this.Panes.Add(new PaneViewModel(typeof(UC_00出庫單歷史資料), this)
                 {
                     Header = "出庫單歷史資料",
+                    IsDocument = true,
+                });
+            }
+          
+            else if (((String)param).Equals("庫存資料"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(UC_01查詢_庫存需求), this)
+                {
+                    Header = "庫存資料",
                     IsDocument = true,
                 });
             }
             //查詢庫存物料
             else if (((String)param).Equals("挪位單作業"))
             {
-                PaneViewModel pvm = new PaneViewModel(typeof(UC_00挪位單作業), this)
+                PaneViewModel pvm = new PaneViewModel(typeof(U挪位單作業), this)
                 {
                     Header = "挪位單作業",
                     IsDocument = true,
@@ -375,7 +377,7 @@ namespace VisualStudioDocking
             }
             else if (((String)param).Equals("挪位單狀態"))
             {
-                PaneViewModel pvm = new PaneViewModel(typeof(UC_00挪位單狀態), this)
+                PaneViewModel pvm = new PaneViewModel(typeof(U挪位單狀態), this)
                 {
                     Header = "挪位單狀態",
                     IsDocument = true,
@@ -385,7 +387,7 @@ namespace VisualStudioDocking
             }
             else if (((String)param).Equals("挪位歷史資料"))
             {
-                PaneViewModel pvm = new PaneViewModel(typeof(UC_00挪位單歷史資料), this)
+                PaneViewModel pvm = new PaneViewModel(typeof(U挪位單歷史資料), this)
                 {
                     Header = "挪位單歷史資料",
                     IsDocument = true,
@@ -395,7 +397,7 @@ namespace VisualStudioDocking
             }//進出庫總表
             else if (((String)param).Equals("進出庫總表"))
             {
-                PaneViewModel pvm = new PaneViewModel(typeof(UC_04進出庫總表), this)
+                PaneViewModel pvm = new PaneViewModel(typeof(U查進出庫總表), this)
                 {
                     Header = "進出庫總表",
                     IsDocument = true,
@@ -405,17 +407,27 @@ namespace VisualStudioDocking
             }
             else if (((String)param).Equals("查詢庫存物料"))
             {
-                this.Panes.Add(new PaneViewModel(typeof(UC_02查詢_庫存), this)
+                if (!MyStaticValues.支援需求單)
                 {
-                    Header = "查詢庫存物料",
-                    IsDocument = true,
-                });
+                    this.Panes.Add(new PaneViewModel(typeof(U查庫存), this)
+                    {
+                        Header = "查詢庫存物料",
+                        IsDocument = true,
+                    });
+                } else
+                {
+                    this.Panes.Add(new PaneViewModel(typeof(UC_01查詢_庫存需求), this)
+                    {
+                        Header = "查詢庫存物料",
+                        IsDocument = true,
+                    });
+                }
             }
-            else if (((String)param).Equals("廠商管理"))
+            else if (((String)param).Equals("供應商管理"))
             {
-                this.Panes.Add(new PaneViewModel(typeof(UC_01設定_廠商管理), this)
+                this.Panes.Add(new PaneViewModel(typeof(UC_01設定_供應商管理), this)
                 {
-                    Header = "廠商管理",
+                    Header = "供應商管理",
                     IsDocument = true,
                 });
             }
@@ -437,7 +449,7 @@ namespace VisualStudioDocking
                     IsDocument = true,
                 });
             }
-            else if (((String)param).Equals("人員群組管理"))
+            else if (((String)param).Equals("人員群組管理") && MyStaticValues.支援人員群組 == true)
             {
 
                 this.Panes.Add(new PaneViewModel(typeof(UC_01設定_人員群組管理), this)
@@ -446,17 +458,33 @@ namespace VisualStudioDocking
                     IsDocument = true,
                 });
             }
-            else if (((String)param).Equals("物料管理"))
+            else if (((String)param).Equals("物料建構"))
             {
                 this.Panes.Add(new PaneViewModel(typeof(UC_01設定_物料管理), this)
                 {
-                    Header = "物料管理",
+                    Header = "物料建構",
                     IsDocument = true,
                 });
             }
-            else if (((String)param).Equals("儲位管理"))
+            else if (((String)param).Equals("物料建構更改紀錄"))
             {
-                this.Panes.Add(new PaneViewModel(typeof(UC_01設定_儲位管理_New), this)
+                this.Panes.Add(new PaneViewModel(typeof(UC_01物料建構更改紀錄), this)
+                {
+                    Header = "物料建構更改紀錄",
+                    IsDocument = true,
+                });
+            }
+            else if (((String)param).Equals("物料棧板設定"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(UC_01物料棧板設定), this)
+                {
+                    Header = "物料棧板設定",
+                    IsDocument = true,
+                });
+            }
+            else if (((String)param).Equals("儲位建構"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(UC_02設定_後退式料架儲位管理), this)
                 {
                     Header = "儲位管理",
                     IsDocument = true,
@@ -473,13 +501,242 @@ namespace VisualStudioDocking
             } //UC_01設定_資料庫設定
             else if (((String)param).Equals("儲位總表"))
             {
-                this.Panes.Add(new PaneViewModel(typeof(UC_02查詢_儲位總表), this)
+                this.Panes.Add(new PaneViewModel(typeof(U查顯示儲位總表), this)
                 {
                     Header = "儲位總表",
                     IsDocument = true,
                 });
-            }  
-             
+            }
+            //系統參數設定
+            else if (((String)param).Equals("系統參數設定"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(UC_01設定_系統參數設定), this)
+                {
+                    Header = "系統參數設定",
+                    IsDocument = true,
+                });
+            }
+            //UC_客戶端_合約管理
+            else if (((String)param).Equals("合約管理"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(U合約管理), this)
+                {
+                    Header = "合約管理",
+                    IsDocument = true,
+                });
+            }
+            else if (((String)param).Equals("新建合約"))
+            { this.Panes.Add(new PaneViewModel(typeof(U合約管理), this)
+                {
+                    Header = "新建合約",
+                    IsDocument = true,
+                });
+            }
+            else if (((String)param).Contains("合約歷史"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(U合約管理), this)
+                {
+                    Header = "合約歷史",
+                    IsDocument = true,
+                });
+            }
+            else if (((String)param).Contains("棧板合約管理"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(U棧板合約管理), this)
+                {
+                    Header = "棧板合約管理",
+                    IsDocument = true,
+                });
+            }
+            else if (((String)param).Contains("雜項名稱建構"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(U雜項名稱建構), this)
+                {
+                    Header = "棧板合約管理",
+                    IsDocument = true,
+                });
+            }
+            else if (((String)param).Contains("雜項單合約管理"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(U雜項單合約管理), this)
+                {
+                    Header = "雜項單合約管理",
+                    IsDocument = true,
+                });
+            }
+            else if (((String)param).Contains("新增合約移轉"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(U合約移轉新增), this)
+                {
+                    Header = "新增合約移轉",
+                    IsDocument = true,
+                });
+            }
+            else if (((String)param).Contains("合約移轉管理"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(U合約移轉管理), this)
+                {
+                    Header = "合約移轉管理",
+                    IsDocument = true,
+                });
+            }
+            //U庫存移轉新增
+            else if (((String)param).Contains("新增庫存移轉"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(U庫存移轉新增), this)
+                {
+                    Header = "新增庫存移轉",
+                    IsDocument = true,
+                });
+            }
+            else if (((String)param).Contains("庫存移轉管理"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(U庫存移轉管理), this)
+                {
+                    Header = "庫存移轉管理",
+                    IsDocument = true,
+                });
+            }
+            else if (((String)param).Contains("結帳單管理"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(U結帳單管理), this)
+                {
+                    Header = "結帳單管理",
+                    IsDocument = true,
+                });
+            }//U雜項單明細
+            else if (((String)param).Contains("雜項單明細"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(U雜項單明細), this)
+                {
+                    Header = "雜項單明細",
+                    IsDocument = true,
+                });
+            }//UC_倉租統計_貨品庫存
+            else if (((String)param).Contains("貨品庫存"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(UC_倉租統計_貨品庫存), this)
+                {
+                    Header = "貨品庫存",
+                    IsDocument = true,
+                });
+            }
+            else if (((String)param).Contains("合約庫存"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(UC_倉租統計_合約庫存), this)
+                {
+                    Header = "合約庫存",
+                    IsDocument = true,
+                });
+            }//
+            else if (((String)param).Contains("歷史庫存"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(UC_倉租統計_歷史庫存), this)
+                {
+                    Header = "歷史庫存",
+                    IsDocument = true,
+                });
+            }             
+            else if (((String)param).Contains("棧板出入庫統計"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(UC_倉租統計_棧板出入庫統計), this)
+                {
+                    Header = "棧板出入庫統計",
+                    IsDocument = true,
+                });
+            }
+           
+            else if (((String)param).Contains("即期物料列表"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(U查即期物料列表), this)
+                {
+                    Header = "即期物料列表",
+                    IsDocument = true,
+                });
+            }
+
+            else if (((String)param).Equals("儲位變更"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(U儲位變更), this)
+                {
+                    Header = "儲位變更",
+                    IsDocument = true,
+                });
+            }
+            else if (((String)param).Contains("儲位變更歷史資料"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(U儲位變更歷史資料), this)
+                {
+                    Header = "儲位變更歷史資料",
+                    IsDocument = true,
+                });
+            }
+            else if (((String)param).Contains("雜項單管理"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(U雜項單管理), this)
+                {
+                    Header = "雜項單管理",
+                    IsDocument = true,
+                });
+            }
+            else if (((String)param).Contains("雜項單歷史"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(U雜項單管理), this)
+                {
+                    Header = "雜項單歷史",
+                    IsDocument = true,
+                });
+            }
+            //U棧板租單管理
+            else if (((String)param).Contains("棧板租單管理"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(U棧板租單管理), this)
+                {
+                    Header = "棧板租單管理",
+                    IsDocument = true,
+                });
+            }
+            else if (((String)param).Contains("棧板租單歷史資料"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(U棧板租單管理), this)
+                {
+                    Header = "棧板租單歷史資料",
+                    IsDocument = true,
+                });
+            }
+            
+            else if (((String)param).Contains("棧板租單每日統計"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(U棧板租單每日統計), this)
+                {
+                    Header = "棧板租單每日統計",
+                    IsDocument = true,
+                });
+            }
+            else if (((String)param).Contains("修改庫存"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(UC_倉儲作業_修改庫存), this)
+                {
+                    Header = "修改庫存",
+                    IsDocument = true,
+                });
+            }
+            else if (((String)param).Contains("日出入明細"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(U日出入明細), this)
+                {
+                    Header = "日出入明細",
+                    IsDocument = true,
+                });
+            }
+            else if (((String)param).Contains("庫存明細"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(U庫存明細), this)
+                {
+                    Header = "庫存明細",
+                    IsDocument = true,
+                });
+            }
         }
 
         public ICommand SelectionChangedCommand { get; set; }

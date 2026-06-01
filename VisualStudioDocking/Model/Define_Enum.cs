@@ -7,6 +7,14 @@ using System.Threading.Tasks;
 
 namespace VisualStudioDocking.Model
 {
+    public enum 倉儲種類
+    {
+        [Description("基本")]
+        BASIC = 0,
+        [Description("後退式料架")]
+        BACKEND = 1,
+    }
+
     public enum 物料編號種類
     {
         [Description("自訂")]
@@ -54,6 +62,10 @@ namespace VisualStudioDocking.Model
         PALLET_RENT_CONTRACT_NO = 13,
         [Description("庫存移轉單號")]
         MATERIALS_TRANSFER_NO = 14,
+        [Description("需求單棧板流水號")]
+        REQUEST_PLT = 15,
+        [Description("入庫編號流水號")]
+        STK_IN_SERIALNO = 16,
         NULL
 
     }
@@ -94,6 +106,9 @@ namespace VisualStudioDocking.Model
 
     public enum PROGRESS_STATUS
     {
+        [Description("暫存中")]    // admin已收到
+        TEMPORARY = -1, 
+
         [Description("未處理")]    //已接收 尚未處理
         INITIAL = 0,
         [Description("已派送PDA")]    //已接收 尚未處理
@@ -112,14 +127,8 @@ namespace VisualStudioDocking.Model
 
         [Description("已取消")]    // admin已收到
         CANCELED = 7,
-        //[Description("成功待確認")]    // admin已收到
-        //WAIT_CONFIRM = 1,
-        //[Description("取消待確認")]    // admin已收到
-        //WAIT_CONCELED = 2,
-        //[Description("成功已確認")]    // admin 已處理完
-        //OK_CONFIRMED = 3,
-        //[Description("取消已確認")]
-        //CANCELED_CONFIRMED = 4
+
+       
     }
 
     public enum ORDER_STATUS
@@ -137,7 +146,12 @@ namespace VisualStudioDocking.Model
         [Description("已取消")]        //取消 整單都是取消 
         CANCELED = 5,
         [Description("派送中")]        //取消 整單都是取消 
-        DELIVERED = 6
+        DELIVERED = 6,
+        [Description("全部確認")]        //從PROC_TrxType抄過來
+        CONFIRMED = 7,
+        [Description("已撤銷")]        //駁回和取消 目前程式設計一樣的流程
+        REVOKED = 8,
+       
     }
 
  

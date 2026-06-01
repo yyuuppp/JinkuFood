@@ -1,0 +1,196 @@
+﻿<Window x:Class="VisualStudioDocking.UserControls.客戶端作業.W雜項單合約建立"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VisualStudioDocking.UserControls.客戶端作業"
+        mc:Ignorable="d"
+        
+        Title="雜項單合約建立"
+        Height="720"
+        Width="1120"
+        WindowStartupLocation="CenterScreen"
+        Loaded="Window_Loaded"
+        Closing="Window_Closing"
+        Closed="Window_Closed">
+
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="12"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="12"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="12"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="20"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- 第一排 -->
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="240"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition Width="240"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition Width="240"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="14" Text="雜項合約單號"/>
+                <TextBox x:Name="txt雜項合約單號"
+                     Grid.Column="1"
+                     Height="30"
+                     FontSize="14"
+                     IsReadOnly="True"
+                     VerticalContentAlignment="Center"/>
+
+                <TextBlock Grid.Column="3" VerticalAlignment="Center" FontSize="14" Text="選擇客戶"/>
+                <ComboBox x:Name="cbo客戶編號"
+                      Grid.Column="4"
+                      Height="30"
+                      FontSize="14"
+                      DisplayMemberPath="客戶編號"
+                      SelectedValuePath="客戶編號"/>
+
+                <TextBlock Grid.Column="6" VerticalAlignment="Center" FontSize="14" Text="聯絡人"/>
+                <TextBox x:Name="txt聯絡人"
+                     Grid.Column="7"
+                     Height="30"
+                     FontSize="14"
+                     VerticalContentAlignment="Center"/>
+            </Grid>
+
+            <!-- 第二排 -->
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="150"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition Width="240"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition Width="240"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="14" Text="合約起始日"/>
+                <DatePicker x:Name="dt合約起始日"
+                        Grid.Column="1"
+                        Height="30"
+                        FontSize="14"/>
+
+                <TextBlock Grid.Column="3" VerticalAlignment="Center" FontSize="14" Text="合約結束日"/>
+                <DatePicker x:Name="dt合約結束日"
+                        Grid.Column="4"
+                        Height="30"
+                        FontSize="14"/>
+
+                <TextBlock Grid.Column="6" VerticalAlignment="Center" FontSize="14" Text="業務人員"/>
+                <TextBox x:Name="txt業務人員"
+                     Grid.Column="7"
+                     Height="30"
+                     FontSize="14"
+                     VerticalContentAlignment="Center"/>
+
+                <TextBlock Grid.Column="9" VerticalAlignment="Center" FontSize="14" Text="聯絡人地址"/>
+                <TextBox x:Name="txt聯絡人地址"
+                     Grid.Column="10"
+                     Height="30"
+                     FontSize="14"
+                     VerticalContentAlignment="Center"/>
+            </Grid>
+
+            <!-- 第三排 -->
+            <Grid Grid.Row="4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="240"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="240"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" VerticalAlignment="Center" FontSize="14" Text="備註"/>
+                <TextBox x:Name="txt備註"
+                     Grid.Column="1"
+                     Height="30"
+                     FontSize="14"
+                     VerticalContentAlignment="Center"/>
+
+                <TextBlock Grid.Column="3" VerticalAlignment="Center" FontSize="14" Text="聯絡人電話"/>
+                <TextBox x:Name="txt聯絡人電話"
+                     Grid.Column="4"
+                     Height="30"
+                     FontSize="14"
+                     VerticalContentAlignment="Center"/>
+            </Grid>
+
+            <!-- 按鈕列 -->
+            <StackPanel Grid.Row="6" Orientation="Vertical">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <Button x:Name="btn加入"
+                        Width="90"
+                        Height="30"
+                        Margin="0,0,10,0"
+                        Content="+加入"
+                        Click="btn加入_Click"/>
+
+                    <Button x:Name="btn修改"
+                        Width="90"
+                        Height="30"
+                        Margin="0,0,10,0"
+                        Content="*修改"
+                        Click="btn修改_Click"/>
+
+                    <Button x:Name="btn刪除"
+                        Width="90"
+                        Height="30"
+                        Content="-刪除"
+                        Click="btn刪除_Click"/>
+                </StackPanel>
+
+                <DataGrid x:Name="grid雜項列表"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      IsReadOnly="True"
+                      SelectionMode="Single"
+                      SelectionUnit="FullRow"
+                      FontSize="14"
+                      Height="430">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="序號" Binding="{Binding 序號}" Width="100"/>
+                        <DataGridTextColumn Header="雜項編號" Binding="{Binding 雜項編號}" Width="200"/>
+                        <DataGridTextColumn Header="雜項名稱" Binding="{Binding 雜項名稱}" Width="*"/>
+                        <DataGridTextColumn Header="單價" Binding="{Binding 單價, StringFormat=N2}" Width="180"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </StackPanel>
+
+            <!-- 底部按鈕 -->
+            <StackPanel Grid.Row="8" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="btn取消"
+                    Width="150"
+                    Height="40"
+                    Margin="0,0,15,0"
+                    FontSize="14"
+                    Content="離開"
+                    Click="btn取消_Click"/>
+
+                <Button x:Name="btn確認"
+                    Width="150"
+                    Height="40"
+                    FontSize="14"
+                    Content="確認"
+                    Click="btn確認_Click"/>
+            </StackPanel>
+        </Grid>
+    </Window>

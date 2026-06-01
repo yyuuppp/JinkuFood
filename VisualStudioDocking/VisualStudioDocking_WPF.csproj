@@ -9,7 +9,7 @@
     <OutputType>WinExe</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>VisualStudioDocking</RootNamespace>
-    <AssemblyName>TaiJinnWMS</AssemblyName>
+    <AssemblyName>JinKuWMS</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
@@ -28,9 +28,9 @@
     <UpdatePeriodically>false</UpdatePeriodically>
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
-    <InstallUrl>http://bunnydb.synology.me/joomla/TaiJinnWMS/</InstallUrl>
-    <ApplicationRevision>6</ApplicationRevision>
-    <ApplicationVersion>1.0.1.%2a</ApplicationVersion>
+    <InstallUrl>http://bunnydb.synology.me/joomla/FisherWMS/</InstallUrl>
+    <ApplicationRevision>10</ApplicationRevision>
+    <ApplicationVersion>1.0.3.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
     <BootstrapperEnabled>true</BootstrapperEnabled>
@@ -72,6 +72,10 @@
   <PropertyGroup>
     <SignManifests>false</SignManifests>
   </PropertyGroup>
+  <PropertyGroup />
+  <PropertyGroup>
+    <NoWin32Manifest>true</NoWin32Manifest>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="BarcodePrinter_API">
       <HintPath>C:\Program Files (x86)\ARGOX\ARGOX SDK\.NET Framework\windows_desktop\Library\BarcodePrinter_API.dll</HintPath>
@@ -82,6 +86,9 @@
     <Reference Include="CommonServiceLocator, Version=2.0.2.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
       <HintPath>..\packages\CommonServiceLocator.2.0.2\lib\net47\CommonServiceLocator.dll</HintPath>
     </Reference>
+    <Reference Include="ControlzEx, Version=4.0.0.0, Culture=neutral, PublicKeyToken=69f1c32f803d307e, processorArchitecture=MSIL">
+      <HintPath>..\packages\ControlzEx.4.4.0\lib\net462\ControlzEx.dll</HintPath>
+    </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
     </Reference>
@@ -91,11 +98,11 @@
     <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
-    <Reference Include="EPPlus, Version=6.2.1.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
-      <HintPath>..\packages\EPPlus.6.2.1\lib\net462\EPPlus.dll</HintPath>
+    <Reference Include="EPPlus, Version=8.0.2.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.8.0.2\lib\net462\EPPlus.dll</HintPath>
     </Reference>
-    <Reference Include="EPPlus.Interfaces, Version=6.1.1.0, Culture=neutral, PublicKeyToken=a694d7f3b0907a61, processorArchitecture=MSIL">
-      <HintPath>..\packages\EPPlus.Interfaces.6.1.1\lib\net462\EPPlus.Interfaces.dll</HintPath>
+    <Reference Include="EPPlus.Interfaces, Version=8.0.0.0, Culture=neutral, PublicKeyToken=a694d7f3b0907a61, processorArchitecture=MSIL">
+      <HintPath>..\packages\EPPlus.Interfaces.8.0.0\lib\net462\EPPlus.Interfaces.dll</HintPath>
     </Reference>
     <Reference Include="EPPlus.System.Drawing, Version=6.1.1.0, Culture=neutral, PublicKeyToken=2308d35469c9bac0, processorArchitecture=MSIL">
       <HintPath>..\packages\EPPlus.System.Drawing.6.1.1\lib\net462\EPPlus.System.Drawing.dll</HintPath>
@@ -115,6 +122,9 @@
     <Reference Include="LinqKit.Core, Version=1.2.4.0, Culture=neutral, PublicKeyToken=bc217f8844052a91, processorArchitecture=MSIL">
       <HintPath>..\packages\LinqKit.Core.1.2.4\lib\net45\LinqKit.Core.dll</HintPath>
     </Reference>
+    <Reference Include="MahApps.Metro, Version=2.0.0.0, Culture=neutral, PublicKeyToken=51482d6f650b2b3f, processorArchitecture=MSIL">
+      <HintPath>..\packages\MahApps.Metro.2.4.10\lib\net47\MahApps.Metro.dll</HintPath>
+    </Reference>
     <Reference Include="MaterialDesignColors, Version=2.1.3.0, Culture=neutral, PublicKeyToken=df2a72020bd7962a, processorArchitecture=MSIL">
       <HintPath>..\packages\MaterialDesignColors.2.1.3-ci218\lib\net462\MaterialDesignColors.dll</HintPath>
     </Reference>
@@ -124,8 +134,8 @@
     <Reference Include="Microsoft.Expression.Interactions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\System.Windows.Interactivity.WPF.2.0.20525\lib\net40\Microsoft.Expression.Interactions.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.IO.RecyclableMemoryStream, Version=1.4.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.IO.RecyclableMemoryStream.1.4.1\lib\net46\Microsoft.IO.RecyclableMemoryStream.dll</HintPath>
+    <Reference Include="Microsoft.IO.RecyclableMemoryStream, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IO.RecyclableMemoryStream.3.0.1\lib\netstandard2.0\Microsoft.IO.RecyclableMemoryStream.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.VisualStudio.DesignTools.Interaction, Version=17.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
     <Reference Include="Microsoft.Xaml.Behaviors, Version=1.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
@@ -150,16 +160,37 @@
       <HintPath>..\packages\FreeSpire.XLS.12.7.0\lib\net40\Spire.XLS.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Annotations, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ComponentModel.Annotations.5.0.0\lib\net461\System.ComponentModel.Annotations.dll</HintPath>
+    </Reference>
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.configuration" />
     <Reference Include="System.Data" />
     <Reference Include="System.Deployment" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Management" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
     <Reference Include="System.Printing" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Security" />
+    <Reference Include="System.Security.Cryptography.Xml, Version=8.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Xml.8.0.2\lib\net462\System.Security.Cryptography.Xml.dll</HintPath>
+    </Reference>
     <Reference Include="System.Threading.Tasks" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Windows.Interactivity, Version=4.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\MvvmLightLibs.5.4.1.1\lib\net45\System.Windows.Interactivity.dll</HintPath>
@@ -223,22 +254,45 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="AIFilterCombobox\FilterableComboBox.cs" />
+    <Compile Include="AIFilterCombobox\StringToVisibilityConverter.cs" />
     <Compile Include="ApplicationSettings\ApplicationSettingsBaseExtension.cs" />
     <Compile Include="Behaviors\CloseWindowBehavior.cs" />
     <Compile Include="Behaviors\SaveDatagridColumnOrderBehaviour.cs" />
     <Compile Include="Behaviors\LoadGridRowHeightBehavior.cs" />
     <Compile Include="Behaviors\SaveGridSplitterPositionBehavior.cs" />
     <Compile Include="Behaviors\TextBoxTrimBehavior.cs" />
+    <Compile Include="BillingList.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BillingListDetailsRentByContractDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BillingListDetails_Mis.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BillingListDetails_PalletRent.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BillingListDetails_Rent.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BillingView.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="ChgLocList.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="ChgLocListHistory.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
-    <Compile Include="CompanyHistory.cs">
+    <Compile Include="ContractGood.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
-    <Compile Include="ContractGood.cs">
+    <Compile Include="ContractGoodsTransfer.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ContractGoodsView.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="ContractList.cs">
@@ -247,11 +301,36 @@
     <Compile Include="ContractListDetail.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="ContractListDetailView.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="Converters\CloneMultiConverter.cs" />
+    <Compile Include="Converters\ServerExplorer_人員群組_Converter.cs" />
     <Compile Include="Converters\入庫單狀態_單號_刪除_Converter.cs" />
     <Compile Include="Converters\入庫單狀態_棧板_反取消_Converter.cs" />
+    <Compile Include="Converters\入庫單狀態_棧板_取消入庫_Converter.cs" />
     <Compile Include="Converters\入庫單狀態_棧板_取消派送_Converter.cs" />
+    <Compile Include="Converters\建立需求單_挑選庫存_可更改TB數量_Converter.cs" />
+    <Compile Include="Converters\建立需求單_棧板_刪除_Converter.cs" />
+    <Compile Include="Converters\查詢庫存_客戶編號_Enabled_Converter.cs" />
+    <Compile Include="Converters\查詢庫存_客戶編號_Visibility_Converter.cs" />
+    <Compile Include="Converters\需求單狀態_單號_修改_Converter.cs" />
+    <Compile Include="Converters\需求單狀態_單號_出帳_Converter.cs" />
+    <Compile Include="Converters\需求單狀態_單號_取消_Converter.cs" />
+    <Compile Include="Converters\需求單狀態_單號_結帳_Converter.cs" />
+    <Compile Include="Converters\需求單歷史_棧板_借出入_Converter.cs" />
+    <Compile Include="Converters\需求單狀態_棧板_借出入_Converter.cs" />
+    <Compile Include="Converters\需求單歷史_棧板_借出入_顏色_Converter.cs" />
+    <Compile Include="Converters\需求單狀態_棧板_借出入_顏色_Converter.cs" />
+    <Compile Include="Converters\需求單狀態_棧板_出帳_Converter.cs" />
+    <Compile Include="Converters\需求單狀態_棧板_取消_Converter.cs" />
+    <Compile Include="Converters\需求單狀態_棧板_取消出庫_Converter.cs" />
+    <Compile Include="Converters\出庫單狀態_棧板_取消出庫_Converter.cs" />
     <Compile Include="Converters\出庫單狀態_棧板_取消派送_Converter.cs" />
+    <Compile Include="Converters\需求單狀態_物料_出帳_Converter.cs" />
+    <Compile Include="Converters\需求單狀態_物料_取消_Converter.cs" />
+    <Compile Include="Converters\建立入庫單_Material預設儲位位置_Converter.cs" />
+    <Compile Include="Converters\建立入庫單_Pallet位置_Converter.cs" />
     <Compile Include="Converters\建立入庫單_棧板_位置_TxtBoxReadonly_Converter.cs" />
     <Compile Include="Converters\建立入庫單_棧板_刪除_Converter.cs" />
     <Compile Include="Converters\ValueConverter.cs" />
@@ -278,7 +357,7 @@
     <Compile Include="Converters\出庫單狀態_單號_派送_Converter.cs" />
     <Compile Include="Converters\出庫單狀態_單號_結帳_Converter.cs" />
     <Compile Include="Converters\建立入庫單_棧板_增加_Converter.cs" />
-    <Compile Include="Converters\建立入庫單_棧板_派送人員_Readonly_Converter.cs" />
+    <Compile Include="Converters\建立入庫單_棧板_派送人員_Enable_Converter.cs" />
     <Compile Include="Converters\建立入庫單_物料_修改_Converter.cs" />
     <Compile Include="Converters\建立入庫單_物料_刪除_Converter.cs" />
     <Compile Include="Converters\建立出庫單A_刪除綁定_Converter.cs" />
@@ -287,13 +366,22 @@
     <Compile Include="Converters\建立入庫單_棧板_位置_BtnEnabled_Converter.cs" />
     <Compile Include="Converters\建立入庫單_棧板_數量_Readonly_Converter.cs" />
     <Compile Include="Converters\建立入庫單_棧板_數量_Foreground_Converter.cs" />
-    <Compile Include="Converters\建立出庫單_棧板_派送人員_Readonly_Converter.cs" />
+    <Compile Include="Converters\建立出庫單_棧板_派送人員_Enable_Converter.cs" />
     <Compile Include="Converters\挪位單狀態_單號_入帳_Converter.cs" />
     <Compile Include="Converters\挪位單狀態_單號_取消_Converter.cs" />
     <Compile Include="Converters\挪位單狀態_單號_派送_Converter.cs" />
     <Compile Include="Converters\挪位單狀態_單號_結帳_Converter.cs" />
     <Compile Include="Converters\挪位單狀態_變更後位置_BtnEnabled_Converter.cs" />
     <Compile Include="Converters\挪位單狀態_變更後位置_TxtBoxReadonly_Converter.cs" />
+    <Compile Include="Converters\支援PagingDataGrid_Visibility_Converter.cs" />
+    <Compile Include="Converters\支援PDA_Visibility_Converter.cs" />
+    <Compile Include="Converters\支援供應商_Visibility_Converter.cs" />
+    <Compile Include="Converters\支援印表機列印標籤_Visibility_Converter.cs" />
+    <Compile Include="Converters\支援客戶_Visibility_Converter.cs" />
+    <Compile Include="Converters\支援後退式_Visibility_Converter.cs" />
+    <Compile Include="Converters\支援製令單_Visibility_Converter.cs" />
+    <Compile Include="Converters\查詢儲位總表_CellFontWeight_Converter.cs" />
+    <Compile Include="Converters\查詢儲位總表_CellForeColor_Converter.cs" />
     <Compile Include="Converters\設定_物料管理_新增物料_Pimary標註_Converter.cs" />
     <Compile Include="CopyContentEx\MyCopyCommand.cs" />
     <Compile Include="CopyContentEx\WpfApplication65.xaml.cs">
@@ -305,6 +393,9 @@
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="C_Child.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Daily檢查合約效期_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Document.cs">
@@ -319,15 +410,60 @@
     <Compile Include="EmployeeHistory.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
-    <Compile Include="employee_child.cs">
-      <DependentUpon>Model1.tt</DependentUpon>
-    </Compile>
     <Compile Include="FilterModel\Extensions.cs" />
     <Compile Include="FilterModel\FilterViewModelCustomerName.cs" />
     <Compile Include="FilterModel\FilterViewModelTest.cs" />
     <Compile Include="FilterModel\FilterViewModelVendorName.cs" />
     <Compile Include="FilterModel\FilterViewModelVendorNo.cs" />
     <Compile Include="FilterModel\MyComboBox.cs" />
+    <Compile Include="GetAllMembers_Result.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HisBillingList.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HisBillingListDetailsRentByContractDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HisBillingListDetails_Mis.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HisBillingListDetails_PalletRent.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HisBillingListDetails_Rent.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HisMiscellaneousListOrder.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HisPalletRentalOutStatistic.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HisStockInListChgLog.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HisStockInListHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HisStockInListMaterialHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HisStockInListPalletHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HisStockOutListHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HisStockOutListMaterialHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HisStockOutListPalletHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HisStorageStatistic.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="InventoryList.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -337,17 +473,17 @@
     <Compile Include="Loc.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="LocationOccupyLog.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="LocationTableLock.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
-    <Compile Include="LogMessage.cs">
+    <Compile Include="LocDetailView.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="MainLoginWindow.xaml.cs">
       <DependentUpon>MainLoginWindow.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="MappingListCombination.cs">
-      <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Material.cs">
       <DependentUpon>Model1.tt</DependentUpon>
@@ -355,7 +491,34 @@
     <Compile Include="MaterialChangeLog.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="MaterialDetailView.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MaterialHist.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="MaterialInfo.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MaterialsTransfer.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MaterialsTransferDetail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MaterialsTransferDetailsView.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MiscellaneousItemName.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MiscellaneousListContract.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MiscellaneousListDetailsContract.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MiscellaneousListOrder.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="Model1.Context.cs">
@@ -382,15 +545,20 @@
     <Compile Include="Model1\Model1_Type_MaterialInfo.cs" />
     <Compile Include="Model1\Model1_Type_StockInListMaterial.cs" />
     <Compile Include="Model1\Model1_Type_StockInListPallet.cs" />
+    <Compile Include="Model1\Model1_Type_StockOutRequestListMaterial.cs" />
+    <Compile Include="Model1\Model1_Type_StockOutRequestList.cs" />
     <Compile Include="Model1\Model1_Type_StockOutList.cs" />
     <Compile Include="Model1\Model1_Type_StockOutListMaterial.cs" />
     <Compile Include="Model1\Model1_Type_StockOutListPallet.cs" />
+    <Compile Include="Model1\Model1_Type_StockOutRequestListPallet.cs" />
     <Compile Include="Model\AllowableCharactersTextBoxBehavior.cs" />
     <Compile Include="Model\CloseButtonCommand.cs" />
     <Compile Include="Model\DataGridBehavior.cs" />
     <Compile Include="Model\DBHelper.cs" />
+    <Compile Include="Model\DBType.cs" />
     <Compile Include="Model\EventCommandAction.cs" />
     <Compile Include="Model\ExcelHelpers.cs" />
+    <Compile Include="Model\GlobalVariables.cs" />
     <Compile Include="Model\HelpFul_Enum.cs" />
     <Compile Include="Model\LogWriter.cs" />
     <Compile Include="Model1\Model1_Func.cs" />
@@ -403,12 +571,39 @@
     <Compile Include="CustomSaveLoadLayoutHelper.cs" />
     <Compile Include="Model\Define_Enum.cs" />
     <Compile Include="Model\PasswordBoxAssistant.cs" />
+    <Compile Include="Model\ProcExcel.cs" />
     <Compile Include="Model\QRCoder.cs" />
     <Compile Include="Model\SQLDB\EF.cs" />
     <Compile Include="Model\SQLDB\SQLDB_Basic.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_Billing.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_BillingGroup.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_Contract.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_ContractGoodsTransfers.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_Document.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_Extra.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_Farmer.cs" />
     <Compile Include="Model\SQLDB\SQLDB_Files.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_Loc.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_Material.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_MaterialInfo.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_MaterialLocView.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_MaterialsTransfers.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_Miscellaneous.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_PalletQuantity.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_PalletRentalOutLog.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_PalletRentalOutStatistics.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_PalletRentContract.cs" />
     <Compile Include="Model\SQLDB\SQLDB_Rollback.cs" />
     <Compile Include="Model\SQLDB\SQLDB_StockFunction.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_StockInList.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_StockInListHistory.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_StockOutList.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_StockOutListChgLog.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_StockOutListHistory.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_StorageStatistics.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_StorageTransactionLog.cs" />
+    <Compile Include="Model\SQLDB\SQLDB_Unit.cs" />
+    <Compile Include="Model\SystemFeature.cs" />
     <Compile Include="Model\TextBoxHelper.cs" />
     <Compile Include="Model\TextBoxHelper2.cs" />
     <Compile Include="Model\ToolAssembly.cs" />
@@ -416,9 +611,18 @@
     <Compile Include="Model\Tools.cs" />
     <Compile Include="Model\ToolsShared.cs" />
     <Compile Include="Model1\Model1_Type_StockInList.cs" />
+    <Compile Include="Model\出貨單格式.cs" />
+    <Compile Include="PagingDatagridEx\Command.cs" />
+    <Compile Include="PagingDatagridEx\PagingViewModel.cs" />
     <Compile Include="PagingDatagrid\Command.cs" />
     <Compile Include="PagingDatagrid\PagingViewModel.cs" />
     <Compile Include="PalletQuantity.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PalletRentalOutLog.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PalletRentalOutStatistic.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="PalletRentContract.cs">
@@ -429,9 +633,6 @@
     <Compile Include="PBModel\RelayCommand.cs" />
     <Compile Include="PBModel\ViewModelBase.cs" />
     <Compile Include="SerialNo.cs">
-      <DependentUpon>Model1.tt</DependentUpon>
-    </Compile>
-    <Compile Include="SeriesName.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="StockInList.cs">
@@ -476,7 +677,28 @@
     <Compile Include="StockOutListPalletHistory.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
-    <Compile Include="SystemStatu.cs">
+    <Compile Include="StockOutRequestList.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockOutRequestListHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockOutRequestListMaterial.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockOutRequestListMaterialHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockOutRequestListPallet.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StockOutRequestListPalletHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StorageStatistic.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="StorageTransactionLog.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="TableLock.cs">
@@ -487,21 +709,6 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>TaiJinnDataSet.xsd</DependentUpon>
     </Compile>
-    <Compile Include="Tool.cs">
-      <DependentUpon>Model1.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ToolsHistory.cs">
-      <DependentUpon>Model1.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TrxInList.cs">
-      <DependentUpon>Model1.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TrxM2P.cs">
-      <DependentUpon>Model1.tt</DependentUpon>
-    </Compile>
-    <Compile Include="TrxP2M.cs">
-      <DependentUpon>Model1.tt</DependentUpon>
-    </Compile>
     <Compile Include="Unit.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -509,41 +716,125 @@
     <Compile Include="UserCnontrolVM\VM_00建立出庫單B.cs" />
     <Compile Include="UserCnontrolVM\VM_00建立出庫單B_出庫單欄位.cs" />
     <Compile Include="UserCnontrolVM\VM_00建立出庫單B_挑選物料.cs" />
-    <Compile Include="UserControls\UC_00挪位單狀態.xaml.cs">
-      <DependentUpon>UC_00挪位單狀態.xaml</DependentUpon>
+    <Compile Include="UserControls\General\WinBackgroundProgress.xaml.cs">
+      <DependentUpon>WinBackgroundProgress.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\General\Win背景執行進度表.xaml.cs">
+      <DependentUpon>Win背景執行進度表.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_00出庫單狀態_單號列表.xaml.cs">
+      <DependentUpon>UC_00出庫單狀態_單號列表.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\客戶專區\結帳作業\W結帳單項目勾選.xaml.cs">
+      <DependentUpon>W結帳單項目勾選.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\建立挪位單\U挪位單狀態.xaml.cs">
+      <DependentUpon>U挪位單狀態.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\UC_00出庫單歷史資料.xaml.cs">
       <DependentUpon>UC_00出庫單歷史資料.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\UC_00挪位單歷史資料.xaml.cs">
-      <DependentUpon>UC_00挪位單歷史資料.xaml</DependentUpon>
+    <Compile Include="UserControls\倉儲作業\建立挪位單\U挪位單歷史資料.xaml.cs">
+      <DependentUpon>U挪位單歷史資料.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\UC_01設定_人員管理.xaml.cs">
+    <Compile Include="UserControls\基本資料設定\UC_01設定_人員管理.xaml.cs">
       <DependentUpon>UC_01設定_人員管理.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\UC_01設定_人員管理_新增員工.xaml.cs">
+    <Compile Include="UserControls\基本資料設定\UC_01設定_人員管理_新增員工.xaml.cs">
       <DependentUpon>UC_01設定_人員管理_新增員工.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\UC_00挪位單作業.xaml.cs">
-      <DependentUpon>UC_00挪位單作業.xaml</DependentUpon>
+    <Compile Include="UserControls\倉儲作業\建立挪位單\U挪位單作業.xaml.cs">
+      <DependentUpon>U挪位單作業.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\UC_02查詢_儲位總表.xaml.cs">
-      <DependentUpon>UC_02查詢_儲位總表.xaml</DependentUpon>
+    <Compile Include="UserControls\基本資料設定\UC_01設定_系統參數設定.xaml.cs">
+      <DependentUpon>UC_01設定_系統參數設定.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\查詢作業\U查即期物料列表.xaml.cs">
+      <DependentUpon>U查即期物料列表.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\查詢作業\U查顯示儲位總表.xaml.cs">
+      <DependentUpon>U查顯示儲位總表.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\查詢作業\U查顯示儲位總表_儲位細項.xaml.cs">
+      <DependentUpon>U查顯示儲位總表_儲位細項.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\UC_03選擇_儲位_後退式料架.xaml.cs">
+      <DependentUpon>UC_03選擇_儲位_後退式料架.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\人員群組管理\UC_01設定_人員群組管理.xaml.cs">
       <DependentUpon>UC_01設定_人員群組管理.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\UC_02查詢_庫存.xaml.cs">
-      <DependentUpon>UC_02查詢_庫存.xaml</DependentUpon>
+    <Compile Include="UserControls\查詢作業\U查庫存.xaml.cs">
+      <DependentUpon>U查庫存.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\UC_04進出庫總表.xaml.cs">
-      <DependentUpon>UC_04進出庫總表.xaml</DependentUpon>
+    <Compile Include="UserControls\查詢作業\U查進出庫總表.xaml.cs">
+      <DependentUpon>U查進出庫總表.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\人員群組管理\FooViewModel.cs" />
     <Compile Include="UserControls\人員群組管理\VirtualToggleButton.cs" />
     <Compile Include="UserControls\人員群組管理\WN_01_設定_人員群組管理_新增.xaml.cs">
       <DependentUpon>WN_01_設定_人員群組管理_新增.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\客戶專區\供應商管理\WN_01設定_供應商管理_導入檔案.xaml.cs">
+      <DependentUpon>WN_01設定_供應商管理_導入檔案.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\修改作業\UC_倉儲作業_修改庫存.xaml.cs">
+      <DependentUpon>UC_倉儲作業_修改庫存.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\修改作業\Win輸入更改說明.xaml.cs">
+      <DependentUpon>Win輸入更改說明.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\修改作業\Win輸入更改備註.xaml.cs">
+      <DependentUpon>Win輸入更改備註.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\統計資料\UC_倉租統計_合約庫存.xaml.cs">
+      <DependentUpon>UC_倉租統計_合約庫存.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\統計資料\UC_倉租統計_庫位使用率.xaml.cs">
+      <DependentUpon>UC_倉租統計_庫位使用率.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\統計資料\UC_倉租統計_棧板出入庫統計.xaml.cs">
+      <DependentUpon>UC_倉租統計_棧板出入庫統計.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\統計資料\UC_倉租統計_歷史庫存.xaml.cs">
+      <DependentUpon>UC_倉租統計_歷史庫存.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\統計資料\UC_倉租統計_貨品庫存.xaml.cs">
+      <DependentUpon>UC_倉租統計_貨品庫存.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\借貨銷帳\PalletDataConverter.cs" />
+    <Compile Include="UserControls\倉儲作業\借貨銷帳\UC_01需求單狀態SplitMaterial.xaml.cs">
+      <DependentUpon>UC_01需求單狀態SplitMaterial.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\借貨銷帳\UC_01建立需求單_挑選庫存.xaml.cs">
+      <DependentUpon>UC_01建立需求單_挑選庫存.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\借貨銷帳\UC_01建立需求單_選擇物料.xaml.cs">
+      <DependentUpon>UC_01建立需求單_選擇物料.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\借貨銷帳\UC_01建立需求單_欄位需求單.xaml.cs">
+      <DependentUpon>UC_01建立需求單_欄位需求單.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\借貨銷帳\UC_01建立需求單_欄位棧板.xaml.cs">
+      <DependentUpon>UC_01建立需求單_欄位棧板.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\借貨銷帳\UC_01建立需求單_欄位物料.xaml.cs">
+      <DependentUpon>UC_01建立需求單_欄位物料.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\借貨銷帳\UC_01需求單歷史資料.xaml.cs">
+      <DependentUpon>UC_01需求單歷史資料.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\借貨銷帳\UC_01需求單狀態SplitMain.xaml.cs">
+      <DependentUpon>UC_01需求單狀態SplitMain.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\借貨銷帳\UC_01建立需求單.xaml.cs">
+      <DependentUpon>UC_01建立需求單.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\借貨銷帳\UC_01查詢_庫存需求.xaml.cs">
+      <DependentUpon>UC_01查詢_庫存需求.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\借貨銷帳\次序號Converter.cs" />
+    <Compile Include="UserControls\倉儲作業\借貨銷帳\物料to已出庫數量Converter.cs" />
     <Compile Include="UserControls\儲位管理\MyPagedCollectionView.cs" />
     <Compile Include="UserControls\儲位管理\MyPagedCollectionView2.cs" />
     <Compile Include="UserControls\儲位管理\UC_01設定_儲位管理_New.xaml.cs">
@@ -552,69 +843,150 @@
     <Compile Include="UserControls\儲位管理\WN_01設定_儲位管理_導入檔案.xaml.cs">
       <DependentUpon>WN_01設定_儲位管理_導入檔案.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\入庫單狀態\SplitVersion\UC_00入庫單狀態SplitMain.xaml.cs">
+    <Compile Include="UserControls\儲位管理\後退式料架\UC_02設定_後退式料架_新增儲位.xaml.cs">
+      <DependentUpon>UC_02設定_後退式料架_新增儲位.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\儲位管理\後退式料架\UC_02設定_後退式料架儲位管理.xaml.cs">
+      <DependentUpon>UC_02設定_後退式料架儲位管理.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\儲位管理\後退式料架\WN_02設定_後退式料架_導入檔案.xaml.cs">
+      <DependentUpon>WN_02設定_後退式料架_導入檔案.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\入庫單狀態\SplitVersion\UC_00入庫單狀態SplitMain.xaml.cs">
       <DependentUpon>UC_00入庫單狀態SplitMain.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\入庫單狀態\SplitVersion\UC_00入庫單狀態SplitMaterial.xaml.cs">
+    <Compile Include="UserControls\倉儲作業\入庫單狀態\SplitVersion\UC_00入庫單狀態SplitMaterial.xaml.cs">
       <DependentUpon>UC_00入庫單狀態SplitMaterial.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\入庫單狀態\TreeViewItem.cs" />
-    <Compile Include="UserControls\入庫單狀態\WN_00入庫單狀態_列印標籤.xaml.cs">
+    <Compile Include="UserControls\倉儲作業\入庫單狀態\TreeViewItem.cs" />
+    <Compile Include="UserControls\倉儲作業\入庫單狀態\WN_00入庫單狀態_列印標籤.xaml.cs">
       <DependentUpon>WN_00入庫單狀態_列印標籤.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\入庫單狀態\WN_00入庫單狀態_勾選輸入製令單.xaml.cs">
+    <Compile Include="UserControls\倉儲作業\入庫單狀態\WN_00入庫單狀態_勾選輸入製令單.xaml.cs">
       <DependentUpon>WN_00入庫單狀態_勾選輸入製令單.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\出庫單狀態\SplitVersion\UC_00出庫單狀態SplitMain.xaml.cs">
+    <Compile Include="UserControls\倉儲作業\出庫單狀態\SplitVersion\UC_00出庫單狀態SplitMain.xaml.cs">
       <DependentUpon>UC_00出庫單狀態SplitMain.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\出庫單狀態\SplitVersion\UC_00出庫單狀態SplitMaterial.xaml.cs">
+    <Compile Include="UserControls\倉儲作業\出庫單狀態\SplitVersion\UC_00出庫單狀態SplitMaterial.xaml.cs">
       <DependentUpon>UC_00出庫單狀態SplitMaterial.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\新建出庫單\UC_00建立出庫單A2.xaml.cs">
+    <Compile Include="UserControls\客戶專區\合約作業\倉租合約到期移轉\U合約移轉管理.xaml.cs">
+      <DependentUpon>U合約移轉管理.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\客戶專區\合約作業\倉租合約\U合約管理.xaml.cs">
+      <DependentUpon>U合約管理.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\報表作業\U庫存明細.xaml.cs">
+      <DependentUpon>U庫存明細.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\客戶專區\合約作業\庫存物料移轉\U庫存移轉新增.xaml.cs">
+      <DependentUpon>U庫存移轉新增.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\客戶專區\合約作業\庫存物料移轉\U庫存移轉管理.xaml.cs">
+      <DependentUpon>U庫存移轉管理.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\報表作業\U日出入明細.xaml.cs">
+      <DependentUpon>U日出入明細.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\客戶專區\合約作業\棧板合約\U棧板合約管理.xaml.cs">
+      <DependentUpon>U棧板合約管理.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\客戶專區\合約作業\雜項單合約\U雜項單合約管理.xaml.cs">
+      <DependentUpon>U雜項單合約管理.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\客戶專區\雜項單\U雜項單明細.xaml.cs">
+      <DependentUpon>U雜項單明細.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\客戶專區\合約作業\倉租合約\W合約明細編輯.xaml.cs">
+      <DependentUpon>W合約明細編輯.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\客戶專區\合約作業\倉租合約到期移轉\U合約移轉新增.xaml.cs">
+      <DependentUpon>U合約移轉新增.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\客戶專區\合約作業\倉租合約到期移轉\W合約移轉設定新約.xaml.cs">
+      <DependentUpon>W合約移轉設定新約.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\客戶專區\合約作業\倉租合約\W合約編輯.xaml.cs">
+      <DependentUpon>W合約編輯.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\客戶專區\合約作業\倉租合約\W合約貨品編輯.xaml.cs">
+      <DependentUpon>W合約貨品編輯.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\客戶專區\合約作業\庫存物料移轉\W庫存移轉設定新客戶.xaml.cs">
+      <DependentUpon>W庫存移轉設定新客戶.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\客戶專區\合約作業\棧板合約\W棧板合約新增.xaml.cs">
+      <DependentUpon>W棧板合約新增.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\客戶專區\結帳作業\W結帳單建立.xaml.cs">
+      <DependentUpon>W結帳單建立.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\客戶專區\結帳作業\U結帳單管理.xaml.cs">
+      <DependentUpon>U結帳單管理.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\客戶專區\合約作業\雜項單合約\U雜項名稱建構.xaml.cs">
+      <DependentUpon>U雜項名稱建構.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\客戶專區\合約作業\雜項單合約\W雜項名稱建構_填資訊.xaml.cs">
+      <DependentUpon>W雜項名稱建構_填資訊.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\客戶專區\合約作業\雜項單合約\W雜項單合約建立.xaml.cs">
+      <DependentUpon>W雜項單合約建立.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\客戶專區\合約作業\雜項單合約\W雜項單合約建立_細項.xaml.cs">
+      <DependentUpon>W雜項單合約建立_細項.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\客戶專區\客戶管理\WN_01設定_客戶管理_導入檔案.xaml.cs">
+      <DependentUpon>WN_01設定_客戶管理_導入檔案.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\建立入庫單\WN_00建立入庫單_物料_選擇預設批號.xaml.cs">
+      <DependentUpon>WN_00建立入庫單_物料_選擇預設批號.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\建立出庫單\UC_00建立出庫單A2.xaml.cs">
       <DependentUpon>UC_00建立出庫單A2.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\新建出庫單\UC_00建立出庫單A_選擇物料.xaml.cs">
+    <Compile Include="UserControls\倉儲作業\建立出庫單\UC_00建立出庫單A_選擇物料.xaml.cs">
       <DependentUpon>UC_00建立出庫單A_選擇物料.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\新建出庫單\建立出庫單ViewModel.cs" />
-    <Compile Include="UserControls\新建出庫單\物料to已出庫數量Converter.cs" />
-    <Compile Include="UserControls\新建出庫單\PalletDataConverter.cs" />
-    <Compile Include="UserControls\新建出庫單\UC_00建立出庫單A_挑選庫存.xaml.cs">
+    <Compile Include="UserControls\倉儲作業\建立出庫單\建立出庫單ViewModel.cs" />
+    <Compile Include="UserControls\倉儲作業\建立出庫單\物料to已出庫數量Converter.cs" />
+    <Compile Include="UserControls\倉儲作業\建立出庫單\PalletDataConverter.cs" />
+    <Compile Include="UserControls\倉儲作業\建立出庫單\UC_00建立出庫單A_挑選庫存.xaml.cs">
       <DependentUpon>UC_00建立出庫單A_挑選庫存.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\新建出庫單\UC_00建立出庫單A_欄位棧板.xaml.cs">
+    <Compile Include="UserControls\倉儲作業\建立出庫單\UC_00建立出庫單A_欄位棧板.xaml.cs">
       <DependentUpon>UC_00建立出庫單A_欄位棧板.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\新建出庫單\UC_00建立出庫單A_欄位物料.xaml.cs">
+    <Compile Include="UserControls\倉儲作業\建立出庫單\UC_00建立出庫單A_欄位物料.xaml.cs">
       <DependentUpon>UC_00建立出庫單A_欄位物料.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\UC_00出庫單狀態.xaml.cs">
-      <DependentUpon>UC_00出庫單狀態.xaml</DependentUpon>
+    <Compile Include="UserControls\UC_00出庫單狀態.ChangeToSplit.xaml.cs">
+      <DependentUpon>UC_00出庫單狀態.ChangeToSplit.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\UC_00入庫單歷史資料.xaml.cs">
       <DependentUpon>UC_00入庫單歷史資料.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\UC_00入庫單狀態.xaml.cs">
-      <DependentUpon>UC_00入庫單狀態.xaml</DependentUpon>
+    <Compile Include="UserControls\UC_00入庫單狀態.ChangeToSplit.xaml.cs">
+      <DependentUpon>UC_00入庫單狀態.ChangeToSplit.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\UC_00出庫單狀態_棧板清單.xaml.cs">
       <DependentUpon>UC_00出庫單狀態_棧板清單.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\建立入庫單\UC_00建立入庫單.xaml.cs">
+    <Compile Include="UserControls\倉儲作業\建立入庫單\UC_00建立入庫單.xaml.cs">
       <DependentUpon>UC_00建立入庫單.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\建立入庫單\UC_00建立入庫單_RoutedEvent.cs" />
-    <Compile Include="UserControls\建立入庫單\UC_00建立入庫單_物料.xaml.cs">
+    <Compile Include="UserControls\倉儲作業\建立入庫單\UC_00建立入庫單_RoutedEvent.cs" />
+    <Compile Include="UserControls\倉儲作業\建立入庫單\UC_00建立入庫單_物料.xaml.cs">
       <DependentUpon>UC_00建立入庫單_物料.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\新建出庫單\UC_00建立出庫單A.xaml.cs">
+    <Compile Include="UserControls\倉儲作業\建立出庫單\UC_00建立出庫單A.xaml.cs">
       <DependentUpon>UC_00建立出庫單A.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\新建出庫單\UC_00建立出庫單A_挑選入庫單.xaml.cs">
+    <Compile Include="UserControls\倉儲作業\建立出庫單\UC_00建立出庫單A_挑選入庫單.xaml.cs">
       <DependentUpon>UC_00建立出庫單A_挑選入庫單.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\新建出庫單\UC_00建立出庫單A_欄位出庫單.xaml.cs">
+    <Compile Include="UserControls\倉儲作業\建立出庫單\UC_00建立出庫單A_欄位出庫單.xaml.cs">
       <DependentUpon>UC_00建立出庫單A_欄位出庫單.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\儲位管理\UC_01設定_儲位管理.xaml.cs">
@@ -623,45 +995,138 @@
     <Compile Include="UserControls\儲位管理\UC_01設定_儲位管理_新增儲位.xaml.cs">
       <DependentUpon>UC_01設定_儲位管理_新增儲位.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\UC_02查詢_儲位.xaml.cs">
-      <DependentUpon>UC_02查詢_儲位.xaml</DependentUpon>
+    <Compile Include="UserControls\查詢作業\U查儲位.xaml.cs">
+      <DependentUpon>U查儲位.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\UC_01設定_客戶管理.xaml.cs">
+    <Compile Include="UserControls\客戶專區\客戶管理\UC_01設定_客戶管理.xaml.cs">
       <DependentUpon>UC_01設定_客戶管理.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\UC_01設定_廠商管理.xaml.cs">
-      <DependentUpon>UC_01設定_廠商管理.xaml</DependentUpon>
+    <Compile Include="UserControls\客戶專區\供應商管理\UC_01設定_供應商管理.xaml.cs">
+      <DependentUpon>UC_01設定_供應商管理.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\UC_01設定_客戶管理_新增客戶.xaml.cs">
+    <Compile Include="UserControls\客戶專區\客戶管理\UC_01設定_客戶管理_新增客戶.xaml.cs">
       <DependentUpon>UC_01設定_客戶管理_新增客戶.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\UC_01設定_廠商管理_新增廠商.xaml.cs">
-      <DependentUpon>UC_01設定_廠商管理_新增廠商.xaml</DependentUpon>
+    <Compile Include="UserControls\客戶專區\供應商管理\UC_01設定_供應商管理_新增廠商.xaml.cs">
+      <DependentUpon>UC_01設定_供應商管理_新增廠商.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\UC_01設定_物料管理.xaml.cs">
+    <Compile Include="UserControls\倉儲作業\棧板作業\U棧板租單每日統計.xaml.cs">
+      <DependentUpon>U棧板租單每日統計.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\棧板作業\U棧板租單管理.xaml.cs">
+      <DependentUpon>U棧板租單管理.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\棧板作業\W棧板新增租單.xaml.cs">
+      <DependentUpon>W棧板新增租單.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\物料管理\UC_01物料建構更改紀錄.xaml.cs">
+      <DependentUpon>UC_01物料建構更改紀錄.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\物料管理\UC_01物料棧板設定.xaml.cs">
+      <DependentUpon>UC_01物料棧板設定.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\物料管理\UC_01設定_物料管理.xaml.cs">
       <DependentUpon>UC_01設定_物料管理.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\UC_01設定_物料管理_新增物料.xaml.cs">
+    <Compile Include="UserControls\物料管理\UC_01設定_物料管理_新增物料.xaml.cs">
       <DependentUpon>UC_01設定_物料管理_新增物料.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\UC_01設定_資料庫設定.xaml.cs">
+    <Compile Include="UserControls\基本資料設定\UC_01設定_資料庫設定.xaml.cs">
       <DependentUpon>UC_01設定_資料庫設定.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\UC_03選擇_儲位.xaml.cs">
       <DependentUpon>UC_03選擇_儲位.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\UC_99_ComboTest2.xaml.cs">
-      <DependentUpon>UC_99_ComboTest2.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\新建出庫單\UC_00建立出庫單C.xaml.cs">
+    <Compile Include="UserControls\倉儲作業\建立出庫單\UC_00建立出庫單C.xaml.cs">
       <DependentUpon>UC_00建立出庫單C.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\新建出庫單\次序號Converter.cs" />
+    <Compile Include="UserControls\倉儲作業\建立出庫單\次序號Converter.cs" />
+    <Compile Include="UserControls\物料管理\Win_01物料堆疊設定_修改.xaml.cs">
+      <DependentUpon>Win_01物料堆疊設定_修改.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\物料管理\WN_01設定_物料管理_導入檔案.xaml.cs">
+      <DependentUpon>WN_01設定_物料管理_導入檔案.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\移位作業\U儲位變更.xaml.cs">
+      <DependentUpon>U儲位變更.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\移位作業\U儲位變更歷史資料.xaml.cs">
+      <DependentUpon>U儲位變更歷史資料.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\移位作業\W儲位變更_輸入說明.xaml.cs">
+      <DependentUpon>W儲位變更_輸入說明.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\轉入庫作業\U入庫單建立.xaml.cs">
+      <DependentUpon>U入庫單建立.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\轉入庫作業\U入庫單歷史.xaml.cs">
+      <DependentUpon>U入庫單歷史.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\轉入庫作業\U入庫單管理.xaml.cs">
+      <DependentUpon>U入庫單管理.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\修改作業\Win輸入數量.xaml.cs">
+      <DependentUpon>Win輸入數量.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\轉入庫作業\W入庫單選擇多儲位.xaml.cs">
+      <DependentUpon>W入庫單選擇多儲位.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\轉入庫作業\W入庫單新增表頭.xaml.cs">
+      <DependentUpon>W入庫單新增表頭.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\轉入庫作業\W入庫單新增多物料.xaml.cs">
+      <DependentUpon>W入庫單新增多物料.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\轉入庫作業\W入庫單新增棧板.xaml.cs">
+      <DependentUpon>W入庫單新增棧板.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\轉入庫作業\W入庫單新增物料.xaml.cs">
+      <DependentUpon>W入庫單新增物料.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\轉出庫作業\U出庫單建立.xaml.cs">
+      <DependentUpon>U出庫單建立.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\轉出庫作業\W出庫單新增.xaml.cs">
+      <DependentUpon>W出庫單新增.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\轉出庫作業\W出庫單新增多物料.xaml.cs">
+      <DependentUpon>W出庫單新增多物料.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\轉出庫作業\W出庫單新增物料.xaml.cs">
+      <DependentUpon>W出庫單新增物料.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\轉出庫作業\W出庫單選擇出庫物料.xaml.cs">
+      <DependentUpon>W出庫單選擇出庫物料.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\雜項單管理\U雜項單管理.xaml.cs">
+      <DependentUpon>U雜項單管理.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\倉儲作業\雜項單管理\W雜項單建立.xaml.cs">
+      <DependentUpon>W雜項單建立.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControlTools\UC_ProgressBar.xaml.cs">
       <DependentUpon>UC_ProgressBar.xaml</DependentUpon>
     </Compile>
     <Compile Include="ValidateRule\建立入庫單_物料_板數_VR.cs" />
     <Compile Include="Vendor.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Version.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ViewForBillingListDetails_Rent.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ViewForStockInListMaterial.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ViewForStockInListMaterialHistory.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ViewForStockOutListMaterial.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ViewForStockOutListMaterialHistory.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="ViewModel\PaneViewModel_WPF.cs" />
@@ -719,6 +1184,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Styles\Button.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Styles\CoreResourceDictionary.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -731,7 +1200,27 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\UC_00挪位單狀態.xaml">
+    <Page Include="Styles\WarehouseSharedStyles.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\General\WinBackgroundProgress.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\General\Win背景執行進度表.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\UC_00出庫單狀態_單號列表.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\客戶專區\結帳作業\W結帳單項目勾選.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\建立挪位單\U挪位單狀態.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -739,41 +1228,133 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\UC_00挪位單歷史資料.xaml">
+    <Page Include="UserControls\倉儲作業\建立挪位單\U挪位單歷史資料.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\UC_01設定_人員管理.xaml">
+    <Page Include="UserControls\基本資料設定\UC_01設定_人員管理.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\UC_01設定_人員管理_新增員工.xaml">
+    <Page Include="UserControls\基本資料設定\UC_01設定_人員管理_新增員工.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\UC_00挪位單作業.xaml">
+    <Page Include="UserControls\倉儲作業\建立挪位單\U挪位單作業.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\UC_02查詢_儲位總表.xaml">
+    <Page Include="UserControls\基本資料設定\UC_01設定_系統參數設定.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\查詢作業\U查即期物料列表.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\查詢作業\U查顯示儲位總表.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\查詢作業\U查顯示儲位總表_儲位細項.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\UC_03選擇_儲位_後退式料架.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\人員群組管理\UC_01設定_人員群組管理.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\UC_02查詢_庫存.xaml">
+    <Page Include="UserControls\查詢作業\U查庫存.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\UC_04進出庫總表.xaml">
+    <Page Include="UserControls\查詢作業\U查進出庫總表.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="UserControls\人員群組管理\WN_01_設定_人員群組管理_新增.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\客戶專區\供應商管理\WN_01設定_供應商管理_導入檔案.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\修改作業\UC_倉儲作業_修改庫存.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\修改作業\Win輸入更改說明.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\修改作業\Win輸入更改備註.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\統計資料\UC_倉租統計_合約庫存.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\統計資料\UC_倉租統計_庫位使用率.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\統計資料\UC_倉租統計_棧板出入庫統計.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\統計資料\UC_倉租統計_歷史庫存.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\統計資料\UC_倉租統計_貨品庫存.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\借貨銷帳\UC_01需求單狀態SplitMaterial.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\倉儲作業\借貨銷帳\UC_01建立需求單_挑選庫存.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\倉儲作業\借貨銷帳\UC_01建立需求單_選擇物料.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\倉儲作業\借貨銷帳\UC_01建立需求單_欄位需求單.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\倉儲作業\借貨銷帳\UC_01建立需求單_欄位棧板.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\倉儲作業\借貨銷帳\UC_01建立需求單_欄位物料.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\倉儲作業\借貨銷帳\UC_01需求單歷史資料.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\倉儲作業\借貨銷帳\UC_01需求單狀態SplitMain.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\借貨銷帳\UC_01建立需求單.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\借貨銷帳\UC_01查詢_庫存需求.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\儲位管理\UC_01設定_儲位管理_New.xaml">
       <SubType>Designer</SubType>
@@ -783,47 +1364,155 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\入庫單狀態\SplitVersion\UC_00入庫單狀態SplitMain.xaml">
+    <Page Include="UserControls\儲位管理\後退式料架\UC_02設定_後退式料架_新增儲位.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\儲位管理\後退式料架\UC_02設定_後退式料架儲位管理.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\儲位管理\後退式料架\WN_02設定_後退式料架_導入檔案.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\倉儲作業\入庫單狀態\SplitVersion\UC_00入庫單狀態SplitMain.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\入庫單狀態\SplitVersion\UC_00入庫單狀態SplitMaterial.xaml">
+    <Page Include="UserControls\倉儲作業\入庫單狀態\SplitVersion\UC_00入庫單狀態SplitMaterial.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\入庫單狀態\WN_00入庫單狀態_列印標籤.xaml">
+    <Page Include="UserControls\倉儲作業\入庫單狀態\WN_00入庫單狀態_列印標籤.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\入庫單狀態\WN_00入庫單狀態_勾選輸入製令單.xaml">
+    <Page Include="UserControls\倉儲作業\入庫單狀態\WN_00入庫單狀態_勾選輸入製令單.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\出庫單狀態\SplitVersion\UC_00出庫單狀態SplitMain.xaml">
+    <Page Include="UserControls\倉儲作業\出庫單狀態\SplitVersion\UC_00出庫單狀態SplitMain.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\出庫單狀態\SplitVersion\UC_00出庫單狀態SplitMaterial.xaml">
+    <Page Include="UserControls\倉儲作業\出庫單狀態\SplitVersion\UC_00出庫單狀態SplitMaterial.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\新建出庫單\UC_00建立出庫單A2.xaml">
+    <Page Include="UserControls\客戶專區\合約作業\倉租合約到期移轉\U合約移轉管理.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\新建出庫單\UC_00建立出庫單A_挑選庫存.xaml">
+    <Page Include="UserControls\客戶專區\合約作業\倉租合約\U合約管理.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\新建出庫單\UC_00建立出庫單A_欄位棧板.xaml">
+    <Page Include="UserControls\倉儲作業\報表作業\U庫存明細.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\新建出庫單\UC_00建立出庫單A_欄位物料.xaml">
+    <Page Include="UserControls\客戶專區\合約作業\庫存物料移轉\U庫存移轉新增.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\UC_00出庫單狀態.xaml">
+    <Page Include="UserControls\客戶專區\合約作業\庫存物料移轉\U庫存移轉管理.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\報表作業\U日出入明細.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\客戶專區\合約作業\棧板合約\U棧板合約管理.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\客戶專區\合約作業\雜項單合約\U雜項單合約管理.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\客戶專區\雜項單\U雜項單明細.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\客戶專區\合約作業\倉租合約\W合約明細編輯.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\客戶專區\合約作業\倉租合約到期移轉\U合約移轉新增.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\客戶專區\合約作業\倉租合約到期移轉\W合約移轉設定新約.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\客戶專區\合約作業\倉租合約\W合約編輯.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\客戶專區\合約作業\倉租合約\W合約貨品編輯.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\客戶專區\合約作業\庫存物料移轉\W庫存移轉設定新客戶.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\客戶專區\合約作業\棧板合約\W棧板合約新增.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\客戶專區\結帳作業\W結帳單建立.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\客戶專區\結帳作業\U結帳單管理.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\客戶專區\合約作業\雜項單合約\U雜項名稱建構.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\客戶專區\合約作業\雜項單合約\W雜項名稱建構_填資訊.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\客戶專區\合約作業\雜項單合約\W雜項單合約建立.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\客戶專區\合約作業\雜項單合約\W雜項單合約建立_細項.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\客戶專區\客戶管理\WN_01設定_客戶管理_導入檔案.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\倉儲作業\建立入庫單\WN_00建立入庫單_物料_選擇預設批號.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\建立出庫單\UC_00建立出庫單A2.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\建立出庫單\UC_00建立出庫單A_挑選庫存.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\建立出庫單\UC_00建立出庫單A_欄位棧板.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\建立出庫單\UC_00建立出庫單A_欄位物料.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\UC_00出庫單狀態.ChangeToSplit.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -831,7 +1520,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\UC_00入庫單狀態.xaml">
+    <Page Include="UserControls\UC_00入庫單狀態.ChangeToSplit.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -839,23 +1528,23 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\建立入庫單\UC_00建立入庫單.xaml">
+    <Page Include="UserControls\倉儲作業\建立入庫單\UC_00建立入庫單.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\建立入庫單\UC_00建立入庫單_物料.xaml">
+    <Page Include="UserControls\倉儲作業\建立入庫單\UC_00建立入庫單_物料.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\新建出庫單\UC_00建立出庫單A.xaml">
+    <Page Include="UserControls\倉儲作業\建立出庫單\UC_00建立出庫單A.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\新建出庫單\UC_00建立出庫單A_挑選入庫單.xaml">
+    <Page Include="UserControls\倉儲作業\建立出庫單\UC_00建立出庫單A_挑選入庫單.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\新建出庫單\UC_00建立出庫單A_欄位出庫單.xaml">
+    <Page Include="UserControls\倉儲作業\建立出庫單\UC_00建立出庫單A_欄位出庫單.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -867,35 +1556,55 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\UC_02查詢_儲位.xaml">
+    <Page Include="UserControls\查詢作業\U查儲位.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\UC_01設定_客戶管理.xaml">
+    <Page Include="UserControls\客戶專區\客戶管理\UC_01設定_客戶管理.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\UC_01設定_廠商管理.xaml">
+    <Page Include="UserControls\客戶專區\供應商管理\UC_01設定_供應商管理.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\UC_01設定_客戶管理_新增客戶.xaml">
+    <Page Include="UserControls\客戶專區\客戶管理\UC_01設定_客戶管理_新增客戶.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\UC_01設定_廠商管理_新增廠商.xaml">
+    <Page Include="UserControls\客戶專區\供應商管理\UC_01設定_供應商管理_新增廠商.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\UC_01設定_物料管理.xaml">
+    <Page Include="UserControls\倉儲作業\棧板作業\U棧板租單每日統計.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\UC_01設定_物料管理_新增物料.xaml">
+    <Page Include="UserControls\倉儲作業\棧板作業\U棧板租單管理.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\UC_01設定_資料庫設定.xaml">
+    <Page Include="UserControls\倉儲作業\棧板作業\W棧板新增租單.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\物料管理\UC_01物料建構更改紀錄.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\物料管理\UC_01物料棧板設定.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\物料管理\UC_01設定_物料管理.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\物料管理\UC_01設定_物料管理_新增物料.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\基本資料設定\UC_01設定_資料庫設定.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -903,15 +1612,95 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\UC_99_ComboTest2.xaml">
+    <Page Include="UserControls\倉儲作業\建立出庫單\UC_00建立出庫單A_選擇物料.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\新建出庫單\UC_00建立出庫單A_選擇物料.xaml">
+    <Page Include="UserControls\倉儲作業\建立出庫單\UC_00建立出庫單C.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\新建出庫單\UC_00建立出庫單C.xaml">
+    <Page Include="UserControls\物料管理\Win_01物料堆疊設定_修改.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\物料管理\WN_01設定_物料管理_導入檔案.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\倉儲作業\移位作業\U儲位變更.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\移位作業\U儲位變更歷史資料.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\移位作業\W儲位變更_輸入說明.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\轉入庫作業\U入庫單建立.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\轉入庫作業\U入庫單歷史.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\轉入庫作業\U入庫單管理.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\修改作業\Win輸入數量.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\轉入庫作業\W入庫單選擇多儲位.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\轉入庫作業\W入庫單新增表頭.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\轉入庫作業\W入庫單新增多物料.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\轉入庫作業\W入庫單新增棧板.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\轉入庫作業\W入庫單新增物料.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\轉出庫作業\U出庫單建立.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\轉出庫作業\W出庫單新增.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\轉出庫作業\W出庫單新增多物料.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\轉出庫作業\W出庫單新增物料.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\轉出庫作業\W出庫單選擇出庫物料.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\雜項單管理\U雜項單管理.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\倉儲作業\雜項單管理\W雜項單建立.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -1152,11 +1941,22 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Readme_Program.txt" />
     <Resource Include="Images\network\icons8-connected-52.png" />
     <Resource Include="Images\network\icons8-disconnected-48.png" />
     <Resource Include="Images\question\icons8-question-30.png" />
     <Resource Include="24.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\AIFilterComboBox\AIFilterComboBox.csproj">
+      <Project>{28bd0a1a-2870-4d10-8be5-d7907a53b3c5}</Project>
+      <Name>AIFilterComboBox</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FilterDataGrid\FilterDataGrid.csproj">
+      <Project>{1284f448-055d-49b6-9a1b-81e9bbf447c8}</Project>
+      <Name>FilterDataGrid</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
     <Content Include="Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>Model1.edmx</DependentUpon>
@@ -1168,12 +1968,7 @@
       <LastGenOutput>Model1.cs</LastGenOutput>
     </Content>
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\..\FilterDataGrid\FilterDataGrid.csproj">
-      <Project>{1284f448-055d-49b6-9a1b-81e9bbf447c8}</Project>
-      <Name>FilterDataGrid</Name>
-    </ProjectReference>
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="..\packages\MaterialDesignThemes.4.8.1-ci218\build\MaterialDesignThemes.targets" Condition="Exists('..\packages\MaterialDesignThemes.4.8.1-ci218\build\MaterialDesignThemes.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

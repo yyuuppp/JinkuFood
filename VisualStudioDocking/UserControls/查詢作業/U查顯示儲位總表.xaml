@@ -1,0 +1,370 @@
+﻿<UserControl x:Class="VisualStudioDocking.UserControls.U查顯示儲位總表"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:s="clr-namespace:System;assembly=mscorlib"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:VisualStudioDocking.UserControls"
+             xmlns:VisualStudioDocking="clr-namespace:VisualStudioDocking"
+             xmlns:converter="clr-namespace:VisualStudioDocking.Converters"
+             mc:Ignorable="d ØignoreØ"    
+             xmlns:ØignoreØ="http://www.galasoft.ch/ignore"
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+         
+        <RoutedUICommand x:Key="確認Command" />
+        <RoutedUICommand x:Key="確認儲位Command" />
+        <SolidColorBrush x:Key="ComboBoxNormalBackgroundBrush" Color="#fff" />
+        <SolidColorBrush x:Key="ComboBoxSelecteddBackgroundBrush" Color="BurlyWood" />
+        
+        <converter:查詢儲位總表_CellForeColor_Converter x:Key="查詢儲位總表_CellForeColor_Converter" />
+        <converter:查詢儲位總表_CellFontWeight_Converter x:Key="查詢儲位總表_CellFontWeight_Converter" />
+        
+         
+        <!--<CollectionViewSource x:Key="倉別ViewSource"
+                        />
+
+        <CollectionViewSource x:Key="層別ViewSource"
+                 />-->
+        
+        <!--<DataTemplate x:Key="DataTemplate_Level2">
+            <Button Content="{Binding}" Height="40" Width="50" Margin="4,4,4,4"/>
+        </DataTemplate>
+
+        <DataTemplate x:Key="DataTemplate_Level1">
+            <ItemsControl ItemsSource="{Binding}" ItemTemplate="{DynamicResource DataTemplate_Level2}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
+        </DataTemplate>-->
+
+        <!--<Style x:Key="BorderedItem" TargetType="ListViewItem">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListViewItem">
+                        <Border Name="Border" BorderBrush="LightGray" BorderThickness="1">
+                            <ContentPresenter />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>-->
+
+        <Style x:Key="MyDataGridCell" TargetType="DataGridCell" BasedOn="{StaticResource {x:Type DataGridCell}}">
+            <Setter Property="Background" Value="FloralWhite"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontSize" Value="18"/>
+            
+
+            <!--<Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type DataGridCell}">
+                        <Border Padding="0" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                            <StackPanel>
+                            <ContentPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                            <TextBox BorderThickness="0" MouseDoubleClick="DataGrid_TextBox_MouseDoubleClick" IsReadOnly="True" Padding="5" Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Content.Text}"/>
+                                <Button x:Name="pos"  
+                                        Click="posButton_Click"
+                                        Content="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Content.Text}"
+                                        Padding="5"
+                                        Margin="2">
+                                    
+                                </Button>
+                            </StackPanel>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>-->
+            <!--<Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="Pink"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>-->
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridCell">
+                        <Border Background="GhostWhite" BorderThickness="0">
+                            <Border x:Name="border"
+                              BorderBrush="Pink"
+                              BorderThickness="2"
+                              Margin="3"
+                              CornerRadius="5" >
+                                <!--<ContentPresenter />-->
+                                
+                                <!--<TextBlock Text="{Binding RelativeSource={RelativeSource AncestorType={x:Type DataGridCell}}, Path=Content.Text}"
+                               
+                               Foreground="{Binding RelativeSource={RelativeSource TemplatedParent}, 
+                        Path=Content.Text,Converter={StaticResource 查詢儲位總表_CellForeColor_Converter}  }" 
+                                VerticalAlignment="Top" />-->
+
+                                <Button x:Name="CellBtn" 
+                                        Content="{Binding RelativeSource={RelativeSource AncestorType={x:Type DataGridCell}}, Path=Content.Text}" 
+                                        Background="AntiqueWhite"  
+                                Foreground="{Binding RelativeSource={RelativeSource TemplatedParent}, 
+Path=Content.Text,Converter={StaticResource 查詢儲位總表_CellForeColor_Converter}  }" 
+                                        Click="CellBtn_Click">
+
+                                    <!--<Button.Foreground>
+                                        <MultiBinding  
+                                             Converter="{StaticResource 查詢儲位總表_CellForeColor_Converter}">
+                                            <Binding Path="Content.Text" RelativeSource="{RelativeSource TemplatedParent}" />
+                                            <Binding Path="借貨單編號" />
+                                            <Binding Path="狀態" />
+                                        </MultiBinding>
+                                    </Button.Foreground>-->
+                                    
+
+                                </Button>
+                            </Border>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=IsSelected}" Value="true">
+                                <Setter TargetName="border" Property="Background" Value="Orange"/>
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+
+          
+
+
+        </Style>
+
+        <Style x:Key="ListViewItemOptionStyle" TargetType="ListViewItem">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <!-- Trun off default selection-->
+                    <ControlTemplate TargetType="{x:Type ListViewItem}">
+                        <Border x:Name="Bd" BorderBrush="Gray" BorderThickness="1,1,1,1" 
+                  Background="{TemplateBinding Background}" 
+                  Padding="{TemplateBinding Padding}" 
+                  SnapsToDevicePixels="true">
+                            <ContentPresenter 
+                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" 
+                  SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" 
+                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="false">
+                                <Setter Property="Foreground"
+                          Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsSelected" Value="True" />
+                    </MultiTrigger.Conditions>
+                    <MultiTrigger.Setters>
+                        <Setter Property="Background" Value="Green" />
+                        <Setter Property="BorderBrush" Value="Green" />
+                        <Setter Property="Foreground" Value="White"/>
+                    </MultiTrigger.Setters>
+                </MultiTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <UserControl.CommandBindings>
+        <CommandBinding Command="{ StaticResource 確認Command}" Executed="確認CommandHandler" />
+        <CommandBinding Command="{ StaticResource 確認儲位Command}" Executed="確認儲位CommandHandler" />
+    </UserControl.CommandBindings>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0"  >
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" >
+
+                <Label Content="選擇倉"  FontSize="14" VerticalAlignment="Center" ></Label>
+                <ListView Name="my倉ListView"  
+                       SelectionMode="Single"  
+                       Height="Auto"               
+                       FontSize="14"              
+                       SelectedValue="{Binding Selected倉}"                          
+                       VerticalAlignment="Center"
+                       SelectionChanged="Select倉_OnSelectionChanged" 
+                       ItemContainerStyle="{StaticResource ListViewItemOptionStyle}"
+                      >
+                    <ListView.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"></StackPanel>
+                        </ItemsPanelTemplate>
+                    </ListView.ItemsPanel>
+
+                </ListView>
+
+                <Label Content="選擇層"  FontSize="14" VerticalAlignment="Center" Margin="15,0,0,0" ></Label>
+                <ListView  Name="my層ListView"  
+                       SelectionMode="Single"  
+                       Height="Auto" 
+                       FontSize="14"  
+                       ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                       SelectedValue="{Binding Selected層}"
+                       VerticalAlignment="Center"
+                       ItemContainerStyle="{StaticResource ListViewItemOptionStyle}"
+                      >
+                    <ListView.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"></StackPanel>
+                        </ItemsPanelTemplate>
+                    </ListView.ItemsPanel>
+                    <!--<ListView.ItemContainerStyle>
+                        <Style TargetType="{x:Type ListViewItem}">
+                            <Setter Property="BorderBrush" Value="LightGray" />
+                            <Setter Property="BorderThickness" Value="1,1,1,1" />
+                        </Style>
+                    </ListView.ItemContainerStyle>-->
+                </ListView>
+                <Button  FontSize="13"
+                    Margin="15,0,0,0"
+                    Padding="2"
+                    Height="30"
+                    Width="80"
+                    Background="#4da7e3" Content="確認"  Command="{ StaticResource 確認Command}" />
+                
+                
+                
+            </StackPanel>
+        </Grid>
+        <Grid  Grid.Row="1" >
+            <StackPanel Orientation="Horizontal">
+                <Label Content="選擇儲位"  FontSize="14" VerticalAlignment="Center" ></Label>
+                <TextBlock Width="100" 
+                           VerticalAlignment="Center" HorizontalAlignment="Center"
+                           TextAlignment="Center"                          
+                           FontSize="16"
+                           Background="Beige"
+                           Text="{Binding 點選儲位}"></TextBlock>
+                <Button  FontSize="13"
+                     Margin="15,0,0,0"
+                     Padding="2"
+                     Height="30"
+                     Width="80"
+                     Background="#4da7e3" Content="確認儲位"  Command="{ StaticResource 確認儲位Command}" />
+            </StackPanel>
+        </Grid>
+        <Grid Grid.Row="2" Visibility="Collapsed">
+            <ItemsControl x:Name="lst" ItemTemplate="{DynamicResource DataTemplate_Level1}"/>
+        </Grid>
+
+        <Grid Grid.Row="2" Visibility="Visible">
+            <StackPanel Orientation="Horizontal">
+
+                <Label Content="{Binding lbl倉儲全部儲位}"  FontSize="14" VerticalAlignment="Center" />
+                <TextBlock Width="100" 
+                VerticalAlignment="Center" HorizontalAlignment="Center"
+                TextAlignment="Center"                          
+                FontSize="16"
+                Background="Beige"
+                Text="{Binding 倉儲全部儲位}"></TextBlock>
+
+                <Label Content="{Binding lbl倉儲空儲位}"   FontSize="14" VerticalAlignment="Center" ></Label>
+                <TextBlock Width="100" 
+                     VerticalAlignment="Center" HorizontalAlignment="Center"
+                     TextAlignment="Center"                          
+                     FontSize="16"
+                     Background="Beige"
+                     Text="{Binding 倉儲空儲位}"></TextBlock>
+
+                <Label Content="{Binding lbl層全部儲位}"   FontSize="14" VerticalAlignment="Center" ></Label>
+                <TextBlock Width="100" 
+                    VerticalAlignment="Center" HorizontalAlignment="Center"
+                    TextAlignment="Center"                          
+                    FontSize="16"
+                    Background="Beige"
+                    Text="{Binding 此層全部儲位}"></TextBlock>
+
+                <Label Content="{Binding lbl層空儲位}"   FontSize="14" VerticalAlignment="Center" ></Label>
+                                    <TextBlock Width="100" 
+                         VerticalAlignment="Center" HorizontalAlignment="Center"
+                         TextAlignment="Center"                          
+                         FontSize="16"
+                         Background="Beige"
+                         Text="{Binding 此層空儲位}"></TextBlock>
+
+            </StackPanel>
+        </Grid>
+        
+        <DataGrid x:Name="dataGridView2" 
+                  Grid.Row="3"                    
+                 IsReadOnly="True"
+                 SelectionUnit ="Cell"
+                 VirtualizingStackPanel.VirtualizationMode="Recycling" 
+                 VirtualizingStackPanel.IsVirtualizing="true"
+                 EnableColumnVirtualization="true"
+                 EnableRowVirtualization="true"
+                 CanUserAddRows="False"
+                 CellStyle="{StaticResource MyDataGridCell}" 
+                 MouseDoubleClick="OnDoubleClick"
+                  
+                 CurrentCellChanged="dataGridView2_CurrentCellChanged"
+                 SelectionMode="Single"
+                 
+                 >
+            <!--<DataGrid.Resources>
+                <Style BasedOn="{StaticResource {x:Type DataGridColumnHeader}}" TargetType="{x:Type DataGridColumnHeader}">
+                    <Setter Property="Background" Value="Blue" />
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </Style>
+                <Style TargetType="DataGridCell">
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Foreground" Value="Purple"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.Resources>-->
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <!--<Setter Property="ToolTip"    Value="" />-->
+                    <Setter Property="ToolTipService.InitialShowDelay" Value="100"/>
+                    <!-- 设置ShowDuration时间，尽可能长，只要鼠标不移出，一直显示。-->
+                    <Setter Property="ToolTipService.ShowDuration" Value="{x:Static Member=s:Int32.MaxValue}"/>
+                    <Setter Property="ToolTipService.HasDropShadow" Value="True"/>
+                    <!--<Setter Property="ToolTipService.Placement" Value="Bottom"/>
+                    <Setter Property="ToolTipService.HorizontalOffset" Value="0"/>-->
+                </Style>
+            </DataGrid.RowStyle>
+            <DataGrid.Resources>
+                <Style TargetType="ToolTip">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate>
+                                <Border Background="Azure"  BorderThickness="2" BorderBrush="#FF8FEC43" CornerRadius="5" Padding="5">
+                                    <StackPanel Height="Auto" Width="400">
+                                        <TextBlock TextWrapping="NoWrap" MaxWidth="400"   LineHeight="26" >
+                                            <TextBlock.Text>
+                                                <MultiBinding StringFormat="{}{0}（{1},{2}）">
+                                                    <Binding Path="Content.Text"  RelativeSource="{RelativeSource  Mode=Self}"/>
+                                                    <Binding Path="Content.Text"  RelativeSource="{RelativeSource  Mode=Self}"/>
+                                                    <Binding Path="Content.Text"  RelativeSource="{RelativeSource  Mode=Self}"/>
+                                                </MultiBinding>
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                        <TextBlock TextWrapping="Wrap" MaxWidth="400"  Text="{Binding info}" LineHeight="26"  />
+                                    </StackPanel>
+                                </Border>
+
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </DataGrid.Resources>
+           
+        </DataGrid>
+
+    </Grid>
+</UserControl>

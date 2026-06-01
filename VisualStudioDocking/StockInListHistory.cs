@@ -10,7 +10,7 @@
 namespace VisualStudioDocking
 {
     using System;
-    using System.Collections.ObjectModel ;
+    using System.Collections.Generic;
     
     public partial class StockInListHistory
     {
@@ -19,9 +19,16 @@ namespace VisualStudioDocking
         public string 客戶名稱 { get; set; }
         public string 合約編號 { get; set; }
         public string 創建人員 { get; set; }
+        public Nullable<System.DateTime> 收貨日期 { get; set; }
+        public Nullable<System.DateTime> 入庫日期 { get; set; }
         public string 狀態 { get; set; }
         public string 備註 { get; set; }
         public string 管制碼 { get; set; }
         public Nullable<int> 流水號 { get; set; }
+        public bool LockKey { get; set; }
+        public System.DateTime LockTime { get; set; }
+        public string 批號 { get; set; }
+        public string 供應商編號 { get; set; }
+        public string 供應商名稱 { get; set; }
     }
 }

@@ -10,7 +10,7 @@
 namespace VisualStudioDocking
 {
     using System;
-    using System.Collections.ObjectModel ;
+    using System.Collections.Generic;
     
     public partial class MaterialChangeLog
     {
@@ -21,8 +21,8 @@ namespace VisualStudioDocking
         public string 物料品名 { get; set; }
         public string 客戶編號 { get; set; }
         public string 客戶名稱 { get; set; }
-        public string 廠商編號 { get; set; }
-        public string 廠商名稱 { get; set; }
+        public string 供應商編號 { get; set; }
+        public string 供應商名稱 { get; set; }
         public string 備註 { get; set; }
     }
 }

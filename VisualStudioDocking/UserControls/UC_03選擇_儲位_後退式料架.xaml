@@ -1,0 +1,275 @@
+﻿<UserControl x:Class="VisualStudioDocking.UserControls.UC_03選擇_儲位_後退式料架"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:VisualStudioDocking.UserControls"
+             xmlns:VisualStudioDocking="clr-namespace:VisualStudioDocking"
+             xmlns:converter="clr-namespace:VisualStudioDocking.Converters"
+             xmlns:other="clr-namespace:VisualStudioDocking;assembly=FilterDataGrid" xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+             xmlns:telerik="http://schemas.telerik.com/2008/xaml/presentation"
+             xmlns:filtermodel="clr-namespace:VisualStudioDocking.FilterModel"
+             mc:Ignorable="d"
+             d:DesignHeight="450"
+             d:DesignWidth="800"
+             Width="800" Height="450"
+             >
+    <UserControl.Resources>
+        <CollectionViewSource x:Key="palletViewSource"
+                              d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:StockInListPallet}}" />
+
+        <CollectionViewSource x:Key="locViewSource"
+                              d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:Loc}}" />
+
+        <CollectionViewSource x:Key="倉ViewSource"
+                     />
+        <CollectionViewSource x:Key="層ViewSource"
+               />
+
+        <RoutedUICommand x:Key="倉別SelectionChangedCommand"
+                    Text="倉別SelectionChangedCommand" />
+
+        <RoutedUICommand x:Key="層別SelectionChangedCommand"
+            Text="層別SelectionChangedCommand" />
+
+    </UserControl.Resources>
+    <UserControl.CommandBindings>
+
+        <CommandBinding Command="{StaticResource 倉別SelectionChangedCommand}"
+                      Executed="倉別SelectionChangedCommandHandler" />
+
+        <CommandBinding Command="{StaticResource 層別SelectionChangedCommand}"
+              Executed="層別SelectionChangedCommandHandler" />
+
+    </UserControl.CommandBindings>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*" />
+            <RowDefinition Height="1*" />
+            <RowDefinition Height="8*"/>
+
+        </Grid.RowDefinitions>
+
+
+        <StackPanel  Grid.Row="0"  
+                     Orientation="Horizontal"
+                     HorizontalAlignment="Left"
+                     Margin="10,0,0,0">
+            <Label Content="選擇倉別" Style="{StaticResource CustLabel}" Margin="0,0,10,0"></Label>
+            <ComboBox Name="cbo倉別"        
+                          Style="{StaticResource CustComboBox}"
+                          ItemsSource="{Binding Source={StaticResource 倉ViewSource}}"
+                          Margin="0,0,10,0"                                              
+                          SelectedItem="{Binding MySelected倉別}"                         
+                           >
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="SelectionChanged">
+                        <i:InvokeCommandAction Command="{StaticResource 倉別SelectionChangedCommand}"/>
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+            </ComboBox>
+            <Label Content="選擇層別"
+                       Margin="0,0,10,0"
+                       Style="{StaticResource CustLabel}"></Label>
+            <ComboBox Text="選擇層別"                          
+                          ItemsSource="{Binding Source={StaticResource 層ViewSource}}"
+                         SelectedItem="{Binding MySelected層別}"
+                          Style="{StaticResource CustComboBox}"
+                          Margin="0,0,10,0">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="SelectionChanged">
+                        <i:InvokeCommandAction Command="{StaticResource 層別SelectionChangedCommand}"/>
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+            </ComboBox>
+
+            <Button Content="搜尋"
+                        Name="Search"
+                      Click="ButtonSearch_Click"
+                      Background="#FF4362C2"
+                      Margin="0,0,10,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal"
+                    HorizontalAlignment="Left" Margin="10,0,0,0">
+            <Label Content="所選儲架"
+                   Style="{StaticResource CustLabel}" 
+                   Margin="0,0,10,0" />
+
+            <TextBlock Text="{Binding 所選儲位, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"                       
+                    x:Name="tb所選儲架"
+                    Margin="0,0,10,0"
+                    Width="130"                 
+                    Style="{StaticResource CustTextBlock}" />
+            
+            <Button Content="確定"
+                        Click="ButtonOK_Click"
+                        Background="#FF4362C2"
+                        Margin="0,0,10,0"/>
+
+            <Button Content="取消"
+                        Click="ButtonCancel_Click"
+                        Margin="0,0,10,0"
+                        Background="#FF4362C2" />
+        </StackPanel>
+
+        <Grid Grid.Row="2" Margin="10,0,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="25"/>
+                <RowDefinition />
+            </Grid.RowDefinitions>
+
+            <Label Grid.Row="0" 
+                   Content="選擇儲位" 
+                   Style="{StaticResource CustLabel}" HorizontalAlignment="Left"/>
+
+            <other:FilterDataGrid
+                 x:Name="FilterDataGrid"
+                 Grid.Row="1"
+                 EnableRowVirtualization="True" 
+                 EnableColumnVirtualization="True"
+                 AlternatingRowBackground="WhiteSmoke"
+                 AlternationCount="2"
+                 AutoGenerateColumns="False"
+                 Background="Transparent"
+                 CanUserAddRows="False"
+                 ColumnWidth="*"
+                 DateFormatString="d"
+                 FilterLanguage="English"
+                 HorizontalGridLinesBrush="LightGray"
+                 IsReadOnly="True"
+                 SelectedItem="{Binding Path=SelectedLoc, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                 ItemsSource="{Binding Source={StaticResource locViewSource},
+                 UpdateSourceTrigger=PropertyChanged}"                          
+                 RowHeaderWidth="40"
+                 ShowElapsedTime="True"
+                 ShowStatusBar="True"
+                 VerticalGridLinesBrush="LightGray"
+                 VerticalScrollBarVisibility="Visible"
+                 VirtualizingStackPanel.IsVirtualizing="True"
+                 ScrollViewer.CanContentScroll="True"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                 ScrollViewer.HorizontalScrollBarVisibility="Auto">
+                <other:FilterDataGrid.Columns>
+
+                    <other:DataGridTextColumn
+                Binding="{Binding 儲架}"
+                Header="儲架"
+                IsColumnFiltered="True" />
+
+                    <!--<other:DataGridTextColumn
+                  Binding="{Binding 儲架深度}"
+                  Header="儲架深度"
+                  IsColumnFiltered="True" />
+
+                    <other:DataGridTextColumn
+                  Binding="{Binding 儲架已用}"
+                  Header="儲架已用"
+                  IsColumnFiltered="True" />-->
+
+                    <other:DataGridTextColumn
+                 Binding="{Binding 倉}"
+                 Header="倉"
+                 IsColumnFiltered="True" />
+
+                    <other:DataGridTextColumn
+                 Binding="{Binding 層}"
+                 Header="層"
+                 IsColumnFiltered="True" />
+
+                    <other:DataGridTextColumn
+                    Binding="{Binding 物料編號}"
+                    Header="物料編號"
+                    IsColumnFiltered="True" />
+
+                    <other:DataGridTextColumn
+                        Binding="{Binding 入庫編號}"
+                        Header="入庫編號"
+                        IsColumnFiltered="True" />
+
+                </other:FilterDataGrid.Columns>
+            </other:FilterDataGrid>
+        </Grid>
+
+        <StackPanel Visibility="Collapsed" 
+                        Grid.Row="3"  Background="Beige"  Name="sp庫存位置">
+            <Label Name="lbl目前相同物料編號庫存位置"
+                       Style="{StaticResource CustLabel}"                      
+                       Content="目前相同物料編號庫存位置"      
+                       HorizontalAlignment="Center"
+                       ></Label>
+            <DataGrid x:Name="DataGrid"
+                      Grid.Row="3"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="false"
+                      RowDetailsVisibilityMode="VisibleWhenSelected"
+                      SelectionMode="Extended"
+                      SelectionUnit="FullRow"
+                      Margin="5,5,5,5"
+                      IsReadOnly="true"
+                      Height="200"
+                      ItemsSource="{Binding Source={StaticResource palletViewSource}}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Binding="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, 
+                        Converter={converter:RowToIndexConverter}}" />
+
+                    <DataGridTextColumn x:Name="入庫編號Column"
+                                        Binding="{Binding 入庫編號}"
+                                        Header="入庫編號"
+                                        Width="Auto" />
+
+
+                    <DataGridTextColumn Header="物料編號"
+                                        Binding="{Binding 物料編號}"
+                                        Width="Auto">
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="物料品名"
+                                        Binding="{Binding 物料品名}"
+                                        Width="Auto">
+                    </DataGridTextColumn>
+                    <DataGridTextColumn x:Name="狀態Column"
+                                        Binding="{Binding 狀態}"
+                                        Header="狀態"
+                                        IsReadOnly="true"
+                                        Width="Auto" />
+
+                    <DataGridTextColumn x:Name="數量Column"
+                                        Binding="{Binding 數量}"
+                                        Header="數量"
+                                        IsReadOnly="false"
+                                        Width="Auto" />
+
+                    <DataGridTextColumn x:Name="位置Column"
+                                        Binding="{Binding 位置}"
+                                        Header="位置"
+                                        Width="Auto" />
+                    <DataGridTemplateColumn x:Name="派送日期Column"
+                                            Header="派送日期"
+                                            Width="Auto">
+
+                    </DataGridTemplateColumn>
+
+                    <DataGridTextColumn x:Name="執行入庫人員Column"
+                                        Binding="{Binding 執行入庫人員}"
+                                        Header="執行入庫人員"
+                                        Width="Auto" />
+
+
+                    <DataGridTemplateColumn x:Name="入庫日期Column"
+                                            Header="入庫日期"
+                                            Width="Auto">
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn x:Name="說明Column"
+                                        Binding="{Binding 說明}"
+                                        Header="說明"
+                                        Width="Auto" />
+
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+
+
+    </Grid>
+
+</UserControl>

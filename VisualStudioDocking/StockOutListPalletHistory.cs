@@ -10,7 +10,7 @@
 namespace VisualStudioDocking
 {
     using System;
-    using System.Collections.ObjectModel ;
+    using System.Collections.Generic;
     
     public partial class StockOutListPalletHistory
     {
@@ -29,6 +29,7 @@ namespace VisualStudioDocking
         public string 棧板類型 { get; set; }
         public string 租賃棧板 { get; set; }
         public string 客戶編號 { get; set; }
+        public string 客戶名稱 { get; set; }
         public string 合約編號 { get; set; }
         public string 合約明細名稱 { get; set; }
         public Nullable<System.DateTime> 入庫日期 { get; set; }
@@ -41,11 +42,10 @@ namespace VisualStudioDocking
         public string 說明 { get; set; }
         public string 狀態 { get; set; }
         public Nullable<System.DateTime> 派送日期 { get; set; }
+        public string 派送人員 { get; set; }
         public string 執行出庫人員 { get; set; }
         public Nullable<System.DateTime> 出庫日期 { get; set; }
         public Nullable<bool> PDA掃描上傳 { get; set; }
         public Nullable<int> 全部棧板數量 { get; set; }
-        public string 客戶名稱 { get; set; }
-        public string 派送人員 { get; set; }
     }
 }

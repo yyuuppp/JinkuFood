@@ -1,0 +1,28 @@
+﻿<Window x:Class="VisualStudioDocking.UserControls.General.Win背景執行進度表"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VisualStudioDocking.UserControls.General"
+        mc:Ignorable="d" 
+        Title="背景執行進度表"
+        Height="144"
+        Width="554"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="0">
+        <TextBlock x:Name="resultLabel"
+                   Margin="15,27,15,0"
+                   VerticalAlignment="Top"
+                   Text=""
+                   TextWrapping="Wrap" />
+
+        <ProgressBar x:Name="progressBar1"
+                     Margin="17,61,17,0"
+                     Height="23"
+                     VerticalAlignment="Top"
+                     Minimum="0"
+                     Maximum="100"
+                     Value="0" />
+    </Grid>
+</Window>

@@ -5,16 +5,19 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:local="clr-namespace:VisualStudioDocking.UserControls"
              xmlns:VisualStudioDocking="clr-namespace:VisualStudioDocking"
+             xmlns:telerik="http://schemas.telerik.com/2008/xaml/presentation"
+             xmlns:filtermodel="clr-namespace:VisualStudioDocking.FilterModel"
              xmlns:converter="clr-namespace:VisualStudioDocking.Converters"
              mc:Ignorable="d"
              d:DesignHeight="450"
-             d:DesignWidth="800">
+             d:DesignWidth="1200" Loaded="UserControl_Loaded">
     <UserControl.Resources>
+       
         <CollectionViewSource x:Key="palletViewSource"
                               d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:StockInListPallet}}" />
 
         <CollectionViewSource x:Key="locViewSource"
-                              d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:Loc}}" />
+                                />
 
     </UserControl.Resources>
     <ScrollViewer>
@@ -22,71 +25,100 @@
                     Background="AntiqueWhite">
             <StackPanel Orientation="Horizontal"
                         HorizontalAlignment="Left">
-                <Label Content="選擇倉別" Style="{StaticResource CustLabel}"></Label>
+                <Label Content="選擇倉別" Style="{StaticResource CustLabel}"/>
                 <ComboBox Name="cbo倉別"        
                           Style="{StaticResource CustComboBox}"
-                          ItemsSource="{Binding Source={StaticResource locViewSource}}"
-                                             
+                                           
                           IsDropDownOpen="False"
                           StaysOpenOnEdit="True"
-                         
-                          DisplayMemberPath="位置"
+                          
                           SelectedIndex="-1"
-                          Text="{Binding  DataContext.所選儲位, Mode=TwoWay,                   
+                          Text="{Binding  DataContext.所選倉, Mode=TwoWay,                   
                     NotifyOnValidationError=true, ValidatesOnExceptions=true}">
+                    
                 </ComboBox>
+
                 <Label Content="選擇層別"
-                       Style="{StaticResource CustLabel}"></Label>
-                <ComboBox Text="選擇層別"
-                          IsEnabled="false"
-                          Style="{StaticResource CustComboBox}"
-                          Margin="10,10,10,10">
-                    <ComboBoxItem>1</ComboBoxItem>
-                    <ComboBoxItem>2</ComboBoxItem>
-                    <ComboBoxItem>3</ComboBoxItem>
-                </ComboBox>
+                       Style="{StaticResource CustLabel}"/>
+                <ComboBox Name="cbo層別"        
+                   Style="{StaticResource CustComboBox}"
+                         
+                   IsDropDownOpen="False"
+                   StaysOpenOnEdit="True"
+          
+                    
+                   SelectedIndex="-1"
+                   Text="{Binding  DataContext.所選層, Mode=TwoWay,                   
+             NotifyOnValidationError=true, ValidatesOnExceptions=true}"/>
+
                 <Label Content="選擇行別"
-                       Style="{StaticResource CustLabel}"></Label>
-                <ComboBox Text="選擇行別"
-                          IsEnabled="false"
-                          Style="{StaticResource CustComboBox}"
-                          Margin="10,10,10,10">
-                    <ComboBoxItem>1</ComboBoxItem>
-                    <ComboBoxItem>2</ComboBoxItem>
-                    <ComboBoxItem>3</ComboBoxItem>
-                </ComboBox>
+                       Style="{StaticResource CustLabel}"/>
+                <ComboBox Name="cbo行別"        
+                   Style="{StaticResource CustComboBox}"
+                         
+                   IsDropDownOpen="False"
+                   StaysOpenOnEdit="True"
+          
+                  
+                   SelectedIndex="-1"
+                   Text="{Binding  DataContext.所選行, Mode=TwoWay,                   
+             NotifyOnValidationError=true, ValidatesOnExceptions=true}"/>
                 <Label Content="選擇列別"
                        Style="{StaticResource CustLabel}"></Label>
-                <ComboBox Text="選擇列別"
-                          IsEnabled="false"
-                          Style="{StaticResource CustComboBox}"
-                          Margin="10,10,10,10">
-                    <ComboBoxItem>1</ComboBoxItem>
-                    <ComboBoxItem>2</ComboBoxItem>
-                    <ComboBoxItem>3</ComboBoxItem>
-                </ComboBox>
+                    <ComboBox Name="cbo列別"        
+                   Style="{StaticResource CustComboBox}"
+                          
+                   IsDropDownOpen="False"
+                   StaysOpenOnEdit="True"
+           
+                   SelectedIndex="-1"
+                   Text="{Binding  DataContext.所選列, Mode=TwoWay,                   
+             NotifyOnValidationError=true, ValidatesOnExceptions=true}"/>
+
+                <Button Content="搜尋"
+                    Click="Button_Search"
+                    Background="#FF4362C2"
+                    Margin="0,0,10,0"/>
+
+                <Button Content="圖選儲位"
+                    Click="Button圖選儲位_Click"
+                    Background="#FF4362C2"
+                    Margin="0,0,10,0"/>
             </StackPanel>
 
             <StackPanel Orientation="Horizontal"
                         HorizontalAlignment="Left">
                 <Label Content="所選儲位"
-                       Style="{StaticResource CustLabel}"
-                        
-                       
-                        ></Label>
+                       Style="{StaticResource CustLabel}" />
 
-                <Label Name="lbl所選儲位"
+                <!--<Label Name="lbl所選儲位"
                        Style="{StaticResource CustLabel}"
                        Content="{Binding  DataContext.所選儲位 }"
                        Width="100"
-                       ></Label>
+                       ></Label>-->
+
+                <telerik:RadComboBox x:Name="cbo所選儲位"                   
+                    SelectedIndex="-1"
+                    IsEditable="True"
+                    Visibility="Visible"
+                    FontSize="14"
+                    Width="100"            
+                    Height="30"                 
+                    DisplayMemberPath="位置"                  
+                    ItemsSource="{Binding Source={StaticResource locViewSource}}"   
+                    TextSearchMode="Contains" IsFilteringEnabled="True"
+                    IsSynchronizedWithCurrentItem="True"              
+                    OpenDropDownOnFocus="true" 
+                    Text="{Binding  DataContext.所選儲位, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true ,NotifyOnSourceUpdated=True, UpdateSourceTrigger=PropertyChanged}" />
+
                 <Button Content="確定"
                         Click="Button_Click"
                         Background="#FF4362C2"
                         Margin="0,0,10,0"/>
                 <Button Content="無儲位"
                         Click="ButtonNo_Click"
-                        Background="#FF4362C2" />
+                        Background="#FF4362C2"
+                        Visibility="Collapsed"/>
                 <Button Content="取消"
                         Click="ButtonCancel_Click"
                         Margin="10"
@@ -94,76 +126,107 @@
             </StackPanel>
 
             <StackPanel Background="Beige"  Name="sp庫存位置">
-                <Label Name="lbl目前相同物料編號庫存位置"
+                <!--<Label Name="lbl目前相同物料編號庫存位置"
                        Style="{StaticResource CustLabel}"                      
                        Content="目前相同物料編號庫存位置"      
                        HorizontalAlignment="Center"
-                       ></Label>
+                       ></Label>-->
                 <DataGrid x:Name="DataGrid"
-                      
-                      AutoGenerateColumns="False"
-                      CanUserAddRows="false"
-                      RowDetailsVisibilityMode="VisibleWhenSelected"
-                      SelectionMode="Extended"
-                      SelectionUnit="FullRow"
-                      Margin="5,5,5,5"
-                      IsReadOnly="true"
-                      Height="200"
-                      ItemsSource="{Binding Source={StaticResource palletViewSource}}">
+                      SelectedItem="{Binding SelectedLoc, Mode=TwoWay, 
+                    NotifyOnValidationError=true, 
+                    ValidatesOnExceptions=true ,
+                    NotifyOnSourceUpdated=True, 
+                    UpdateSourceTrigger=PropertyChanged}"
+                        AutoGenerateColumns="False"
+                        CanUserAddRows="false"
+                        RowDetailsVisibilityMode="VisibleWhenSelected"
+                        SelectionMode="Single"
+                        SelectionUnit="FullRow"
+                        Margin="5,5,5,5"
+                        IsReadOnly="true"
+                        Height="200"                          
+                        ItemsSource="{Binding Source={StaticResource palletViewSource}}">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Binding="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, 
-                        Converter={converter:RowToIndexConverter}}" />
+                        <!-- <DataGridTextColumn Binding="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, 
+                        Converter={converter:RowToIndexConverter}}" /> -->
 
-                        <DataGridTextColumn x:Name="入庫編號Column"
+                        <!--<DataGridTextColumn x:Name="入庫編號Column"
                                         Binding="{Binding 入庫編號}"
                                         Header="入庫編號"
-                                        Width="Auto" />
+                                        Width="Auto" 
+                                       />
 
 
                         <DataGridTextColumn Header="物料編號"
                                         Binding="{Binding 物料編號}"
+                                         
                                         Width="Auto">
                         </DataGridTextColumn>
                         <DataGridTextColumn Header="物料品名"
                                         Binding="{Binding 物料品名}"
+                                       
                                         Width="Auto">
                         </DataGridTextColumn>
                         <DataGridTextColumn x:Name="狀態Column"
                                         Binding="{Binding 狀態}"
+                                        
                                         Header="狀態"
                                         IsReadOnly="true"
                                         Width="Auto" />
 
                         <DataGridTextColumn x:Name="數量Column"
                                         Binding="{Binding 數量}"
+                                      
                                         Header="數量"
                                         IsReadOnly="false"
-                                        Width="Auto" />
+                                        Width="Auto" />-->
 
                         <DataGridTextColumn x:Name="位置Column"
                                         Binding="{Binding 位置}"
                                         Header="位置"
                                         Width="Auto" />
+
+                        <DataGridTextColumn x:Name="入庫編號Column"
+                                        Binding="{Binding 入庫編號}"
+                                        Header="入庫編號"
+                                        Width="Auto" 
+                                       />
+
+
+                        <DataGridTextColumn Header="物料編號"
+                                        Binding="{Binding 物料編號}"
+                                         
+                                        Width="Auto">
+                        </DataGridTextColumn>
+                        
+                        <!--<DataGridTextColumn x:Name="儲架Column"
+                              Binding="{Binding 儲架}"
+                              Visibility="Collapsed"
+                              Header="儲架"
+                              Width="Auto" />
                         <DataGridTemplateColumn x:Name="派送日期Column"
+                                                 Visibility="Collapsed"
                                             Header="派送日期"
                                             Width="Auto">
-
                         </DataGridTemplateColumn>
 
                         <DataGridTextColumn x:Name="執行入庫人員Column"
                                         Binding="{Binding 執行入庫人員}"
+                                             Visibility="Collapsed"
                                         Header="執行入庫人員"
                                         Width="Auto" />
 
 
                         <DataGridTemplateColumn x:Name="入庫日期Column"
                                             Header="入庫日期"
+                                                 Visibility="Collapsed"
                                             Width="Auto">
                         </DataGridTemplateColumn>
                         <DataGridTextColumn x:Name="說明Column"
                                         Binding="{Binding 說明}"
+                                             Visibility="Collapsed"
                                         Header="說明"
-                                        Width="Auto" />
+                                        Width="Auto" />-->
 
                     </DataGrid.Columns>
                 </DataGrid>

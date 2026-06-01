@@ -4,16 +4,20 @@
              xmlns:telerik="http://schemas.telerik.com/2008/xaml/presentation"
              xmlns:copycontent="clr-namespace:VisualStudioDocking.CopyContentEx"
              xmlns:behavior="clr-namespace:VisualStudioDocking.Behaviors"
+             xmlns:aicombo="clr-namespace:VisualStudioDocking.AIFilterCombobox"
              StartupUri="MainLoginWindow.xaml">
     <!--MainWindow.xaml-->
     <Application.Resources>
-
+        <!-- 轉換器和其他資源 -->
+       
         <ResourceDictionary>
 
             <ResourceDictionary.MergedDictionaries>
-
+                
+            
                 <!-- Themes -->
                 <ResourceDictionary Source="Styles/Blue.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="Styles/Button.xaml"></ResourceDictionary>
                 <ResourceDictionary Source="Styles/CoreResourceDictionary.xaml"></ResourceDictionary>
                 <ResourceDictionary Source="Styles/DataWindowResourceDictionary.xaml"></ResourceDictionary>
                 <ResourceDictionary Source="Styles/UserControlResourceDictionary.xaml"></ResourceDictionary>
@@ -35,6 +39,13 @@
                 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+
+                    <!-- filter combobox 所使用 begin -->
+                    <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+                    <aicombo:StringToVisibilityConverter x:Key="StringToVisibilityConverter"/>
+                    <!-- filter combobox 所使用 end -->
+                    
+                    
                     <copycontent:MyCopyCommand x:Key="ClipboardCopyCommand" />
 
 
@@ -239,7 +250,97 @@
 
 
                     </Style>
-                    <ControlTemplate x:Key="DirectButton"
+
+                    <!-- 取消入庫 --> 
+                    <ControlTemplate x:Key="CancelStockInButton"
+                 TargetType="{x:Type Button}">
+                        <Border x:Name="border"
+                            Background="Transparent"
+                            BorderBrush="Gray"
+                            BorderThickness="0"
+                            CornerRadius="0"
+                            TextBlock.Foreground="White">
+                            <Grid>
+                                <Viewbox Margin="0,0,0,0"  Stretch="Uniform" >
+                                    <Canvas UseLayoutRounding="False" Width="24.0" Height="24.0">
+                                        <Canvas.Clip>
+                                            <RectangleGeometry Rect="0.0,0.0,24.0,24.0"/>
+                                        </Canvas.Clip>
+                                        <Path Name="editPath1" Stroke="LightGray" StrokeLineJoin="Round" StrokeThickness="3.08749606" StrokeDashCap="Round" StrokeEndLineCap="Round" StrokeStartLineCap="Round">
+                                            <Path.Data>
+                                                <PathGeometry Figures="m 21.4672 11.6584 h -7 m 0 0 l 3 3 m -3 -3 l 3 -3" FillRule="Nonzero"/>
+                                            </Path.Data>
+                                        </Path>
+                                        <Path Name="editPath2" Stroke="LightGray" StrokeLineJoin="Round" StrokeThickness="3.10790551" StrokeDashCap="Round" StrokeEndLineCap="Round" StrokeStartLineCap="Round">
+                                            <Path.Data>
+                                                <PathGeometry Figures="M 22.4568 5.08087 V 3.93084 c 0 -1.27028 -1.31573 -2.30005 -2.93886 -2.30005 H 4.82365 c -1.62309 0 -2.93886 1.02977 -2.93886 2.30005 V 20.0312 c 0 1.27032 1.31577 2.30005 2.93886 2.30005 H 19.518 c 1.62313 0 2.93886 -1.02973 2.93886 -2.30005 v -1.15003" FillRule="Nonzero"/>
+                                            </Path.Data>
+                                        </Path>
+                                        <Path Name="editPath3"  Stroke="LightGray" StrokeThickness="3.0909" StrokeDashCap="Flat">
+                                            <Path.Data>
+                                                <PathGeometry Figures="M 1.37009 2.96062 L 19.7031 22.5462"/>
+                                            </Path.Data>
+                                        </Path>
+                                    </Canvas>
+
+                                </Viewbox>
+                                <ContentPresenter Margin="{TemplateBinding Padding}"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver"
+                 Value="True">
+                                <Setter TargetName="editPath1"
+                                    Property="Stroke"
+                                    Value="#222" />
+                                <Setter TargetName="editPath2"
+                                    Property="Stroke"
+                                    Value="#222" />
+
+                                <Setter TargetName="editPath3"
+                                    Property="Stroke"
+                                    Value="#222" />
+                                <Setter TargetName="border"
+                                    Property="BorderBrush"
+                                    Value="#222" />
+                            </Trigger>
+                            <Trigger Property="IsPressed"
+                 Value="True">
+                                <Setter TargetName="editPath1"
+                                    Property="Stroke"
+                                    Value="Red" />
+                                <Setter TargetName="editPath2"
+                                    Property="Stroke"
+                                    Value="Red" />
+
+                                <Setter TargetName="editPath3"
+                                    Property="Stroke"
+                                    Value="Red" />
+                                <Setter TargetName="border"
+                                    Property="BorderBrush"
+                                    Value="Red" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled"
+                 Value="True">
+                                <Setter TargetName="editPath1"
+                                    Property="Stroke"
+                                    Value="Green" />
+                                <Setter TargetName="editPath2"
+                                    Property="Stroke"
+                                    Value="Green" />
+
+                                <Setter TargetName="editPath3"
+                                    Property="Stroke"
+                                    Value="Green" />
+                                <Setter TargetName="border"
+                                    Property="BorderBrush"
+                                    Value="Green" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                    <ControlTemplate x:Key="DirectStockInButton"
                                      TargetType="{x:Type Button}">
                         <Border x:Name="border"
                                 Background="Transparent"
@@ -249,9 +350,21 @@
                                 TextBlock.Foreground="White">
                             <Grid>
                                 <Viewbox Margin="0,0,0,0">
-                                    <Path x:Name="editPath"
-                                          Data="M0 26.016q0 2.496 1.76 4.224t4.256 1.76h20q2.464 0 4.224-1.76t1.76-4.224v-20q0-2.496-1.76-4.256t-4.224-1.76h-20q-2.496 0-4.256 1.76t-1.76 4.256v4h4v-4q0-0.832 0.576-1.408t1.44-0.608h20q0.8 0 1.408 0.608t0.576 1.408v20q0 0.832-0.576 1.408t-1.408 0.576h-20q-0.832 0-1.44-0.576t-0.576-1.408v-4h-4v4zM0 18.016h8v4l8-6.016-8-5.984v4h-8v4z"
-                                          Fill="LightGray" />
+                                    <Canvas UseLayoutRounding="False" Width="24.0" Height="24.0">
+                                        <Canvas.Clip>
+                                            <RectangleGeometry Rect="0.0,0.0,24.0,24.0"/>
+                                        </Canvas.Clip>
+                                        <Path x:Name="editPath1" Stroke="LightGray" StrokeLineJoin="Round" StrokeThickness="3.08749606" StrokeDashCap="Round" StrokeEndLineCap="Round" StrokeStartLineCap="Round">
+                                            <Path.Data>
+                                                <PathGeometry Figures="m 21.4672 11.6584 h -7 m 0 0 l 3 3 m -3 -3 l 3 -3" FillRule="Nonzero"/>
+                                            </Path.Data>
+                                        </Path>
+                                        <Path x:Name="editPath2" Stroke="LightGray" StrokeLineJoin="Round" StrokeThickness="3.10790551" StrokeDashCap="Round" StrokeEndLineCap="Round" StrokeStartLineCap="Round">
+                                            <Path.Data>
+                                                <PathGeometry Figures="M 22.4568 5.08087 V 3.93084 c 0 -1.27028 -1.31573 -2.30005 -2.93886 -2.30005 H 4.82365 c -1.62309 0 -2.93886 1.02977 -2.93886 2.30005 V 20.0312 c 0 1.27032 1.31577 2.30005 2.93886 2.30005 H 19.518 c 1.62313 0 2.93886 -1.02973 2.93886 -2.30005 v -1.15003" FillRule="Nonzero"/>
+                                            </Path.Data>
+                                        </Path>
+                                    </Canvas>
                                 </Viewbox>
                                 <ContentPresenter Margin="{TemplateBinding Padding}"
                                                   HorizontalAlignment="Center"
@@ -261,27 +374,36 @@
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver"
                                      Value="True">
-                                <Setter TargetName="editPath"
-                                        Property="Fill"
-                                        Value="#222" />
+                                <Setter TargetName="editPath1"
+                                    Property="Stroke"
+                                    Value="#222" />
+                                <Setter TargetName="editPath2"
+                                    Property="Stroke"
+                                    Value="#222" />
                                 <Setter TargetName="border"
                                         Property="BorderBrush"
                                         Value="#222" />
                             </Trigger>
                             <Trigger Property="IsPressed"
                                      Value="True">
-                                <Setter TargetName="editPath"
-                                        Property="Fill"
-                                        Value="Red" />
+                                <Setter TargetName="editPath1"
+                                    Property="Stroke"
+                                    Value="Red" />
+                                <Setter TargetName="editPath2"
+                                    Property="Stroke"
+                                    Value="Red" />
                                 <Setter TargetName="border"
                                         Property="BorderBrush"
                                         Value="Red" />
                             </Trigger>
                             <Trigger Property="IsEnabled"
                                      Value="True">
-                                <Setter TargetName="editPath"
-                                        Property="Fill"
-                                        Value="Green" />
+                                <Setter TargetName="editPath1"
+                                    Property="Stroke"
+                                    Value="Green" />
+                                <Setter TargetName="editPath2"
+                                    Property="Stroke"
+                                    Value="Green" />
                                 <Setter TargetName="border"
                                         Property="BorderBrush"
                                         Value="Green" />
@@ -289,6 +411,168 @@
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
 
+                    
+                    <!-- 取消出庫 -->
+                    <ControlTemplate x:Key="CancelStockOutButton"
+                        TargetType="{x:Type Button}">
+                        <Border x:Name="border"
+                               Background="Transparent"
+                               BorderBrush="Gray"
+                               BorderThickness="0"
+                               CornerRadius="0"
+                               TextBlock.Foreground="White">
+                            <Grid>
+                                <Viewbox xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Stretch="Uniform" Name="no_log_out_svgrepo_com_xaml">
+                                    <Canvas UseLayoutRounding="False" Width="24.0" Height="24.0">
+                                        <Canvas.Clip>
+                                            <RectangleGeometry Rect="0.0,0.0,24.0,24.0"/>
+                                        </Canvas.Clip>
+                                        <Path x:Name="editPath1" Stroke="LightGray" StrokeLineJoin="Round" StrokeThickness="3.0875" StrokeDashCap="Round" StrokeEndLineCap="Round" StrokeStartLineCap="Round">
+                                            <Path.Data>
+                                                <PathGeometry Figures="m 14.619 11.3168 h 7 m 0 0 l -3 -3 m 3 3 l -3 3" FillRule="Nonzero"/>
+                                            </Path.Data>
+                                        </Path>
+                                        <Path x:Name="editPath2" Stroke="LightGray" StrokeLineJoin="Round" StrokeThickness="3.10790551" StrokeDashCap="Round" StrokeEndLineCap="Round" StrokeStartLineCap="Round">
+                                            <Path.Data>
+                                                <PathGeometry Figures="M 22.4568 5.08087 V 3.93084 c 0 -1.27028 -1.31573 -2.30005 -2.93886 -2.30005 H 4.82365 c -1.62309 0 -2.93886 1.02977 -2.93886 2.30005 V 20.0312 c 0 1.27032 1.31577 2.30005 2.93886 2.30005 H 19.518 c 1.62313 0 2.93886 -1.02973 2.93886 -2.30005 v -1.15003" FillRule="Nonzero"/>
+                                            </Path.Data>
+                                        </Path>
+                                        <Path x:Name="editPath3" Stroke="LightGray" StrokeThickness="3.0909" StrokeDashCap="Flat">
+                                            <Path.Data>
+                                                <PathGeometry Figures="M 1.37009 2.96062 L 19.7031 22.5462"/>
+                                            </Path.Data>
+                                        </Path>
+                                    </Canvas>
+                                </Viewbox>
+                                <ContentPresenter Margin="{TemplateBinding Padding}"
+             HorizontalAlignment="Center"
+             VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver"
+Value="True">
+                                <Setter TargetName="editPath1"
+                   Property="Stroke"
+                   Value="#222" />
+                                <Setter TargetName="editPath2"
+                   Property="Stroke"
+                   Value="#222" />
+
+                                <Setter TargetName="editPath3"
+                   Property="Stroke"
+                   Value="#222" />
+                                <Setter TargetName="border"
+                   Property="BorderBrush"
+                   Value="#222" />
+                            </Trigger>
+                            <Trigger Property="IsPressed"
+Value="True">
+                                <Setter TargetName="editPath1"
+                   Property="Stroke"
+                   Value="Red" />
+                                <Setter TargetName="editPath2"
+                   Property="Stroke"
+                   Value="Red" />
+
+                                <Setter TargetName="editPath3"
+                   Property="Stroke"
+                   Value="Red" />
+                                <Setter TargetName="border"
+                   Property="BorderBrush"
+                   Value="Red" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled"
+Value="True">
+                                <Setter TargetName="editPath1"
+                   Property="Stroke"
+                   Value="Green" />
+                                <Setter TargetName="editPath2"
+                   Property="Stroke"
+                   Value="Green" />
+
+                                <Setter TargetName="editPath3"
+                   Property="Stroke"
+                   Value="Green" />
+                                <Setter TargetName="border"
+                   Property="BorderBrush"
+                   Value="Green" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                    <ControlTemplate x:Key="DirectStockOutButton"
+                    TargetType="{x:Type Button}">
+                        <Border x:Name="border"
+               Background="Transparent"
+               BorderBrush="Gray"
+               BorderThickness="0"
+               CornerRadius="0"
+               TextBlock.Foreground="White">
+                            <Grid>
+                                <Viewbox xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Stretch="Uniform" Name="log_out_svgrepo_com_xaml">
+                                    <Canvas UseLayoutRounding="False" Width="24.0" Height="24.0">
+                                        <Canvas.Clip>
+                                            <RectangleGeometry Rect="0.0,0.0,24.0,24.0"/>
+                                        </Canvas.Clip>
+                                        <Path x:Name="editPath1" Stroke="LightGray" StrokeLineJoin="Round" StrokeThickness="3.0875" StrokeDashCap="Round" StrokeEndLineCap="Round" StrokeStartLineCap="Round">
+                                            <Path.Data>
+                                                <PathGeometry Figures="m 14.619 11.3168 h 7 m 0 0 l -3 -3 m 3 3 l -3 3" FillRule="Nonzero"/>
+                                            </Path.Data>
+                                        </Path>
+                                        <Path x:Name="editPath2" Stroke="LightGray" StrokeLineJoin="Round" StrokeThickness="3.10790551" StrokeDashCap="Round" StrokeEndLineCap="Round" StrokeStartLineCap="Round">
+                                            <Path.Data>
+                                                <PathGeometry Figures="M 22.4568 5.08087 V 3.93084 c 0 -1.27028 -1.31573 -2.30005 -2.93886 -2.30005 H 4.82365 c -1.62309 0 -2.93886 1.02977 -2.93886 2.30005 V 20.0312 c 0 1.27032 1.31577 2.30005 2.93886 2.30005 H 19.518 c 1.62313 0 2.93886 -1.02973 2.93886 -2.30005 v -1.15003" FillRule="Nonzero"/>
+                                            </Path.Data>
+                                        </Path>
+                                    </Canvas>
+                                </Viewbox>
+                                <ContentPresenter Margin="{TemplateBinding Padding}"
+                                 HorizontalAlignment="Center"
+                                 VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver"
+                    Value="True">
+                                <Setter TargetName="editPath1"
+                   Property="Stroke"
+                   Value="#222" />
+                                <Setter TargetName="editPath2"
+                   Property="Stroke"
+                   Value="#222" />
+                                <Setter TargetName="border"
+                       Property="BorderBrush"
+                       Value="#222" />
+                            </Trigger>
+                            <Trigger Property="IsPressed"
+                    Value="True">
+                                <Setter TargetName="editPath1"
+                   Property="Stroke"
+                   Value="Red" />
+                                <Setter TargetName="editPath2"
+                   Property="Stroke"
+                   Value="Red" />
+                                <Setter TargetName="border"
+                       Property="BorderBrush"
+                       Value="Red" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled"
+                    Value="True">
+                                <Setter TargetName="editPath1"
+                   Property="Stroke"
+                   Value="Green" />
+                                <Setter TargetName="editPath2"
+                   Property="Stroke"
+                   Value="Green" />
+                                <Setter TargetName="border"
+                       Property="BorderBrush"
+                       Value="Green" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+
+
+                    <!-- -->
                     <ControlTemplate x:Key="AddButton"
                                      TargetType="{x:Type Button}">
                         <Border x:Name="border"

@@ -2,6 +2,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -17,17 +19,18 @@ namespace VisualStudioDocking.Model
         public static String 出庫單狀態gridMain = "出庫單狀態gridMain";
         public static String 出庫單歷史資料gridMain = "出庫單歷史資料gridMain"; 
 
+        
         public static string GetRegistData(string name)
         {
             string registData;
             try
             {
-                 
+               String assemblyName = Assembly.GetExecutingAssembly().GetName().Name;
                 //RegistryHive.LocalMachine是Service時要使用, 此時改回user 
                 RegistryKey hkml = RegistryKey.OpenBaseKey(RegistryHive.CurrentUser, RegistryView.Registry64);
                 RegistryKey software = hkml.OpenSubKey("SOFTWARE", false);
 
-                RegistryKey aimdir = software.OpenSubKey("WMS", false);
+                RegistryKey aimdir = software.OpenSubKey(assemblyName, false); //"WMS"
                 if (aimdir is null)
                 {
                     return null;
@@ -48,9 +51,11 @@ namespace VisualStudioDocking.Model
         {
             try
             {
+
+                String assemblyName = Assembly.GetExecutingAssembly().GetName().Name;
                 RegistryKey hklm = Registry.CurrentUser;
                 RegistryKey software = hklm.OpenSubKey("SOFTWARE", true);
-                RegistryKey aimdir = software.CreateSubKey("WMS", true);
+                RegistryKey aimdir = software.CreateSubKey(assemblyName, true);
                 aimdir.SetValue(name, tovalue);
             }
             catch (Exception e)
@@ -64,10 +69,11 @@ namespace VisualStudioDocking.Model
         {
             try
             {
+                String assemblyName = Assembly.GetExecutingAssembly().GetName().Name;
                 string[] aimnames;
                 RegistryKey hkml = Registry.CurrentUser;
                 RegistryKey software = hkml.OpenSubKey("SOFTWARE", true);
-                RegistryKey aimdir = software.OpenSubKey("WMS", true);
+                RegistryKey aimdir = software.OpenSubKey(assemblyName, true);
 
                 aimdir.DeleteValue(name);
                 //aimnames = aimdir.GetSubKeyNames();
@@ -86,11 +92,12 @@ namespace VisualStudioDocking.Model
         //4.判斷指定註冊表項是否存在     
         public static bool IsRegeditExit(string name)
         {
+            String assemblyName = Assembly.GetExecutingAssembly().GetName().Name;
             bool _exit = false;
             string[] subkeyNames;
             RegistryKey hkml = Registry.CurrentUser;
             RegistryKey software = hkml.OpenSubKey("SOFTWARE", true);
-            RegistryKey aimdir = software.OpenSubKey("WMS", true);
+            RegistryKey aimdir = software.OpenSubKey(assemblyName, true);
             subkeyNames = aimdir.GetSubKeyNames();
             foreach (string keyName in subkeyNames)
             {

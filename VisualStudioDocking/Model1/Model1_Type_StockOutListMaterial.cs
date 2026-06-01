@@ -31,7 +31,7 @@ namespace VisualStudioDocking
             {
                 if (double.TryParse(value, out double a))
                 {
-                    數量 = a;
+                    總數量 = a;
                     _Str數量 = value;
                     NotifyPropertyChanged("Str數量");
                 }

@@ -23,7 +23,7 @@ namespace VisualStudioDocking.Model.SQLDB
                 //日期一定已經是當日 不用處理 
                 //double check 若舊序號沒有存在DB. 且db內和舊序號一樣(沒有其他人取走) 則將其-1 回存到db 
                 int int序號 = 0;
-                String s = 工單單號.Substring(工單單號.Length - 4); //末四碼 
+                String s = 工單單號.Substring(工單單號.Length - 2); //末四碼 
                 int序號 = int.Parse(s);
 
                 DataTable d = null;
@@ -133,7 +133,7 @@ namespace VisualStudioDocking.Model.SQLDB
                 }
 
                 //
-                queryString = "UPDATE dbo.SerialNo SET LockKey='False', 序號='" + (int序號 - 1).ToString("0000") + "' " +
+                queryString = "UPDATE dbo.SerialNo SET LockKey='False', 序號='" + (int序號 - 1).ToString("00") + "' " +
                        "  WHERE " + condition;
 
                 DbConnection(_ConnectionString, queryString, new string[] { });
@@ -289,7 +289,7 @@ namespace VisualStudioDocking.Model.SQLDB
                 }
                 else
                 {
-                    序號 = (Int32.Parse(序號) + 1).ToString("0000"); //資料庫的資料抓出來後 自己加1 資料庫存這次用掉的號碼
+                    序號 = (Int32.Parse(序號) + 1).ToString("00"); //資料庫的資料抓出來後 自己加1 資料庫存這次用掉的號碼
                 }
 
                 日期 = DateTime.Now.ToString("yyyyMMdd");

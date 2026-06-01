@@ -10,10 +10,11 @@
 namespace VisualStudioDocking
 {
     using System;
-    using System.Collections.ObjectModel ;
+    using System.Collections.Generic;
     
     public partial class Material
     {
+        public int ID { get; set; }
         public string 入庫編號 { get; set; }
         public string 物料編號 { get; set; }
         public string 物料品名 { get; set; }
@@ -21,10 +22,17 @@ namespace VisualStudioDocking
         public string 合約明細名稱 { get; set; }
         public string 棧板類型 { get; set; }
         public string 位置 { get; set; }
+        public string 儲架 { get; set; }
+        public Nullable<int> 深度 { get; set; }
+        public string 鎖貨單編號 { get; set; }
         public string 客戶編號 { get; set; }
         public string 客戶名稱 { get; set; }
-        public string 廠商編號 { get; set; }
-        public string 廠商名稱 { get; set; }
+        public string 借貨單編號 { get; set; }
+        public string 借貨客戶編號 { get; set; }
+        public string 借貨客戶名稱 { get; set; }
+        public string 供應商編號 { get; set; }
+        public string 供應商名稱 { get; set; }
+        public string 批號 { get; set; }
         public Nullable<double> 數量 { get; set; }
         public Nullable<double> 總重 { get; set; }
         public string 單位 { get; set; }
@@ -33,6 +41,7 @@ namespace VisualStudioDocking
         public Nullable<System.DateTime> 入庫日期 { get; set; }
         public Nullable<System.DateTime> 製造日期 { get; set; }
         public Nullable<System.DateTime> 有效期限 { get; set; }
+        public Nullable<System.DateTime> 出庫日期 { get; set; }
         public Nullable<int> 到期通知 { get; set; }
         public string 說明 { get; set; }
         public string 備註1 { get; set; }

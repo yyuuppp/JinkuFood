@@ -1,0 +1,95 @@
+﻿<Window x:Class="VisualStudioDocking.UserControls.雜項單管理.W雜項單建立"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VisualStudioDocking.UserControls.雜項單管理"
+        mc:Ignorable="d"
+         
+        Title="雜項單建立"
+        Height="320"
+        Width="660"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="12"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="12"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="12"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="12"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="90"/>
+            <ColumnDefinition Width="210"/>
+            <ColumnDefinition Width="70"/>
+            <ColumnDefinition Width="200"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="雜項單號" VerticalAlignment="Center"/>
+        <TextBox x:Name="txt雜項單號" Grid.Row="0" Grid.Column="1" Height="28" VerticalContentAlignment="Center"/>
+
+        <TextBlock Grid.Row="0" Grid.Column="2" Text="狀態" VerticalAlignment="Center" Margin="20,0,0,0"/>
+        <ComboBox x:Name="cbo雜項單狀態"
+                  Grid.Row="0" Grid.Column="3"
+                  Height="28"
+                  IsEditable="False"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="客戶編號" VerticalAlignment="Center"/>
+        <ComboBox x:Name="cbo客戶編號"
+                  Grid.Row="2" Grid.Column="1"
+                  Height="28"
+                  IsEditable="True"
+                  IsTextSearchEnabled="False"
+                  StaysOpenOnEdit="True"
+                  DisplayMemberPath="客戶編號"
+                  SelectedValuePath="客戶編號"
+                  SelectionChanged="cbo客戶編號_SelectionChanged"/>
+
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="雜項編號" VerticalAlignment="Center"/>
+        <ComboBox x:Name="cbo雜項編號"
+                  Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3"
+                  Height="28"
+                  IsEditable="True"
+                  IsTextSearchEnabled="False"
+                  StaysOpenOnEdit="True"
+                  DisplayMemberPath="雜項編號"
+                  SelectedValuePath="雜項編號"/>
+
+        <TextBlock Grid.Row="6" Grid.Column="0" Text="數量" VerticalAlignment="Center"/>
+        <TextBox x:Name="txt數量"
+                 Grid.Row="6" Grid.Column="1"
+                 Height="28"
+                 VerticalContentAlignment="Center"
+                 PreviewTextInput="txt數量_PreviewTextInput"/>
+
+        <TextBlock Grid.Row="8" Grid.Column="0" Text="記帳日期" VerticalAlignment="Center"/>
+        <DatePicker x:Name="dtpicker記帳日"
+                    Grid.Row="8" Grid.Column="1"
+                    Height="28"
+                    SelectedDateChanged="dtpicker記帳日_SelectedDateChanged"/>
+
+        <StackPanel Grid.Row="10" Grid.ColumnSpan="4"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right">
+            <Button x:Name="btn取消"
+                    Content="取消"
+                    Width="107"
+                    Height="32"
+                    Margin="0,0,12,0"
+                    Click="btn取消_Click"/>
+            <Button x:Name="btm確認"
+                    Content="確認"
+                    Width="107"
+                    Height="32"
+                    Click="btm確認_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

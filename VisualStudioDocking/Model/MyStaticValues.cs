@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -11,6 +12,37 @@ namespace VisualStudioDocking.Model
 {
     public static class MyStaticValues
     {
+        public static 登入公司別 login_公司別 { get; set; }
+        public static String 資料庫名稱 { get; set; }
+        public static Boolean Support_PagingDataGrid{ get; set; }
+
+        public static Boolean 支援PDA { get; set; }
+        public static Boolean 支援需求單 { get; set; }
+
+        public static Boolean 支援出庫單 { get; set; }
+        public static Boolean 支援製令單 { get; set; }        
+        public static Boolean 支援後退式 { get; set; }
+        public static Boolean 支援手動新增儲位 { get; set; }
+        public static Boolean 支援人員群組 { get; set; }  
+
+        public static Boolean 支援儲位總表 { get; set; }
+
+        public static Boolean 支援客戶 { get; set; }
+
+        public static Boolean 支援供應商 { get; set; }
+
+        public static Boolean 支援進出庫總表 { get; set; }
+
+        public static Boolean 支援挪位 { get; set; }
+
+        public static Boolean 支援印表機列印標籤 { get; set; }
+
+        public static Boolean 入庫單顯示客戶編號 { get; set; }
+        public static Boolean 入庫單必填客戶編號 { get; set; } 
+
+
+        //public static 倉儲種類 倉儲種類 { get; set; } = 倉儲種類.BACKEND; 
+
         public static String 連線主機 = "127.0.0.1";
         public static int 連線埠口 = 1433;
 
@@ -49,13 +81,15 @@ namespace VisualStudioDocking.Model
             cacheLock.EnterWriteLock();
             try
             {
-                Connected = value; 
-                
+                Connected = value;
+
             }
+            catch (Exception ex) { }
             finally
             {
                 cacheLock.ExitWriteLock();
             }
+            
         }
 
 

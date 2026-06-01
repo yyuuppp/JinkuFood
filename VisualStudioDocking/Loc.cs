@@ -10,7 +10,7 @@
 namespace VisualStudioDocking
 {
     using System;
-    using System.Collections.ObjectModel ;
+    using System.Collections.Generic;
     
     public partial class Loc
     {
@@ -19,6 +19,13 @@ namespace VisualStudioDocking
         public Nullable<int> idROW { get; set; }
         public Nullable<int> idCOL { get; set; }
         public Nullable<int> 背景色 { get; set; }
+        public string 儲架 { get; set; }
+        public Nullable<int> 儲架已用 { get; set; }
+        public Nullable<int> 儲架深度 { get; set; }
+        public string 倉 { get; set; }
+        public Nullable<int> 層 { get; set; }
+        public Nullable<int> 行 { get; set; }
+        public Nullable<int> 列 { get; set; }
         public string 狀態 { get; set; }
     }
 }

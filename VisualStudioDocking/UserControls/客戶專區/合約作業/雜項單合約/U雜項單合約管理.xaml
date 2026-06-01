@@ -1,0 +1,135 @@
+﻿<UserControl x:Class="VisualStudioDocking.UserControls.客戶端作業.U雜項單合約管理"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:VisualStudioDocking.UserControls.客戶端作業"
+            
+            Loaded="UserControl_Loaded">
+
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="12"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="8"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="12"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="8"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 上方標題與操作區 -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="80"/>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="70"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="110"/>
+                <ColumnDefinition Width="110"/>
+                <ColumnDefinition Width="110"/>
+                <ColumnDefinition Width="110"/>
+                <ColumnDefinition Width="80"/>
+                <ColumnDefinition Width="110"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0"
+                       VerticalAlignment="Center"
+                       FontSize="14"
+                       Text="客戶編號"/>
+
+            <ComboBox x:Name="cbo客戶編號"
+                      Grid.Column="1"
+                      Height="30"
+                      FontSize="14"
+                      DisplayMemberPath="客戶編號"
+                      SelectedValuePath="客戶編號"/>
+
+            <Button x:Name="btn過濾"
+                    Grid.Column="2"
+                    Margin="8,0,0,0"
+                    Height="30"
+                    Content="過濾"
+                    Click="btn過濾_Click"/>
+
+            <Button x:Name="btm建立雜項單"
+                    Grid.Column="4"
+                    Height="30"
+                    Content="+建立合約"
+                    Width="auto"
+                    Click="btm建立雜項單_Click"/>
+
+            <Button x:Name="btn修改雜項單"
+                    Grid.Column="5"
+                    Margin="8,0,0,0"
+                    Height="30"
+                    Content="*修改合約"
+                    Width="auto"
+                    Click="btn修改雜項單_Click"/>
+
+            <Button x:Name="btn刪除雜項單"
+                    Grid.Column="6"
+                    Margin="8,0,0,0"
+                    Height="30"
+                    Content="-刪除合約" Width="auto"
+                    Click="btn刪除雜項單_Click"/>
+
+            <Button x:Name="btn複製合約"
+                    Grid.Column="7"
+                    Margin="8,0,0,0"
+                    Height="30" Width="auto"
+                    Content="*複製合約 "
+                    Click="btn複製合約_Click"/>
+
+            <Button x:Name="btn執行"
+                    Grid.Column="8"
+                    Margin="8,0,0,0"
+                    Height="30"
+                    Content="執行" Width="auto"
+                    Click="btn執行_Click"/>
+
+            <Button x:Name="btn重新整理"
+                    Grid.Column="9"
+                    Margin="8,0,0,0"
+                    Height="30"
+                    Content="重新整理" Width="auto"
+                    Click="btn重新整理_Click"/>
+        </Grid>
+
+        <TextBlock Grid.Row="2"
+                   FontSize="14"
+                   FontWeight="SemiBold"
+                   Text="雜項單列表"/>
+
+        <DataGrid x:Name="grid雜項單列表"
+                  Grid.Row="4"
+                  ColumnWidth="Auto"
+                  AutoGenerateColumns="True"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  FontSize="14"
+                  SelectionChanged="grid雜項單列表_SelectionChanged"/>
+
+        <TextBlock Grid.Row="6"
+                   FontSize="14"
+                   FontWeight="SemiBold"
+                   Text="雜項單內容"/>
+
+        <DataGrid x:Name="grid雜項單內容"
+                  Grid.Row="8"
+                  ColumnWidth="Auto"
+                  AutoGenerateColumns="True"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  FontSize="14"/>
+    </Grid>
+</UserControl>

@@ -36,7 +36,10 @@ namespace VisualStudioDocking
             get { return _Str數量; }
             set
             {
-                if (double.TryParse(value, out double a))
+                if (String.IsNullOrEmpty(value)) {
+                    數量 = 0; _Str數量 = ""; NotifyPropertyChanged("Str數量");
+                }
+                else if (double.TryParse(value, out double a))
                 {
                     數量 = a; 
                     _Str數量 = value;

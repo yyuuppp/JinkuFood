@@ -8,8 +8,13 @@ using System.Windows.Data;
 using Telerik.Windows.Controls;
 using Telerik.Windows.Controls.Docking;
 using VisualStudioDocking.UserControls;
+using VisualStudioDocking.UserControls.借貨銷帳;
+using VisualStudioDocking.UserControls.客戶端作業;
 using VisualStudioDocking.UserControls.建立入庫單;
 using VisualStudioDocking.UserControls.新建出庫單;
+using VisualStudioDocking.UserControls.棧板作業;
+using VisualStudioDocking.UserControls.轉入庫作業;
+using VisualStudioDocking.UserControls.雜項單管理;
 
 namespace VisualStudioDocking
 {
@@ -96,7 +101,7 @@ namespace VisualStudioDocking
                 {
                     Object obj = Activator.CreateInstance(viewModel.ContentType, viewModel);
                     pane.Content = obj;
- 
+
                 }
                 else if (viewModel.ContentType != null && viewModel.ContentType == typeof(UC_00建立出庫單A2))
                 {
@@ -104,6 +109,38 @@ namespace VisualStudioDocking
                     pane.Content = obj;
 
                 }
+                else if (viewModel.ContentType != null && viewModel.ContentType == typeof(UC_01建立需求單))
+                {
+                    Object obj = Activator.CreateInstance(viewModel.ContentType, viewModel);
+                    pane.Content = obj;
+
+                }
+                else if (viewModel.ContentType != null && viewModel.ContentType == typeof(U入庫單歷史))
+                {
+                    Object obj = Activator.CreateInstance(viewModel.ContentType, viewModel);
+                    pane.Content = obj;
+                }
+                else if (viewModel.ContentType != null && viewModel.ContentType == typeof(U入庫單管理))
+                {
+                    Object obj = Activator.CreateInstance(viewModel.ContentType, viewModel);
+                    pane.Content = obj;
+                }
+                else if (viewModel.ContentType != null && viewModel.ContentType == typeof(U合約管理))
+                {
+                    Object obj = Activator.CreateInstance(viewModel.ContentType, viewModel);
+                    pane.Content = obj;
+                }
+                else if (viewModel.ContentType != null && viewModel.ContentType == typeof(U雜項單管理))
+                {
+                    Object obj = Activator.CreateInstance(viewModel.ContentType, viewModel);
+                    pane.Content = obj;
+                } 
+                else if (viewModel.ContentType != null && viewModel.ContentType == typeof(U棧板租單管理))
+                {
+                    Object obj = Activator.CreateInstance(viewModel.ContentType, viewModel);
+                    pane.Content = obj;
+                } 
+
                 else if (viewModel.ContentType != null)
                 {
                     pane.Content = Activator.CreateInstance(viewModel.ContentType);

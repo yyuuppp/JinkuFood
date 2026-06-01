@@ -15,8 +15,9 @@ namespace VisualStudioDocking.Model.SQLDB
         {
             String StockType = ToolsShared.GetRegistData("Stock");
 
-            String db名 = "TaiJinn";
-            
+            String db名 = MyStaticValues.資料庫名稱;
+
+
 
             String tmp = ToolsShared.GetRegistData("server_engine");
             if (tmp == null) tmp = "";

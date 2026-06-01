@@ -1,0 +1,259 @@
+﻿<UserControl x:Class="VisualStudioDocking.UserControls.UC_01設定_系統參數設定"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:VisualStudioDocking.UserControls"
+             mc:Ignorable="d" 
+             TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+                TextElement.FontWeight="Regular"
+                TextElement.FontSize="13"
+                TextOptions.TextFormattingMode="Ideal"
+                TextOptions.TextRenderingMode="Auto"
+                Background="{DynamicResource MaterialDesignPaper}"
+                FontFamily="{DynamicResource MaterialDesignFont}"
+             >
+    <UserControl.Resources>
+        <RoutedUICommand x:Key="CancelCommand"
+                      Text="Cancel" />
+
+        <RoutedUICommand x:Key="OkCommand"
+                      Text="Ok" />
+    </UserControl.Resources>
+
+    <UserControl.CommandBindings>
+        <CommandBinding Command="{StaticResource CancelCommand}"
+                     Executed="CancelCommandHandler" />
+
+        <CommandBinding Command="{StaticResource OkCommand}"
+                     Executed="OkCommandHandler" />
+    </UserControl.CommandBindings>
+    <Grid x:Name="grid1"
+            Background="AntiqueWhite"              
+            HorizontalAlignment="left" VerticalAlignment="top">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="150" />
+            <ColumnDefinition Width="150" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Label Grid.Column="0"
+                    Content="PDA支援:"
+                    Style="{StaticResource CustLabel}"
+                    VerticalAlignment="Center" VerticalContentAlignment="Center"                    
+                    Grid.Row="0" />
+
+
+        <CheckBox Content=""  Grid.Column="1" Grid.Row="0" Name="ckPDA支援"
+                  VerticalAlignment="Center" VerticalContentAlignment="Center"
+           IsChecked = "{Binding PDA支援, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}" />
+
+        <Label Grid.Column="0"
+             Content="需求單支援:"
+             Style="{StaticResource CustLabel}"
+             VerticalAlignment="Center" VerticalContentAlignment="Center"                    
+             Grid.Row="1" />
+
+
+        <CheckBox Content=""  Grid.Column="1" Grid.Row="1" Name="ck需求單支援"
+           VerticalAlignment="Center" VerticalContentAlignment="Center"
+    IsChecked = "{Binding 需求單支援, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}" />
+
+
+        <Label Grid.Column="0"
+         Content="出庫單支援:"
+         Style="{StaticResource CustLabel}"
+         VerticalAlignment="Center" VerticalContentAlignment="Center"                    
+         Grid.Row="2" />
+
+
+        <CheckBox Content=""  Grid.Column="1" Grid.Row="2" Name="ck出庫單支援"
+        VerticalAlignment="Center" VerticalContentAlignment="Center"
+        IsChecked = "{Binding 出庫單支援, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}" />
+        
+        <Label Grid.Column="0"
+              Content="製令單支援:"
+              Style="{StaticResource CustLabel}"
+              VerticalAlignment="Center" VerticalContentAlignment="Center"                    
+              Grid.Row="3" />
+
+
+        <CheckBox Content=""  Grid.Column="1" Grid.Row="3" Name="ck製令單"
+         VerticalAlignment="Center" VerticalContentAlignment="Center"
+         IsChecked = "{Binding 製令單支援, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}" />
+
+
+        <Label Grid.Column="0"
+         Content="後退式支援:"
+         Style="{StaticResource CustLabel}"
+         VerticalAlignment="Center" VerticalContentAlignment="Center"                    
+         Grid.Row="4" />
+
+
+        <CheckBox Content=""  Grid.Column="1" Grid.Row="4" Name="ck後退式"
+        VerticalAlignment="Center" VerticalContentAlignment="Center"
+        IsChecked = "{Binding 後退式支援, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}" />
+
+        <Label Grid.Column="0"
+            Content="手動新增儲位支援:"
+            Style="{StaticResource CustLabel}"
+            VerticalAlignment="Center" VerticalContentAlignment="Center"                    
+            Grid.Row="5" />
+
+
+        <CheckBox Content=""  Grid.Column="1" Grid.Row="5" Name="ck手動新增儲位"
+   VerticalAlignment="Center" VerticalContentAlignment="Center"
+   IsChecked = "{Binding 手動新增儲位支援, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}" />
+
+        <Label Grid.Column="0"
+         Content="人員群組支援:"
+         Style="{StaticResource CustLabel}"
+         VerticalAlignment="Center" VerticalContentAlignment="Center"                    
+         Grid.Row="6" />
+
+
+        <CheckBox Content=""  Grid.Column="1" Grid.Row="6" Name="ck人員群組"
+        VerticalAlignment="Center" VerticalContentAlignment="Center"
+        IsChecked = "{Binding 人員群組支援, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}" />
+
+        <!-- -->
+
+
+        <Label Grid.Column="0"
+         Content="儲位總表支援:"
+         Style="{StaticResource CustLabel}"
+         VerticalAlignment="Center" VerticalContentAlignment="Center"                    
+         Grid.Row="7" />
+
+
+        <CheckBox Content=""  Grid.Column="1" Grid.Row="7" Name="ck儲位總表"
+        VerticalAlignment="Center" VerticalContentAlignment="Center"
+        IsChecked = "{Binding 儲位總表支援, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}" />
+
+        <!-- -->
+
+        <Label Grid.Column="0"
+         Content="客戶支援:"
+         Style="{StaticResource CustLabel}"
+         VerticalAlignment="Center" VerticalContentAlignment="Center"                    
+         Grid.Row="8" />
+
+
+        <CheckBox Content=""  Grid.Column="1" Grid.Row="8" Name="ck客戶"
+        VerticalAlignment="Center" VerticalContentAlignment="Center"
+        IsChecked = "{Binding 客戶支援, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}" />
+
+        <!-- -->
+
+        <Label Grid.Column="0"
+         Content="供應商支援:"
+         Style="{StaticResource CustLabel}"
+         VerticalAlignment="Center" VerticalContentAlignment="Center"                    
+         Grid.Row="9" />
+
+
+        <CheckBox Content=""  Grid.Column="1" Grid.Row="9" Name="ck供應商"
+        VerticalAlignment="Center" VerticalContentAlignment="Center"
+        IsChecked = "{Binding 供應商支援, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}" />
+
+        <!-- -->
+
+        <Label Grid.Column="0"
+          Content="進出庫總表支援:"
+          Style="{StaticResource CustLabel}"
+          VerticalAlignment="Center" VerticalContentAlignment="Center"                    
+          Grid.Row="10" />
+
+
+        <CheckBox Content=""  Grid.Column="1" Grid.Row="10" Name="ck進出庫總表"
+         VerticalAlignment="Center" VerticalContentAlignment="Center"
+         IsChecked = "{Binding 進出庫總表支援, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}" />
+
+        <!-- -->
+
+        <Label Grid.Column="0"
+          Content="挪位支援:"
+          Style="{StaticResource CustLabel}"
+          VerticalAlignment="Center" VerticalContentAlignment="Center"                    
+          Grid.Row="11" />
+
+
+        <CheckBox Content=""  Grid.Column="1" Grid.Row="11" Name="ck挪位"
+         VerticalAlignment="Center" VerticalContentAlignment="Center"
+         IsChecked = "{Binding 挪位支援, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}" />
+
+        <!-- -->
+
+        <Label Grid.Column="0"
+        Content="印表機支援:"
+        Style="{StaticResource CustLabel}"
+        VerticalAlignment="Center" VerticalContentAlignment="Center"                    
+        Grid.Row="12" />
+
+
+        <CheckBox Content=""  Grid.Column="1" Grid.Row="12" Name="ck印表機"
+        VerticalAlignment="Center" VerticalContentAlignment="Center"
+        IsChecked = "{Binding 印表機支援, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}" />
+
+        <!--入庫單必填客戶編號 -->
+        <Label Grid.Column="0"
+         Content="入庫單顯示客戶編號:"
+         Style="{StaticResource CustLabel}"
+         VerticalAlignment="Center" VerticalContentAlignment="Center"                    
+         Grid.Row="13" />
+
+
+        <CheckBox Content=""  Grid.Column="1" Grid.Row="13" Name="ck入庫單顯示客戶編號"
+             VerticalAlignment="Center" VerticalContentAlignment="Center"
+             IsChecked = "{Binding 入庫單顯示客戶編號, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}" />
+
+        <Label Grid.Column="0"
+          Content="入庫單必填客戶編號:"
+          Style="{StaticResource CustLabel}"
+          VerticalAlignment="Center" VerticalContentAlignment="Center"                    
+          Grid.Row="14" />
+
+
+        <CheckBox Content=""  Grid.Column="1" Grid.Row="14" Name="ck入庫單必填客戶編號"
+          VerticalAlignment="Center" VerticalContentAlignment="Center"
+          IsChecked = "{Binding 入庫單必填客戶編號, Mode=TwoWay, NotifyOnValidationError=true, ValidatesOnExceptions=true}" />
+
+        <StackPanel Orientation="Horizontal"
+                         Grid.ColumnSpan="2"
+                         HorizontalAlignment="Center"
+                         Grid.Row="15">
+            <Button Content="取消"
+                    Visibility="Collapsed"
+                         FontSize="12"
+                         Command="{StaticResource CancelCommand}"
+                         Margin="15,10,15,0"
+                         Padding="10,10,10,10"
+                         Background="#FF4362C2"></Button>
+            <Button Content="確認"
+                         FontSize="12"                            
+                         Command="{StaticResource OkCommand}"
+                         Margin="15,10,15,0"
+                         Padding="10,10,10,10"
+                         Background="#FF4362C2"
+                  >
+            </Button>
+        </StackPanel>
+
+    </Grid>
+</UserControl>

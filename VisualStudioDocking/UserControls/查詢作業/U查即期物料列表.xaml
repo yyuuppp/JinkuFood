@@ -1,0 +1,101 @@
+﻿<UserControl x:Class="VisualStudioDocking.UserControls.U查即期物料列表"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:VisualStudioDocking.UserControls"
+             mc:Ignorable="d" 
+             Loaded="Win即期物料列表_Loaded"
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                BorderBrush="#D0D7DE"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="90"/>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="90"/>
+                    <ColumnDefinition Width="240"/>
+                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                           VerticalAlignment="Center"
+                           Text="客戶編號"/>
+
+                <ComboBox x:Name="cbo客戶編號"
+                          Grid.Column="1"
+                          Height="34"
+                          DisplayMemberPath="DisplayText"
+                          SelectedValuePath="客戶編號"
+                          IsEditable="True"
+                          IsTextSearchEnabled="True"
+                          SelectionChanged="cbo客戶編號_SelectionChanged"
+                          KeyDown="InputControl_KeyDown"/>
+
+                <TextBlock Grid.Column="2"
+                           Margin="12,0,0,0"
+                           VerticalAlignment="Center"
+                           Text="物料編號"/>
+
+                <ComboBox x:Name="cbo物料編號"
+                          Grid.Column="3"
+                          Margin="12,0,0,0"
+                          Height="34"
+                          DisplayMemberPath="DisplayText"
+                          SelectedValuePath="物料編號"
+                          IsEditable="True"
+                          IsTextSearchEnabled="True"
+                          KeyDown="InputControl_KeyDown"/>
+
+                <Button x:Name="btnSearch"
+                        Grid.Column="4"
+                        Margin="16,0,0,0"
+                        Height="34"
+                        Content="查詢物料"
+                        Click="btnSearch_Click"/>
+
+                <Button x:Name="btn清除"
+                        Grid.Column="5"
+                        Margin="8,0,0,0"
+                        Height="34"
+                        Content="清除"
+                        Click="btn清除_Click"/>
+
+                <Button x:Name="btn輸出報表"
+                        Grid.Column="6"
+                        Margin="8,0,0,0"
+                        Height="34"
+                        Content="輸出報表"
+                        Click="btn輸出報表_Click"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2"
+                BorderBrush="#D0D7DE"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="6">
+            <DataGrid x:Name="grid物料"
+                      AutoGenerateColumns="True"
+                      IsReadOnly="True"
+                      HeadersVisibility="All"
+                      GridLinesVisibility="All"
+                      SelectionMode="Extended"
+                      SelectionUnit="FullRow"
+                      MouseRightButtonUp="grid物料_MouseRightButtonUp"/>
+        </Border>
+    </Grid>
+</UserControl>
