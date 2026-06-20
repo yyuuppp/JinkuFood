@@ -20,16 +20,26 @@
              Background="{DynamicResource MaterialDesignPaper}"
              FontFamily="{DynamicResource MaterialDesignFont}">
     <UserControl.Resources>
-        <RoutedUICommand x:Key="DeleteCommand"
-                         Text="Delete" />
-        <RoutedUICommand x:Key="UpdateCommand"
-                         Text="Update" />
-        <RoutedUICommand x:Key="AddCommand"
-                         Text="Add" />
-        <RoutedUICommand x:Key="ImportCommand"
-                         Text="Import" />
-        <CollectionViewSource x:Key="customerViewSource"
-                              d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:Customer}}" />
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/WarehouseSharedStyles.xaml"></ResourceDictionary>
+            </ResourceDictionary.MergedDictionaries>
+
+
+
+            <RoutedUICommand x:Key="DeleteCommand"
+                  Text="Delete" />
+            <RoutedUICommand x:Key="UpdateCommand"
+                  Text="Update" />
+            <RoutedUICommand x:Key="AddCommand"
+                  Text="Add" />
+            <RoutedUICommand x:Key="ImportCommand"
+                  Text="Import" />
+            <CollectionViewSource x:Key="customerViewSource"
+                       d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:Customer}}" />
+
+        </ResourceDictionary>
+
     </UserControl.Resources>
     <UserControl.CommandBindings>
         <CommandBinding Command="{StaticResource DeleteCommand}"
@@ -95,8 +105,8 @@
             <Rectangle />
         </StackPanel>-->
 
-
-        <control:FilterDataGrid x:Name="customerDataGrid"
+        <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}" Margin="0">
+            <control:FilterDataGrid x:Name="customerDataGrid"
                       Grid.Row="1"
                       AutoGenerateColumns="False"
                       CanUserAddRows="false"
@@ -117,51 +127,51 @@
                       ScrollViewer.HorizontalScrollBarVisibility="Auto"
                                
                       >
-            <control:FilterDataGrid.Columns>
-                <!--<DataGridTextColumn Binding="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, 
+                <control:FilterDataGrid.Columns>
+                    <!--<DataGridTextColumn Binding="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, 
                         Converter={converter:RowToIndexConverter}}" />-->
 
-                <control:DataGridTextColumn x:Name="客戶編號Column"
+                    <control:DataGridTextColumn x:Name="客戶編號Column"
                                         Binding="{Binding 客戶編號}"
                                         Header="客戶編號"
                                         Width="Auto" IsColumnFiltered="True"/>
-                <control:DataGridTextColumn x:Name="客戶名Column"
+                    <control:DataGridTextColumn x:Name="客戶名Column"
                                         Binding="{Binding 客戶名}"
                                         Header="客戶名"
                                         Width="Auto" IsColumnFiltered="True" />
 
-                <control:DataGridTextColumn x:Name="統一編號Column"
+                    <control:DataGridTextColumn x:Name="統一編號Column"
                                         Binding="{Binding 統一編號}"
                                         Header="統一編號"
                                         Width="Auto" IsColumnFiltered="True"/>
 
-                <control:DataGridTextColumn x:Name="送貨地址Column"
+                    <control:DataGridTextColumn x:Name="送貨地址Column"
                                         Binding="{Binding 送貨地址}"
                                         Header="送貨地址"
                                         Width="Auto" IsColumnFiltered="True"/>
 
-                <control:DataGridTextColumn x:Name="聯絡人Column"
+                    <control:DataGridTextColumn x:Name="聯絡人Column"
                                         Binding="{Binding 聯絡人}"
                                         Header="聯絡人"
                                         Width="Auto" IsColumnFiltered="True"/>
 
 
-                <control:DataGridTextColumn x:Name="電話Column"
+                    <control:DataGridTextColumn x:Name="電話Column"
                                         Binding="{Binding 電話}"
                                         Header="電話"
                                         Width="Auto" IsColumnFiltered="True"/>
 
 
-                <control:DataGridTextColumn x:Name="傳真Column"
+                    <control:DataGridTextColumn x:Name="傳真Column"
                                         Binding="{Binding 傳真}"
                                         Header="傳真"
                                         Width="Auto" IsColumnFiltered="True"/>
 
-            </control:FilterDataGrid.Columns>
-        </control:FilterDataGrid>
+                </control:FilterDataGrid.Columns>
+            </control:FilterDataGrid>
 
 
-
+        </Border>
     </Grid>
 
 

@@ -419,6 +419,7 @@
     <Compile Include="GetAllMembers_Result.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="Helpers\DataGridRightClickCopyBehavior.cs" />
     <Compile Include="HisBillingList.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -435,6 +436,9 @@
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="HisMiscellaneousListOrder.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HisPalletRentalOutLog.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="HisPalletRentalOutStatistic.cs">
@@ -462,6 +466,9 @@
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="HisStorageStatistic.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="HisStorageTransactionLog.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="InventoryList.cs">
@@ -632,6 +639,12 @@
     <Compile Include="PBModel\ProgressBarViewModel.cs" />
     <Compile Include="PBModel\RelayCommand.cs" />
     <Compile Include="PBModel\ViewModelBase.cs" />
+    <Compile Include="PrintTemplate.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PrintTemplateColumn.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="SerialNo.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -724,6 +737,25 @@
     </Compile>
     <Compile Include="UserControls\UC_00出庫單狀態_單號列表.xaml.cs">
       <DependentUpon>UC_00出庫單狀態_單號列表.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\基本資料設定\ExportTemplateHelper.cs" />
+    <Compile Include="UserControls\基本資料設定\UC_01設定_公司功能設定.xaml.cs">
+      <DependentUpon>UC_01設定_公司功能設定.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\基本資料設定\UC_01設定_公司資料管理.xaml.cs">
+      <DependentUpon>UC_01設定_公司資料管理.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\基本資料設定\W選擇列印模板.xaml.cs">
+      <DependentUpon>W選擇列印模板.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\基本資料設定\U設定_列印模板設定.xaml.cs">
+      <DependentUpon>U設定_列印模板設定.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\基本資料設定\W設定_列印模板修改.xaml.cs">
+      <DependentUpon>W設定_列印模板修改.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\基本資料設定\W設定_列印模板新增.xaml.cs">
+      <DependentUpon>W設定_列印模板新增.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\客戶專區\結帳作業\W結帳單項目勾選.xaml.cs">
       <DependentUpon>W結帳單項目勾選.xaml</DependentUpon>
@@ -1215,6 +1247,30 @@
     <Page Include="UserControls\UC_00出庫單狀態_單號列表.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\基本資料設定\UC_01設定_公司功能設定.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\基本資料設定\UC_01設定_公司資料管理.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\基本資料設定\W選擇列印模板.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\基本資料設定\U設定_列印模板設定.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\基本資料設定\W設定_列印模板修改.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\基本資料設定\W設定_列印模板新增.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="UserControls\客戶專區\結帳作業\W結帳單項目勾選.xaml">
       <SubType>Designer</SubType>

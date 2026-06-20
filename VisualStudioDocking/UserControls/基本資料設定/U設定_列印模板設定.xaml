@@ -1,0 +1,70 @@
+﻿<UserControl x:Class="VisualStudioDocking.UserControls.基本資料設定.U設定_列印模板設定"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:VisualStudioDocking.UserControls.基本資料設定"
+             mc:Ignorable="d" 
+             d:DesignHeight="650" d:DesignWidth="700"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+             TextElement.FontWeight="Regular"
+             TextElement.FontSize="13"
+             TextOptions.TextFormattingMode="Ideal"
+             TextOptions.TextRenderingMode="Auto"
+             Background="{DynamicResource MaterialDesignPaper}"
+             FontFamily="{DynamicResource MaterialDesignFont}">
+    
+        <Grid Margin="15">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <Button Content="新增模板"
+                    Width="100"
+                    Height="35"
+                    Margin="0,0,10,0"
+                    Click="btn新增_Click"/>
+
+                <Button Content="修改模板"
+                    Width="100"
+                    Height="35"
+                    Margin="0,0,10,0"
+                    Click="btn修改_Click"/>
+
+                <Button Content="刪除模板"
+                    Width="100"
+                    Height="35"
+                    Margin="0,0,10,0"
+                    Click="btn刪除_Click"/>
+
+                <Button Content="重新整理"
+                    Width="100"
+                    Height="35"
+                    Click="btn重新整理_Click"/>
+            </StackPanel>
+
+            <DataGrid x:Name="dg模板"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  CanUserSortColumns="True"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow">
+                <DataGrid.Columns>
+                <DataGridTextColumn Header="模板ID" Binding="{Binding TemplateId}" SortMemberPath="TemplateId" Width="80"/>
+                <DataGridTextColumn Header="模板名稱" Binding="{Binding TemplateName}"  SortMemberPath="TemplateName" Width="220"/>
+                <DataGridTextColumn Header="來源資料表"
+                    Binding="{Binding SourceTableDisplayName}"
+                    SortMemberPath="SourceTableDisplayName"
+                    Width="180"/>
+                <DataGridTextColumn Header="備註" Binding="{Binding Remark}" SortMemberPath="Remark" Width="*"/>
+                <DataGridTextColumn Header="建立時間" Binding="{Binding CreatedAt}" SortMemberPath="CreatedAt" Width="160"/>
+                <DataGridTextColumn Header="更新時間" Binding="{Binding UpdatedAt}" SortMemberPath="UpdatedAt" Width="160"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </UserControl>

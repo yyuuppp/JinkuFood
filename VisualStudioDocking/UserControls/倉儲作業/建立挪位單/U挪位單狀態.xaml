@@ -139,7 +139,7 @@
                               ScrollViewer.CanContentScroll="True"
                               ScrollViewer.VerticalScrollBarVisibility="Auto"
                               ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                              CellStyle="{StaticResource ForceLeftCellStyle}"
+                               
                               MinHeight="520">
 
                         <i:Interaction.Behaviors>

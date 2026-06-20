@@ -7,7 +7,14 @@
              mc:Ignorable="d"
              d:DesignHeight="1500"
              d:DesignWidth="1400"
-             Background="#F5F7FA">
+            xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+            TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+            TextElement.FontWeight="Regular"
+            TextElement.FontSize="13"
+            TextOptions.TextFormattingMode="Ideal"
+            TextOptions.TextRenderingMode="Auto"
+            Background="{DynamicResource MaterialDesignPaper}"
+            FontFamily="{DynamicResource MaterialDesignFont}">
 
     <UserControl.Resources>
         <ResourceDictionary>
@@ -68,11 +75,10 @@
                                 Style="{StaticResource PrimaryButtonStyle}"
                                 Click="btn搜尋_Click"/>
 
-                        <Button x:Name="btn匯出"
-                                Content="匯出入庫單"
-                                Style="{StaticResource ActionButtonStyle}"
-                                Visibility="Collapsed"
-                                Click="btn匯出_Click"/>
+                        <Button x:Name="btn樣板匯出"
+                                Content="樣板匯出"
+                                Style="{StaticResource PrimaryButtonStyle}"                                
+                                Click="btn樣板匯出_Click"/>
                     </WrapPanel>
 
                     <WrapPanel Grid.Row="2" VerticalAlignment="Center">

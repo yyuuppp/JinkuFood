@@ -74,7 +74,6 @@ namespace VisualStudioDocking
         public virtual DbSet<StockOutRequestListPalletHistory> StockOutRequestListPalletHistories { get; set; }
         public virtual DbSet<StorageStatistic> StorageStatistics { get; set; }
         public virtual DbSet<StorageTransactionLog> StorageTransactionLogs { get; set; }
-        public virtual DbSet<Unit> Units { get; set; }
         public virtual DbSet<Vendor> Vendors { get; set; }
         public virtual DbSet<Version> Versions { get; set; }
         public virtual DbSet<BillingListDetails_Mis> BillingListDetails_Mis { get; set; }
@@ -116,6 +115,11 @@ namespace VisualStudioDocking
         public virtual DbSet<ViewForStockInListMaterialHistory> ViewForStockInListMaterialHistories { get; set; }
         public virtual DbSet<ViewForStockOutListMaterial> ViewForStockOutListMaterials { get; set; }
         public virtual DbSet<ViewForStockOutListMaterialHistory> ViewForStockOutListMaterialHistories { get; set; }
+        public virtual DbSet<HisPalletRentalOutLog> HisPalletRentalOutLogs { get; set; }
+        public virtual DbSet<HisStorageTransactionLog> HisStorageTransactionLogs { get; set; }
+        public virtual DbSet<Unit> Units { get; set; }
+        public virtual DbSet<PrintTemplate> PrintTemplates { get; set; }
+        public virtual DbSet<PrintTemplateColumn> PrintTemplateColumns { get; set; }
     
         public virtual int DailyProcedure產生到今日的30天歷史庫存統計表()
         {

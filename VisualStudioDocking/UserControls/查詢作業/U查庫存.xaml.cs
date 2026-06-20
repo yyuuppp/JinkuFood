@@ -30,7 +30,8 @@ using VisualStudioDocking.Model.SQLDB;
 using VisualStudioDocking.PagingDatagrid;
 using VisualStudioDocking.PBModel;
 using VisualStudioDocking.ViewModel;
-
+using System.Data.Entity;
+using VisualStudioDocking.UserControls.基本資料設定;
 namespace VisualStudioDocking.UserControls
 {
     /// <summary>
@@ -396,9 +397,57 @@ namespace VisualStudioDocking.UserControls
 
         }
 
-        DataTable thetable = new DataTable(); 
+        DataTable thetable = new DataTable();
 
         private void ExportCommandHandler(object sender, ExecutedRoutedEventArgs e)
+        {
+            CultureInfo defined = new CultureInfo("en-US");
+
+            defined.DateTimeFormat.ShortDatePattern = "yyyy/MM/dd";
+            defined.DateTimeFormat.LongTimePattern = "HH:mm:ss";
+
+            Thread.CurrentThread.CurrentCulture = defined;
+
+            if (thetable == null || thetable.Rows.Count <= 0)
+            {
+                MaterialMessageBox.ShowError("無庫存資料!");
+                return;
+            }
+
+            W選擇列印模板 win = new W選擇列印模板("Material");
+            win.Owner = Window.GetWindow(this);
+
+            bool? result = win.ShowDialog();
+
+            if (result != true)
+                return;
+
+            try
+            {
+                List<ExportTemplateColumnInfo> templateColumns = GetTemplateColumns(win.SelectedTemplateId);
+
+                if (templateColumns == null || templateColumns.Count == 0)
+                {
+                    MaterialMessageBox.ShowError("此模板沒有設定任何欄位!");
+                    return;
+                }
+
+                DataTable exportTable = BuildExportTableByTemplate(thetable, templateColumns);
+
+                if (exportTable.Columns.Count == 0)
+                {
+                    MaterialMessageBox.ShowError("模板欄位與庫存資料欄位不相符，無法匯出!");
+                    return;
+                }
+
+                ExcelHelpers.ExportToExcel(exportTable, win.SelectedTemplateName);
+            }
+            catch (Exception ex)
+            {
+                MaterialMessageBox.ShowError("匯出失敗：" + ex.Message);
+            }
+        }
+        private void ExportCommandHandlerOld(object sender, ExecutedRoutedEventArgs e)
         {
             CultureInfo defined = new CultureInfo("en-US");
 
@@ -422,58 +471,118 @@ namespace VisualStudioDocking.UserControls
             }
 
             DataTable table = thetable;// pallet.ToDataTable();
-            if (table.Columns.Contains("管制碼"))
-            {
-                table.Columns["管制碼"].ColumnName = "製令單";
-            }
-            if (table.Columns.Contains("合約編號"))
-            {
-                int i = table.Columns["合約編號"].Ordinal;
-                table.Columns.RemoveAt(i);
-            }
-            if (table.Columns.Contains("合約明細名稱"))
-            {
-                int i = table.Columns["合約明細名稱"].Ordinal;
-                table.Columns.RemoveAt(i);
-            }
-            if (table.Columns.Contains("到期通知"))
-            {
-                int i = table.Columns["到期通知"].Ordinal;
-                table.Columns.RemoveAt(i);
-            }
-            if (table.Columns.Contains("棧板類型"))
-            {
-                int i = table.Columns["棧板類型"].Ordinal;
-                table.Columns.RemoveAt(i);
-            }
-            if (table.Columns.Contains("租賃棧板"))
-            {
-                int i = table.Columns["租賃棧板"].Ordinal;
-                table.Columns.RemoveAt(i);
-            }
+            //if (table.Columns.Contains("管制碼"))
+            //{
+            //    table.Columns["管制碼"].ColumnName = "製令單";
+            //}
+            //if (table.Columns.Contains("合約編號"))
+            //{
+            //    int i = table.Columns["合約編號"].Ordinal;
+            //    table.Columns.RemoveAt(i);
+            //}
+            //if (table.Columns.Contains("合約明細名稱"))
+            //{
+            //    int i = table.Columns["合約明細名稱"].Ordinal;
+            //    table.Columns.RemoveAt(i);
+            //}
+            //if (table.Columns.Contains("到期通知"))
+            //{
+            //    int i = table.Columns["到期通知"].Ordinal;
+            //    table.Columns.RemoveAt(i);
+            //}
+            //if (table.Columns.Contains("棧板類型"))
+            //{
+            //    int i = table.Columns["棧板類型"].Ordinal;
+            //    table.Columns.RemoveAt(i);
+            //}
+            //if (table.Columns.Contains("租賃棧板"))
+            //{
+            //    int i = table.Columns["租賃棧板"].Ordinal;
+            //    table.Columns.RemoveAt(i);
+            //}
 
-            if (table.Columns.Contains("有效期限"))
-            {
-                int i = table.Columns["有效期限"].Ordinal;
-                table.Columns.RemoveAt(i);
-            }
+            //if (table.Columns.Contains("有效期限"))
+            //{
+            //    int i = table.Columns["有效期限"].Ordinal;
+            //    table.Columns.RemoveAt(i);
+            //}
 
-            if (table.Columns.Contains("製造日期"))
-            {
-                int i = table.Columns["製造日期"].Ordinal;
-                table.Columns.RemoveAt(i);
-            }
-            if (table.Columns.Contains("收貨日期"))
-            {
-                int i = table.Columns["收貨日期"].Ordinal;
-                table.Columns.RemoveAt(i);
-            }
+            //if (table.Columns.Contains("製造日期"))
+            //{
+            //    int i = table.Columns["製造日期"].Ordinal;
+            //    table.Columns.RemoveAt(i);
+            //}
+            //if (table.Columns.Contains("收貨日期"))
+            //{
+            //    int i = table.Columns["收貨日期"].Ordinal;
+            //    table.Columns.RemoveAt(i);
+            //}
             ExcelHelpers.ExportToExcel(table, "庫存");
         }
+        private List<ExportTemplateColumnInfo> GetTemplateColumns(int templateId)
+        {
+            using (TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString()))
+            {
+                var columns = db.PrintTemplateColumns
+                    .Where(x => x.TemplateId == templateId && x.IsVisible)
+                    .OrderBy(x => x.SortOrder)
+                    .Select(x => new ExportTemplateColumnInfo
+                    {
+                        ColumnName = x.ColumnName,
+                        DisplayName = x.DisplayName,
+                        SortOrder = x.SortOrder
+                    })
+                    .ToList();
 
-       
+                return columns;
+            }
+        }
+
+        private DataTable BuildExportTableByTemplate(DataTable sourceTable, List<ExportTemplateColumnInfo> templateColumns)
+        {
+            DataTable exportTable = new DataTable();
+
+            foreach (ExportTemplateColumnInfo col in templateColumns)
+            {
+                if (sourceTable.Columns.Contains(col.ColumnName))
+                {
+                    string displayName = string.IsNullOrWhiteSpace(col.DisplayName)
+                        ? col.ColumnName
+                        : col.DisplayName;
+
+                    exportTable.Columns.Add(displayName);
+                }
+            }
+
+            foreach (DataRow sourceRow in sourceTable.Rows)
+            {
+                DataRow newRow = exportTable.NewRow();
+
+                foreach (ExportTemplateColumnInfo col in templateColumns)
+                {
+                    if (sourceTable.Columns.Contains(col.ColumnName))
+                    {
+                        string displayName = string.IsNullOrWhiteSpace(col.DisplayName)
+                            ? col.ColumnName
+                            : col.DisplayName;
+
+                        newRow[displayName] = sourceRow[col.ColumnName];
+                    }
+                }
+
+                exportTable.Rows.Add(newRow);
+            }
+
+            return exportTable;
+        }
+
     }
 
 
-   
+    public class ExportTemplateColumnInfo
+    {
+        public string ColumnName { get; set; }
+        public string DisplayName { get; set; }
+        public int SortOrder { get; set; }
+    }
 }

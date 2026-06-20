@@ -21,6 +21,11 @@
              Background="{DynamicResource MaterialDesignPaper}"
              FontFamily="{DynamicResource MaterialDesignFont}">
     <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/WarehouseSharedStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+       
         <RoutedUICommand x:Key="searchCommand"
                          Text="Search" />
 
@@ -28,6 +33,7 @@
                               d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:ChgLocListHistory}}" />
 
         <!--<Paging:PagingViewModel x:Key="pagingviewmodel" />-->
+        </ResourceDictionary>
     </UserControl.Resources>
     <UserControl.CommandBindings>
 
@@ -170,8 +176,9 @@
                 ></TextBox>
 
         </Grid>
-        
-        <DataGrid x:Name="rePortDataGrid"
+
+        <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Margin="0">
+            <DataGrid x:Name="rePortDataGrid"
                   Grid.Row="2"
                   CellStyle="{StaticResource Body_Content_DataGrid_Centering}"
                   model:DataGridBehavior.DisplayRowNumber="True"
@@ -187,102 +194,102 @@
                   IsReadOnly="true"
                   DataContext="{Binding pagingviewmodel}"      
                   ItemsSource="{Binding DataCollection}">
-            <DataGrid.ContextMenu>
-                <ContextMenu>
-                    <MenuItem Command="Copy" />
-                </ContextMenu>
-            </DataGrid.ContextMenu>
+                <DataGrid.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Command="Copy" />
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
 
-            <DataGrid.Columns>
-                <DataGridTextColumn x:Name="物料編號Column"
+                <DataGrid.Columns>
+                    <DataGridTextColumn x:Name="物料編號Column"
                                     Binding="{Binding 物料編號}"
                                     Header="物料編號"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                     IsReadOnly="true" />
-                <DataGridTextColumn x:Name="物料品名Column"
+                    <DataGridTextColumn x:Name="物料品名Column"
                                     Binding="{Binding 物料品名}"
                                     Header="物料品名"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                     IsReadOnly="true" />
 
-                <DataGridTextColumn x:Name="庫存Column"
+                    <DataGridTextColumn x:Name="庫存Column"
                                     Binding="{Binding 庫存}"
                                     Header="庫存"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                     IsReadOnly="true" />
 
-                <DataGridTextColumn x:Name="總入庫數量Column"
+                    <DataGridTextColumn x:Name="總入庫數量Column"
                                     Binding="{Binding 總入庫數量}"
                                     Header="總入庫數量"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                     IsReadOnly="true" />
 
-                <DataGridTextColumn x:Name="總出庫數量Column"
+                    <DataGridTextColumn x:Name="總出庫數量Column"
                                     Binding="{Binding 總出庫數量}"
                                     Header="總出庫數量"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                                     IsReadOnly="true" />
-            </DataGrid.Columns>
-        </DataGrid>
+                </DataGrid.Columns>
+            </DataGrid>
 
-
+        </Border>
         <StackPanel x:Name="spPaging"
                         Grid.Row="3" 
                         DataContext="{Binding pagingviewmodel}"                
                         HorizontalAlignment="Right"  Orientation="Horizontal">
 
-            <TextBlock Text="Records per page" VerticalAlignment="Center" Margin="5"/>
+                <TextBlock Text="Records per page" VerticalAlignment="Center" Margin="5"/>
 
-            <ComboBox Margin="5"  Width="100" SelectedItem="{Binding SelectedRecord,UpdateSourceTrigger=PropertyChanged}">
+                <ComboBox Margin="5"  Width="100" SelectedItem="{Binding SelectedRecord,UpdateSourceTrigger=PropertyChanged}">
 
-                <sys:Int32>10</sys:Int32>
+                    <sys:Int32>10</sys:Int32>
 
-                <sys:Int32>15</sys:Int32>
+                    <sys:Int32>15</sys:Int32>
 
-                <sys:Int32>20</sys:Int32>
+                    <sys:Int32>20</sys:Int32>
 
-                <sys:Int32>25</sys:Int32>
+                    <sys:Int32>25</sys:Int32>
 
-                <sys:Int32>50</sys:Int32>
+                    <sys:Int32>50</sys:Int32>
 
-            </ComboBox>
+                </ComboBox>
 
-            <Button Content="&lt;&lt;" Width="40" IsEnabled="{Binding IsFirstEnabled}"
+                <Button Content="&lt;&lt;" Width="40" IsEnabled="{Binding IsFirstEnabled}"
                             Style="{x:Null}"
                             ToolTip="First page" Margin="5" Command="{Binding FirstCommand}"/>
 
-            <Button Content="&lt;" Width="40" Margin="5" IsEnabled="{Binding IsPreviousEnabled}"
+                <Button Content="&lt;" Width="40" Margin="5" IsEnabled="{Binding IsPreviousEnabled}"
                             Style="{x:Null}"
                 ToolTip="Previous page" Command="{Binding PreviousCommand}"/>
 
-            <TextBlock VerticalAlignment="Center">
+                <TextBlock VerticalAlignment="Center">
 
-                <TextBlock.Text>
+                    <TextBlock.Text>
 
-                    <MultiBinding StringFormat="{} {0} of {1}">
+                        <MultiBinding StringFormat="{} {0} of {1}">
 
-                        <Binding Path="CurrentPage"/>
+                            <Binding Path="CurrentPage"/>
 
-                        <Binding Path="NumberOfPages"/>
+                            <Binding Path="NumberOfPages"/>
 
-                    </MultiBinding>
+                        </MultiBinding>
 
-                </TextBlock.Text>
+                    </TextBlock.Text>
 
-            </TextBlock>
+                </TextBlock>
 
 
 
-            <Button Content=">" Width="40" Margin="5" IsEnabled="{Binding IsNextEnabled}"  Style="{x:Null}"
+                <Button Content=">" Width="40" Margin="5" IsEnabled="{Binding IsNextEnabled}"  Style="{x:Null}"
 
                 ToolTip="Next page"  Command="{Binding NextCommand}"/>
 
-            <Button Content=">>" Width="40" Margin="5" IsEnabled="{Binding IsLastEnabled}" Style="{x:Null}"
+                <Button Content=">>" Width="40" Margin="5" IsEnabled="{Binding IsLastEnabled}" Style="{x:Null}"
 
                 ToolTip="Last page" Command="{Binding LastCommand}"/>
 
-        </StackPanel>
-
+            </StackPanel>
+     
 
     </Grid >
 </UserControl>

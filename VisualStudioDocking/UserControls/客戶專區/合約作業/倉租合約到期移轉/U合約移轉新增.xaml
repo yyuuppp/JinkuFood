@@ -5,8 +5,22 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:local="clr-namespace:VisualStudioDocking.UserControls.客戶端作業"
              mc:Ignorable="d"
-             FontSize="14">
-
+             
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+            TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+            TextElement.FontWeight="Regular"
+            TextElement.FontSize="13"
+            TextOptions.TextFormattingMode="Ideal"
+            TextOptions.TextRenderingMode="Auto"
+            Background="{DynamicResource MaterialDesignPaper}"
+            FontFamily="{DynamicResource MaterialDesignFont}">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/WarehouseSharedStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -127,10 +141,7 @@
 
         <!-- 下方資料表 -->
         <Border Grid.Row="2"
-                BorderBrush="#D9D9D9"
-                BorderThickness="1"
-                CornerRadius="4"
-                Background="White">
+                Style="{StaticResource CardBorderStyle}" Margin="0">
             <DataGrid x:Name="grid物料"
                       AutoGenerateColumns="False"
                       CanUserAddRows="False"

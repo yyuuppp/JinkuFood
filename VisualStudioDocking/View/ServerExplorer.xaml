@@ -46,6 +46,22 @@
                                      IsExpanded="True"                                     
                                      DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/data.png">
 
+
+                <telerik:RadTreeViewItem Name="tvitem公司管理"
+                             Header="公司管理"
+                             IsExpanded="True"
+                             DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/data.png">
+
+                    <telerik:RadTreeViewItem Name="tvitem公司資料管理"
+                                 Header="公司資料管理"
+                                 DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/SolutionExplorer/icon5.png" />
+
+                    <telerik:RadTreeViewItem Name="tvitem公司功能設定"
+                                 Header="公司功能設定"
+                                 DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/SolutionExplorer/icon5.png" />
+
+                </telerik:RadTreeViewItem>
+
                 <telerik:RadTreeViewItem Name="tvitem員工管理" 
                                          Header="員工管理"
                                          IsExpanded="True"
@@ -58,27 +74,26 @@
                                              DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/SolutionExplorer/icon5.png" />
                 </telerik:RadTreeViewItem>
                 
-                <!--<telerik:RadTreeViewItem Header="客戶管理"
-                                         Name="tvitem客戶管理"
-                                         DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/SolutionExplorer/icon5.png" />
-                <telerik:RadTreeViewItem Header="供應商管理"
-                                         Name="tvitem供應商管理"
-                                         DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/SolutionExplorer/icon5.png" />
-                <telerik:RadTreeViewItem Header="物料管理"
-                                         Name="tvitem物料管理"
-                                         DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/SolutionExplorer/icon5.png" />-->
                 <telerik:RadTreeViewItem Header="儲位建構"
                                          Name="tvitem儲位建構"
                                          DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/SolutionExplorer/icon5.png" />
-                
-                <telerik:RadTreeViewItem Header="資料庫設定"
-                                         Name="tvitem資料庫設定"
-                                         DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/ServerExplorer/servers.png" />
 
-                <telerik:RadTreeViewItem Header="系統參數設定"
-                          Name="tvitem系統參數設定"
-                          DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/ServerExplorer/servers.png" />
+                <telerik:RadTreeViewItem Header="列印模板設定"
+                         Name="tvitem列印模板設定"
+                         DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/SolutionExplorer/icon5.png" />
 
+
+                <telerik:RadTreeViewItem Name="tvitem系統設定"
+                         Header="系統設定"
+                         IsExpanded="True">
+
+                    <telerik:RadTreeViewItem Name="tvitem系統參數設定"
+                             Header="系統參數設定" />
+
+                    <telerik:RadTreeViewItem Name="tvitem資料庫設定"
+                             Header="資料庫設定" />
+
+                </telerik:RadTreeViewItem>
             </telerik:RadTreeViewItem>
 
             <telerik:RadTreeViewItem Name="tvitem倉儲作業" Header="倉儲作業"
@@ -119,7 +134,22 @@
                                              DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/ServerExplorer/00-History.png" />
             
                 </telerik:RadTreeViewItem>
-                
+                <telerik:RadTreeViewItem Name="tvitem轉車作業" Header="轉車作業"
+                            IsExpanded="True"
+                            DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/data.png"
+                            >
+                    <telerik:RadTreeViewItem Header="建立轉車單"
+                                Name="tvitem建立轉車單"
+                                DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/ServerExplorer/00-FileMedicalSolid.png" />
+                  
+                    <telerik:RadTreeViewItem Header="轉車單管理"
+                                Name="tvitem轉車單管理"
+                                DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/ServerExplorer/00-ThListSolid.png" />
+                    <telerik:RadTreeViewItem Header="轉車單歷史資料"
+                                Name="tvitem轉車單歷史資料"
+                                DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/ServerExplorer/00-History.png" />
+
+                </telerik:RadTreeViewItem>
                 <telerik:RadTreeViewItem Name="tvitem需求作業" Header="需求作業"
                   IsExpanded="false"  
                   DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/data.png"
@@ -151,9 +181,9 @@
                     <telerik:RadTreeViewItem Header="挪位單狀態"
                                              Name="tvitem挪位單狀態"
                                              DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/ServerExplorer/00-FileMedicalSolid.png" />
-                
-                    <telerik:RadTreeViewItem Header="挪位歷史資料"
-                                             Name="tvitem挪位歷史資料"
+
+                    <telerik:RadTreeViewItem Header="挪位單歷史資料"
+                                             Name="tvitem挪位單歷史資料"
                                              DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/ServerExplorer/00-History.png" />
                 </telerik:RadTreeViewItem>
 
@@ -204,22 +234,22 @@
                                 DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/ServerExplorer/00-ThListSolid.png"
                          />
                     </telerik:RadTreeViewItem>
-                    <telerik:RadTreeViewItem Name="tvitem報表作業" Header="報表作業"
+                <telerik:RadTreeViewItem Name="tvitem報表作業" Header="報表作業"
                             IsExpanded="True"
                             DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/data.png"
                             >
-                                            <telerik:RadTreeViewItem Header="日出入明細"
+                    <telerik:RadTreeViewItem Header="日出入明細"
                                                     Name="tvitem日出入明細"
                                                     DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/ServerExplorer/00-FileMedicalSolid.png"
                                                      />
-                                            <telerik:RadTreeViewItem Header="庫存明細"
+                    <telerik:RadTreeViewItem Header="庫存明細"
                                                         Name="tvitem庫存明細"                                         
                                                         DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/ServerExplorer/00-ThListSolid.png"
                                                  />
-                                             
-                    </telerik:RadTreeViewItem>
-              
-                    <telerik:RadTreeViewItem Name="tvitem修改作業" Header="修改作業"
+ 
+                </telerik:RadTreeViewItem>  
+
+                <telerik:RadTreeViewItem Name="tvitem修改作業" Header="修改作業"
                             IsExpanded="True"
                             DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/data.png"
                             >
@@ -250,7 +280,7 @@
                              Name="tvitem物料建構"
                              DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/ServerExplorer/00-FileMedicalSolid.png" />
                     <telerik:RadTreeViewItem Header="物料建構更改紀錄"
-                             Name="物料建構更改紀錄"
+                             Name="tvitem物料建構更改紀錄"
                              DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/ServerExplorer/00-FileMedicalSolid.png" />
                     <telerik:RadTreeViewItem Header="物料棧板設定"
                              Name="tvitem物料棧板設定"
@@ -307,7 +337,7 @@
                     </telerik:RadTreeViewItem>
 
                     <telerik:RadTreeViewItem Header="庫存物料移轉"
-                             
+                             Name="tvitem庫存物料移轉"
                              DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/ServerExplorer/00-data.png" >
                         <telerik:RadTreeViewItem Header="新增庫存移轉"
 									 Name="tvitem新增庫存移轉"
@@ -325,17 +355,18 @@
                              DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/ServerExplorer/00-data.png" >
 
                     <telerik:RadTreeViewItem Header="結帳單管理"
-									  
+									  Name="tvitem結帳單管理"
 									 DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/ServerExplorer/00-FileMedicalSolid.png" />
                     <telerik:RadTreeViewItem Header="雜項單明細"
-									 
+									 Name="tvitem雜項單明細"
 									 DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/ServerExplorer/00-FileMedicalSolid.png" />
                 </telerik:RadTreeViewItem>
 
             </telerik:RadTreeViewItem>
 
 
-            <telerik:RadTreeViewItem Header="統計資料"                                     
+            <telerik:RadTreeViewItem Header="統計資料"        
+                         Name="tvitem統計資料"              
                          IsExpanded="True"
                          DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/data.png"
                          >
@@ -355,6 +386,7 @@
 
             </telerik:RadTreeViewItem>
             <telerik:RadTreeViewItem Name="tvitem查詢作業" Header="查詢作業"
+                                       
                                      IsExpanded="True"
                                      DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/data.png">
                 <telerik:RadTreeViewItem Header="查詢庫存物料"

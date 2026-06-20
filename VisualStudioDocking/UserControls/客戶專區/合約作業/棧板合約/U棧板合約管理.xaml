@@ -5,23 +5,30 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:VisualStudioDocking.UserControls.客戶端作業"
              mc:Ignorable="d" 
-             d:DesignHeight="600" d:DesignWidth="1000">
- 
+             d:DesignHeight="600" d:DesignWidth="1000"
+             TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+             TextElement.FontWeight="Regular"
+             TextElement.FontSize="13"
+             TextOptions.TextFormattingMode="Ideal"
+             TextOptions.TextRenderingMode="Auto"
+             Background="{DynamicResource MaterialDesignPaper}"
+             FontFamily="{DynamicResource MaterialDesignFont}">
 
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
 
-            <!-- 上方工具列 -->
-            <StackPanel Orientation="Horizontal" Margin="10">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-                <TextBlock Text="客戶編號"
+        <!-- 上方工具列 -->
+        <StackPanel Orientation="Horizontal" Margin="10">
+
+            <TextBlock Text="客戶編號"
                        VerticalAlignment="Center"
                        Margin="0,0,10,0"/>
 
-            
+
             <ComboBox x:Name="cbo客戶編號"
                 Width="225"
                 Margin="0,0,20,0"       
@@ -42,33 +49,37 @@
                     </DataTemplate>
                 </ComboBox.ItemTemplate>
             </ComboBox>
-                
+
             <Button Content="過濾"
                     Margin="10,0"
                     Click="btn過濾_Click"/>
 
-                <Button Content="+建立"
+            <Button Content="+建立"
                     Margin="10,0"
                     Click="btn建立_Click"/>
 
-                <Button Content="*修改"
+            <Button Content="*修改"
                     Margin="10,0"
                     Click="btn修改_Click"/>
 
-                <Button Content="-刪除"
+            <Button Content="-刪除"
                     Margin="10,0"
                     Click="btn刪除_Click"/>
 
-                <Button Content="重新整理"
+            <Button Content="重新整理"
                     Margin="10,0"
                     Click="btn重新整理_Click"/>
-            </StackPanel>
+        </StackPanel>
 
-            <!-- DataGrid -->
-            <DataGrid x:Name="grid外租費用列表"
+        <!-- DataGrid -->
+        <DataGrid x:Name="grid外租費用列表"
                   Grid.Row="1"
-                  Margin="10"
+                 
+                  LoadingRow="DataGrid_LoadingRow"                              
                   AutoGenerateColumns="True"
-                  IsReadOnly="True"/>
-        </Grid>
-    </UserControl>
+                  IsReadOnly="True"
+                 >
+            
+        </DataGrid>
+    </Grid>
+</UserControl>

@@ -41,15 +41,28 @@
     
     <StackPanel Orientation="Vertical"
                Margin="10"  >
-        <StackPanel Orientation="Horizontal">
-            <TextBlock  
-                       Style="{StaticResource CustTextBlock}">新增群組名</TextBlock>
-            <TextBox
-                Text="{Binding 群組名稱, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                Style="{StaticResource CustTextBox}" 
-                Width="150"
-                     ></TextBox>
-        </StackPanel>
+        <Grid VerticalAlignment="Center" Height="30">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="150"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock x:Name="tb新增群組名"
+               Grid.Column="0"
+               Text="新增群組名"                     
+               VerticalAlignment="Center"
+               Margin="0,0,8,0"/>
+
+            <TextBox x:Name="tb群組名稱"
+                 Grid.Column="1"
+                 Height="30"
+                 Width="150"
+                 VerticalAlignment="Center"
+                 VerticalContentAlignment="Center"
+                 Padding="0,-2,0,0"
+                   
+             Text="{Binding 群組名稱, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+        </Grid>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
         <Button Margin="5"
                 Padding="5"

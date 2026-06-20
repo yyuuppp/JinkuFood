@@ -17,7 +17,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using VisualStudioDocking.Model;
 using VisualStudioDocking.Model.SQLDB;
-
+using VisualStudioDocking.UserControls.基本資料設定;
 namespace VisualStudioDocking.UserControls.轉入庫作業
 {
     /// <summary>
@@ -254,33 +254,33 @@ namespace VisualStudioDocking.UserControls.轉入庫作業
             }
         }
 
-        private void btn匯出_Click(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                if (gridResult.ItemsSource == null)
-                {
-                    MessageBox.Show("目前沒有可匯出的資料", "通知", MessageBoxButton.OK, MessageBoxImage.Information);
-                    return;
-                }
+        //private void btn匯出_Click(object sender, RoutedEventArgs e)
+        //{
+        //    try
+        //    {
+        //        if (gridResult.ItemsSource == null)
+        //        {
+        //            MessageBox.Show("目前沒有可匯出的資料", "通知", MessageBoxButton.OK, MessageBoxImage.Information);
+        //            return;
+        //        }
 
-                var sfd = new Microsoft.Win32.SaveFileDialog
-                {
-                    Filter = "CSV files (*.csv)|*.csv",
-                    FileName = DateTime.Now.ToString("yyyyMMddHHmmss") + "-history.csv"
-                };
+        //        var sfd = new Microsoft.Win32.SaveFileDialog
+        //        {
+        //            Filter = "CSV files (*.csv)|*.csv",
+        //            FileName = DateTime.Now.ToString("yyyyMMddHHmmss") + "-history.csv"
+        //        };
 
-                if (sfd.ShowDialog() != true)
-                    return;
+        //        if (sfd.ShowDialog() != true)
+        //            return;
 
-                ExportDataGridToCsv(gridResult, sfd.FileName);
-                MessageBox.Show("匯出成功!", "通知", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-            catch (Exception ex)
-            {
-                LogWriter.ShowErrMsg(ex);
-            }
-        }
+        //        ExportDataGridToCsv(gridResult, sfd.FileName);
+        //        MessageBox.Show("匯出成功!", "通知", MessageBoxButton.OK, MessageBoxImage.Information);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        LogWriter.ShowErrMsg(ex);
+        //    }
+        //}
 
         private void gridResult_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -427,6 +427,56 @@ namespace VisualStudioDocking.UserControls.轉入庫作業
                 value = "\"" + value.Replace("\"", "\"\"") + "\"";
             }
             return value;
+        }
+
+        private void btn樣板匯出_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                DataView view = gridDetails.ItemsSource as DataView;
+
+                if (view == null || view.Count <= 0)
+                {
+                    MessageBox.Show("沒有明細資料可以匯出!", "通知", MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+
+                DataTable sourceTable = view.ToTable();
+
+                string sourceTableName = mRCMD == RCMD.STKIN
+                    ? "StockInListPalletHistory"
+                    : "StockOutListPalletHistory";
+
+                W選擇列印模板 win = new W選擇列印模板(sourceTableName);
+                win.Owner = Window.GetWindow(this);
+
+                bool? result = win.ShowDialog();
+
+                if (result != true)
+                    return;
+
+                List<ExportTemplateColumnInfo> templateColumns = ExportTemplateHelper.GetTemplateColumns(win.SelectedTemplateId);
+
+                if (templateColumns == null || templateColumns.Count == 0)
+                {
+                    MessageBox.Show("此模板沒有設定任何欄位!", "通知", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                DataTable exportTable = ExportTemplateHelper.BuildExportTableByTemplate(sourceTable, templateColumns);
+
+                if (exportTable.Columns.Count == 0)
+                {
+                    MessageBox.Show("模板欄位與明細資料欄位不相符，無法匯出!", "通知", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                ExcelHelpers.ExportToExcel(exportTable, win.SelectedTemplateName);
+            }
+            catch (Exception ex)
+            {
+                LogWriter.ShowErrMsg(ex);
+            }
         }
     }
 }

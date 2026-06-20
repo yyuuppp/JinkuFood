@@ -5,45 +5,57 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:VisualStudioDocking.UserControls.物料管理"
              mc:Ignorable="d" 
-            >
+             TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+            TextElement.FontWeight="Regular"
+            TextElement.FontSize="13"
+            TextOptions.TextFormattingMode="Ideal"
+            TextOptions.TextRenderingMode="Auto"
+            Background="{DynamicResource MaterialDesignPaper}"
+            FontFamily="{DynamicResource MaterialDesignFont}">
     <UserControl.Resources>
-        <Style x:Key="DataGridTextCenterStyle" TargetType="TextBlock">
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="TextWrapping" Value="NoWrap"/>
-        </Style>
-        <Style x:Key="SimpleBlueGroupBoxStyle" TargetType="GroupBox">
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="GroupBox">
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="*"/>
-                            </Grid.RowDefinitions>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/WarehouseSharedStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="DataGridTextCenterStyle" TargetType="TextBlock">
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="TextWrapping" Value="NoWrap"/>
+            </Style>
+            <Style x:Key="SimpleBlueGroupBoxStyle" TargetType="GroupBox">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="GroupBox">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
 
-                            <Border Background="#4da7e3"
-                                Padding="8,4">
-                                <ContentPresenter ContentSource="Header"/>
-                            </Border>
+                                <Border Background="#4da7e3"
+                        Padding="8,4">
+                                    <ContentPresenter ContentSource="Header"/>
+                                </Border>
 
-                            <Border Grid.Row="1"
-                                BorderBrush="#D0D0D0"
-                                BorderThickness="1"
-                                Margin="0,2,0,0">
-                                <ContentPresenter/>
-                            </Border>
-                        </Grid>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style x:Key="BlueButtonStyle" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
-            <Setter Property="Background" Value="#4da7e3"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="BorderBrush" Value="#4da7e3"/>
-            <Setter Property="Padding" Value="10,4"/>
-            <Setter Property="Margin" Value="0,0,8,8"/>
-        </Style>
+                                <Border Grid.Row="1"
+                        BorderBrush="#D0D0D0"
+                        BorderThickness="1"
+                        Margin="0,2,0,0">
+                                    <ContentPresenter/>
+                                </Border>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="BlueButtonStyle" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+                <Setter Property="Background" Value="#4da7e3"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="BorderBrush" Value="#4da7e3"/>
+                <Setter Property="Padding" Value="10,4"/>
+                <Setter Property="Margin" Value="0,0,8,8"/>
+            </Style>
+        </ResourceDictionary>
+        
     </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
@@ -108,9 +120,9 @@
                 </StackPanel>
             </Grid>
         </Border>
-
-        <!-- 下方表格 -->
-        <DataGrid x:Name="grid物料堆疊設定"
+        <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}" Margin="0">
+            <!-- 下方表格 -->
+            <DataGrid x:Name="grid物料堆疊設定"
                   Grid.Row="1"
                   Margin="0"
                   AutoGenerateColumns="False"
@@ -120,41 +132,50 @@
                   SelectionMode="Single"
                   SelectionUnit="FullRow"
                   HeadersVisibility="Column"
-                  LoadingRow="grid物料堆疊設定_LoadingRow">
-            <DataGrid.Columns>
-                <DataGridTemplateColumn Header="修改" Width="80">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <Button Content="✏ 修改"
+                  LoadingRow="grid物料堆疊設定_LoadingRow"
+                  RowHeight="50"
+                  MinRowHeight="42">
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Header="修改" Width="120" >
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="✏ 修改"
                                     Background="#EAF3FF"
                                     BorderBrush="#7FB3E6"
                                     Foreground="Black"
+                                    Height="30"
+                                    VerticalAlignment="Center"
+ 
                                     Tag="{Binding}"
                                     Click="btn修改_Click"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
 
-                <DataGridTemplateColumn Header="刪除" Width="80">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <Button Content="✖ 刪除"
+                    <DataGridTemplateColumn Header="刪除" Width="120">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="✖ 刪除"
                                     Background="#EAF3FF"
                                     BorderBrush="#7FB3E6"
                                     Foreground="Black"
+                                    Height="30"
+                                    VerticalAlignment="Center"
+ 
                                     Tag="{Binding}"
                                     Click="btn刪除_Click"/>
 
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
 
-                <DataGridTextColumn Header="客戶編號" Binding="{Binding 客戶編號}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
-                <DataGridTextColumn Header="物料編號" Binding="{Binding 物料編號}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
-                <DataGridTextColumn Header="物料品名" Binding="{Binding 物料品名}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
-                <DataGridTextColumn Header="棧板類型" Binding="{Binding 棧板類型}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
-                <DataGridTextColumn Header="商品數量" Binding="{Binding 商品數量}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
-            </DataGrid.Columns>
-        </DataGrid>
+                    <DataGridTextColumn Header="客戶編號" Binding="{Binding 客戶編號}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
+                    <DataGridTextColumn Header="物料編號" Binding="{Binding 物料編號}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
+                    <DataGridTextColumn Header="物料品名" Binding="{Binding 物料品名}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
+                    <DataGridTextColumn Header="棧板類型" Binding="{Binding 棧板類型}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
+                    <DataGridTextColumn Header="商品數量" Binding="{Binding 商品數量}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
     </Grid>
 </UserControl>

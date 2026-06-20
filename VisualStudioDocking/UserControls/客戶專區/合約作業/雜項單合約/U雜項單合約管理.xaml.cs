@@ -30,7 +30,10 @@ namespace VisualStudioDocking.UserControls.客戶端作業
 
         DataTable dt客戶名 = null;
         DataTable dt所有雜項單 = null;
-
+        private void DataGrid_LoadingRow(object sender, DataGridRowEventArgs e)
+        {
+            e.Row.Header = (e.Row.GetIndex() + 1).ToString();
+        }
         public U雜項單合約管理()//int mode)
         {
             //this.mode = mode;

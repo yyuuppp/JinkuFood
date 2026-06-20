@@ -4,7 +4,13 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:VisualStudioDocking.UserControls.客戶端作業"
-            
+            TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+             TextElement.FontWeight="Regular"
+             TextElement.FontSize="13"
+             TextOptions.TextFormattingMode="Ideal"
+             TextOptions.TextRenderingMode="Auto"
+             Background="{DynamicResource MaterialDesignPaper}"
+             FontFamily="{DynamicResource MaterialDesignFont}"
             Loaded="UserControl_Loaded">
 
     <Grid Margin="12">
@@ -110,11 +116,18 @@
                   AutoGenerateColumns="True"
                   CanUserAddRows="False"
                   CanUserDeleteRows="False"
-                  IsReadOnly="True"
+                  
                   SelectionMode="Single"
                   SelectionUnit="FullRow"
-                  FontSize="14"
-                  SelectionChanged="grid雜項單列表_SelectionChanged"/>
+                   
+                  LoadingRow="DataGrid_LoadingRow"
+                 
+                  SelectionChanged="grid雜項單列表_SelectionChanged"
+                   
+                  HeadersVisibility="All"
+                  
+                  />
+
 
         <TextBlock Grid.Row="6"
                    FontSize="14"
@@ -127,9 +140,14 @@
                   AutoGenerateColumns="True"
                   CanUserAddRows="False"
                   CanUserDeleteRows="False"
-                  IsReadOnly="True"
+                 
                   SelectionMode="Single"
-                  SelectionUnit="FullRow"
-                  FontSize="14"/>
+                  SelectionUnit="FullRow"                                   
+                  HeadersVisibility="All"
+                 
+                  LoadingRow="DataGrid_LoadingRow"
+                  />
+
+
     </Grid>
 </UserControl>

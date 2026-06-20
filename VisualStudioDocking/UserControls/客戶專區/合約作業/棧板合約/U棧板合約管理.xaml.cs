@@ -35,8 +35,11 @@ namespace VisualStudioDocking.UserControls.客戶端作業
                 InitializeComponent();
                 Loaded += UserControl_Loaded;
             }
-
-            private void UserControl_Loaded(object sender, RoutedEventArgs e)
+        private void DataGrid_LoadingRow(object sender, DataGridRowEventArgs e)
+        {
+            e.Row.Header = (e.Row.GetIndex() + 1).ToString();
+        }
+        private void UserControl_Loaded(object sender, RoutedEventArgs e)
             {
                 Loading客戶名();
                 UpdateGrid();

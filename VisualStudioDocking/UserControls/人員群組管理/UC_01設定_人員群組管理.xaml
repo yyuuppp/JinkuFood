@@ -49,12 +49,17 @@
             </Style>
 
             <HierarchicalDataTemplate x:Key="CheckBoxItemTemplate"
-                                      ItemsSource="{Binding Privilege, Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}">
+                                      ItemsSource="{Binding Items}">
                 <StackPanel Orientation="Horizontal">
                     <!-- These elements are bound to a FooViewModel object. -->
-                    <CheckBox Focusable="False"
+                    <!--<CheckBox Focusable="False"
                               IsChecked="{Binding IsChecked}"
-                              VerticalAlignment="Center" />
+                              VerticalAlignment="Center" />-->
+                    <CheckBox Focusable="False"
+                        IsChecked="{Binding IsChecked, 
+                        Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                        VerticalAlignment="Center" />
+                    
                     <ContentPresenter Content="{Binding Name, Mode=OneTime}"
                                       Margin="2,0" />
                 </StackPanel>
@@ -121,34 +126,47 @@
                     Content="新增" />
         </StackPanel>
 
-        <StackPanel Grid.Column="1"
-                    Background="PapayaWhip">
-            <TextBlock>權限勾選:</TextBlock>
-            <TreeView Name="TreeView權限"
-                      ItemContainerStyle="{StaticResource TreeViewItemStyle}"
-                      ItemsSource="{Binding PrivilegeData}"
-                      FontSize="15"
-                      ItemTemplate="{StaticResource CheckBoxItemTemplate}">
-            </TreeView>
+        <Grid Grid.Column="1"
+            Background="PapayaWhip">
 
-            <StackPanel Orientation="Horizontal">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row="0">權限勾選:</TextBlock>
+
+            <ScrollViewer Grid.Row="1"
+                  x:Name="ScrollViewer權限"        
+                  VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Auto">
+                <TreeView Name="TreeView權限"
+                  PreviewMouseWheel="TreeView權限_PreviewMouseWheel"        
+                  ItemContainerStyle="{StaticResource TreeViewItemStyle}"
+                  ItemsSource="{Binding PrivilegeData}"
+                  FontSize="15"
+                  ItemTemplate="{StaticResource CheckBoxItemTemplate}" />
+            </ScrollViewer>
+
+            <StackPanel Grid.Row="2"
+                Orientation="Horizontal">
                 <Button Margin="5"
-                        Padding="5"
-                        FontSize="13"
-                        Width="90"
-                        Background="#4da7e3"
-                        Command="{StaticResource DeleteGroupCommand}"
-                        Content="刪除" />
+                Padding="5"
+                FontSize="13"
+                Width="90"
+                Background="#4da7e3"
+                Command="{StaticResource DeleteGroupCommand}"
+                Content="刪除" />
 
                 <Button Margin="5"
-                        Padding="5"
-                        FontSize="13"
-                        Width="90"
-                        Command="{StaticResource UpdateGroupCommand}"
-                        Background="#4da7e3"
-                        Content="儲存" />
+                Padding="5"
+                FontSize="13"
+                Width="90"
+                Command="{StaticResource UpdateGroupCommand}"
+                Background="#4da7e3"
+                Content="儲存" />
             </StackPanel>
-        </StackPanel>
+        </Grid>
     </Grid>
 
 </UserControl>

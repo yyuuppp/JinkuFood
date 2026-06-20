@@ -5,8 +5,22 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:VisualStudioDocking.UserControls.棧板作業"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-
+             d:DesignHeight="450" d:DesignWidth="800"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+            TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+            TextElement.FontWeight="Regular"
+            TextElement.FontSize="13"
+            TextOptions.TextFormattingMode="Ideal"
+            TextOptions.TextRenderingMode="Auto"
+            Background="{DynamicResource MaterialDesignPaper}"
+            FontFamily="{DynamicResource MaterialDesignFont}">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/WarehouseSharedStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
 
     <Grid Margin="10">
         <Grid.RowDefinitions>
@@ -16,7 +30,7 @@
         </Grid.RowDefinitions>
 
         <Border Grid.Row="0" Padding="10" BorderBrush="#DDD" BorderThickness="1" CornerRadius="4">
-            <WrapPanel VerticalAlignment="Center" ItemHeight="30">
+            <WrapPanel VerticalAlignment="Center" ItemHeight="40">
                 <TextBlock Text="記帳區間"
                            VerticalAlignment="Center"
                            Margin="0,0,8,0"
@@ -24,7 +38,7 @@
 
                 <DatePicker x:Name="dtpicker記帳日起"
                             Width="153"
-                            Height="28"
+                            Height="36"
                             Margin="0,0,8,0"/>
 
                 <TextBlock Text="~"
@@ -34,7 +48,7 @@
 
                 <DatePicker x:Name="dtpicker記帳日迄"
                             Width="153"
-                            Height="28"
+                            Height="36"
                             Margin="0,0,20,0"/>
 
                 <TextBlock Text="客戶編號"
@@ -66,8 +80,8 @@
                         Click="btn匯出_Click"/>
             </WrapPanel>
         </Border>
-
-        <DataGrid x:Name="grid歷史庫存"
+        <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Margin="0">
+            <DataGrid x:Name="grid歷史庫存"
                   Grid.Row="2"
                   AutoGenerateColumns="True"
                   IsReadOnly="True"
@@ -76,5 +90,6 @@
                   CanUserAddRows="False"
                   CanUserDeleteRows="False"
                   AutoGeneratingColumn="grid歷史庫存_AutoGeneratingColumn"/>
+        </Border>
     </Grid>
 </UserControl>

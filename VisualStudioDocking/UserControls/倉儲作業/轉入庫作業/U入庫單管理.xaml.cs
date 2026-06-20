@@ -18,6 +18,7 @@ using System.Windows.Shapes;
 using VisualStudioDocking.Model;
 using VisualStudioDocking.Model.SQLDB;
 using VisualStudioDocking.UserControls.修改作業;
+using VisualStudioDocking.UserControls.基本資料設定;
 using VisualStudioDocking.UserControls.轉出庫作業;
 
 namespace VisualStudioDocking.UserControls.轉入庫作業
@@ -767,7 +768,7 @@ namespace VisualStudioDocking.UserControls.轉入庫作業
             }
         }
 
-        private void btn刪除此單_Click(object sender, RoutedEventArgs e)
+        private void btn刪除選取子單_Click(object sender, RoutedEventArgs e)
         {
             if (gridOrderDetails.SelectedItem == null)
             {
@@ -1195,6 +1196,66 @@ namespace VisualStudioDocking.UserControls.轉入庫作業
         private void btn刪除全部_Click(object sender, RoutedEventArgs e)
         {
             刪除全部子單();
+        }
+
+        private void DataGrid_AutoGeneratingColumn(object sender, DataGridAutoGeneratingColumnEventArgs e)
+        {
+            string header = e.PropertyName ?? string.Empty;
+
+            if (header == "PDA掃描上傳" || header == "派送日期" || header == "派送人員")
+            {
+                e.Cancel = true;
+            }
+        }
+
+        private void btn樣板匯出_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                DataView view = gridOrderDetails.ItemsSource as DataView;
+
+                if (view == null || view.Count <= 0)
+                {
+                    MessageBox.Show("沒有明細資料可以匯出!");
+                    return;
+                }
+
+                DataTable sourceTable = view.ToTable();
+
+                string sourceTableName = mRCMD == RCMD.STKIN
+                    ? "StockInListPalletHistory"
+                    : "StockOutListPalletHistory";
+
+                W選擇列印模板 win = new W選擇列印模板(sourceTableName);
+                win.Owner = Window.GetWindow(this);
+
+                bool? result = win.ShowDialog();
+
+                if (result != true)
+                    return;
+
+                List<ExportTemplateColumnInfo> templateColumns = ExportTemplateHelper.GetTemplateColumns(win.SelectedTemplateId);
+
+                if (templateColumns == null || templateColumns.Count == 0)
+                {
+                    MessageBox.Show("此模板沒有設定任何欄位!");
+                    return;
+                }
+
+                DataTable exportTable = ExportTemplateHelper.BuildExportTableByTemplate(sourceTable, templateColumns);
+
+                if (exportTable.Columns.Count == 0)
+                {
+                    MessageBox.Show("模板欄位與明細資料欄位不相符，無法匯出!");
+                    return;
+                }
+
+                ExcelHelpers.ExportToExcel(exportTable, win.SelectedTemplateName);
+            }
+            catch (Exception ex)
+            {
+                LogWriter.ShowErrMsg(ex);
+            }
         }
     }
 }

@@ -230,14 +230,14 @@ namespace VisualStudioDocking.UserControls.建立入庫單
             {
                 if (MyStaticValues.入庫單顯示客戶編號 == false)
                 {
-                    lbl客戶名.Visibility = Visibility.Collapsed;
+                    lbl客戶名稱.Visibility = Visibility.Collapsed;
                     lbl客戶編號.Visibility = Visibility.Collapsed;
                     cbo客戶名.Visibility = Visibility.Collapsed;
                     cbo客戶編號.Visibility = Visibility.Collapsed;
                 }
                 else
                 {
-                    lbl客戶名.Visibility = Visibility.Visible;
+                    lbl客戶名稱.Visibility = Visibility.Visible;
                     lbl客戶編號.Visibility = Visibility.Visible;
                     cbo客戶名.Visibility = Visibility.Visible;
                     cbo客戶編號.Visibility = Visibility.Visible;

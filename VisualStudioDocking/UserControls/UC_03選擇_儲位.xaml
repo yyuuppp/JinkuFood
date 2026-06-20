@@ -10,7 +10,15 @@
              xmlns:converter="clr-namespace:VisualStudioDocking.Converters"
              mc:Ignorable="d"
              d:DesignHeight="450"
-             d:DesignWidth="1200" Loaded="UserControl_Loaded">
+             d:DesignWidth="1200" Loaded="UserControl_Loaded"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+TextElement.FontWeight="Regular"
+TextElement.FontSize="13"
+TextOptions.TextFormattingMode="Ideal"
+TextOptions.TextRenderingMode="Auto"
+Background="{DynamicResource MaterialDesignPaper}"
+FontFamily="{DynamicResource MaterialDesignFont}">
     <UserControl.Resources>
        
         <CollectionViewSource x:Key="palletViewSource"

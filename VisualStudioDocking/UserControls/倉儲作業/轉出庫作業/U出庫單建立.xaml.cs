@@ -1089,6 +1089,8 @@ namespace VisualStudioDocking.UserControls.轉出庫作業
         {
             try
             {
+               
+
                 if (e.PropertyName == "__撿貨")
                 {
                     e.Column = CreateButtonColumn("撿貨", btn撿貨_Click);
@@ -1167,6 +1169,12 @@ namespace VisualStudioDocking.UserControls.轉出庫作業
         {
             try
             {
+                string header = e.PropertyName ?? string.Empty;
+
+                if (header == "PDA掃描上傳" || header == "派送日期" || header == "派送人員")
+                {
+                    e.Cancel = true;
+                }
                 string[] hiddenColumns =
                 {
                     "RowError", "RowState", "Table", "ItemArray", "HasErrors"

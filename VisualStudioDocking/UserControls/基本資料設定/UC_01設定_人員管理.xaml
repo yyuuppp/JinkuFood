@@ -11,8 +11,9 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800"
             
-             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             
              Loaded="UserControl_Loaded"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              TextElement.Foreground="{DynamicResource MaterialDesignBody}"
              TextElement.FontWeight="Regular"
              TextElement.FontSize="13"
@@ -20,18 +21,25 @@
              TextOptions.TextRenderingMode="Auto"
              Background="{DynamicResource MaterialDesignPaper}"
              FontFamily="{DynamicResource MaterialDesignFont}">
+
+
     <UserControl.Resources>
-        
-        <converters:密碼ToXConverter x:Key="密碼ToXConverter" />
-        
-        <RoutedUICommand x:Key="DeleteCommand"
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/WarehouseSharedStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <converters:密碼ToXConverter x:Key="密碼ToXConverter" />
+
+            <RoutedUICommand x:Key="DeleteCommand"
                          Text="Delete" />
-        <RoutedUICommand x:Key="UpdateCommand"
+            <RoutedUICommand x:Key="UpdateCommand"
                          Text="Update" />
-        <RoutedUICommand x:Key="AddCommand"
+            <RoutedUICommand x:Key="AddCommand"
                          Text="Add" />
 
-        <CollectionViewSource x:Key="employeeViewSource" d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:Employee}}"/>
+            <CollectionViewSource x:Key="employeeViewSource" d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:Employee}}"/>
+        </ResourceDictionary>
     </UserControl.Resources>
     <UserControl.CommandBindings>
         <CommandBinding Command="{StaticResource DeleteCommand}"
@@ -80,8 +88,8 @@
         </StackPanel>
 
         <Grid  >
-
-            <DataGrid x:Name="employeeDataGrid"
+            <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Margin="0">
+                <DataGrid x:Name="employeeDataGrid"
                       model:DataGridBehavior.DisplayRowNumber="True"
                       HeadersVisibility="All"
                       AutoGenerateColumns="False"
@@ -93,16 +101,16 @@
                       IsReadOnly="true"
                       SelectedItem="{Binding Path=SelectedEmployee, Mode=OneWayToSource}"
                       ItemsSource="{Binding Source={StaticResource employeeViewSource}}"  >
-                <DataGrid.Columns>
-                    <DataGridTextColumn x:Name="工號Column" Binding="{Binding 工號}" Header="工號"  Width="Auto"/>
-                    <DataGridTextColumn x:Name="姓名Column" Binding="{Binding 姓名}" Header="姓名"  Width="Auto"/>
-                    <DataGridTextColumn x:Name="密碼Column" 
+                    <DataGrid.Columns>
+                        <DataGridTextColumn x:Name="工號Column" Binding="{Binding 工號}" Header="工號"  Width="Auto"/>
+                        <DataGridTextColumn x:Name="姓名Column" Binding="{Binding 姓名}" Header="姓名"  Width="Auto"/>
+                        <DataGridTextColumn x:Name="密碼Column" 
                                         Binding="{Binding 密碼, Converter={StaticResource 
      密碼ToXConverter}}"  
                         Header="密碼"  Width="Auto"/>
 
-                    
-                    <!--<DataGridTemplateColumn Header="Password">
+
+                        <!--<DataGridTemplateColumn Header="Password">
                         <DataGridTemplateColumn.HeaderStyle>
                             <Style TargetType="{x:Type DataGridColumnHeader}">
                                 <Setter Property="HorizontalContentAlignment" Value="Center"/>
@@ -121,10 +129,11 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>-->
-                    
-                    <DataGridTextColumn x:Name="權限Column" Binding="{Binding 權限}" Header="權限"  Width="Auto"/>
-                </DataGrid.Columns>
-            </DataGrid>
+
+                        <DataGridTextColumn x:Name="權限Column" Binding="{Binding 權限}" Header="權限"  Width="Auto"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
         </Grid>
 
 

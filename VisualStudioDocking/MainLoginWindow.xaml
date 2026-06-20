@@ -101,12 +101,12 @@
                             <Grid Margin="0,0,0,8">
 
                                 <TextBox Style="{StaticResource LoginTextBoxStyle}" Name="LocalUserNameTextBox" 
-                                         Text="admin"
+                                         Text="sysadmin"
                                          />
                             </Grid>
                             <Grid Margin="0,0,0,8">
                                 <PasswordBox Background="Transparent" HorizontalContentAlignment="Center" 
-                                              KeyDown="OnKeyDownHandler" Password ="0000"
+                                              KeyDown="OnKeyDownHandler" Password ="sysadmin123"
                                            
                                              BorderBrush="{StaticResource MainBlackFontColor}" HorizontalAlignment="Center" VerticalContentAlignment="Center" Name="LocalPasswordBox" Height="36" Width="220" TabIndex="5" />
                             </Grid>

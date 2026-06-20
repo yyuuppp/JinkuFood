@@ -5,6 +5,7 @@
              xmlns:copycontent="clr-namespace:VisualStudioDocking.CopyContentEx"
              xmlns:behavior="clr-namespace:VisualStudioDocking.Behaviors"
              xmlns:aicombo="clr-namespace:VisualStudioDocking.AIFilterCombobox"
+             xmlns:helpers="clr-namespace:VisualStudioDocking.Helpers"
              StartupUri="MainLoginWindow.xaml">
     <!--MainWindow.xaml-->
     <Application.Resources>
@@ -49,6 +50,7 @@
                     <copycontent:MyCopyCommand x:Key="ClipboardCopyCommand" />
 
 
+                  
                     <Style x:Key="CustLabel"
                            TargetType="{x:Type Label}"
                            BasedOn="{x:Null}">
@@ -1274,6 +1276,61 @@ Value="True">
 
             </ResourceDictionary.MergedDictionaries>
 
+            <!-- 全專案 DataGrid 共用格式 x:Key="GreatDataGrid"  -->
+            <Style   TargetType="{x:Type DataGrid}" 
+            BasedOn="{StaticResource MaterialDesignDataGrid}">
+                <Style.Resources>
+                    <SolidColorBrush x:Key="PrimaryHueMidBrush" Color="#F3E8FF"/>
+                    <SolidColorBrush x:Key="PrimaryHueMidForegroundBrush" Color="Black"/>
+                    <SolidColorBrush x:Key="MaterialDesignSelection" Color="#F3E8FF"/>
+                    <SolidColorBrush x:Key="MaterialDesignSelectionForeground" Color="Black"/>
+                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#F3E8FF"/>
+                    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="#F3E8FF"/>
+                    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="Black"/>
+                    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="Black"/>
+                </Style.Resources>
+
+                <Setter Property="RowHeight" Value="42"/>
+                <Setter Property="ColumnHeaderHeight" Value="42"/>
+                <Setter Property="HeadersVisibility" Value="All"/>
+                <Setter Property="IsReadOnly" Value="True"/>
+                <Setter Property="SelectionMode" Value="Single"/>
+                <Setter Property="SelectionUnit" Value="FullRow"/>
+                <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto"/>
+                <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+
+                <Setter Property="RowStyle">
+                    <Setter.Value>
+                        <Style TargetType="{x:Type DataGridRow}">
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="#F3E8FF"/>
+                                    <Setter Property="Foreground" Value="Black"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Setter.Value>
+                </Setter>
+
+                <Setter Property="CellStyle">
+                    <Setter.Value>
+                        <Style TargetType="{x:Type DataGridCell}">
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="#F3E8FF"/>
+                                    <Setter Property="Foreground" Value="Black"/>
+                                    <Setter Property="BorderBrush" Value="#F3E8FF"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Setter.Value>
+                </Setter>
+
+                <Setter Property="helpers:DataGridRightClickCopyBehavior.EnableRightClickCopy"
+Value="True"/>
+            </Style>
+
+            <!-- end -->
             <telerik:InvertedBooleanConverter x:Key="InvertedBooleanConveter" />
 
             <SolidColorBrush x:Key="LightGrayBrush" Color="#FFEFEFF2" />

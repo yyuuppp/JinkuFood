@@ -4,8 +4,16 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:VisualStudioDocking.UserControls.客戶端作業"
-        mc:Ignorable="d" Background="#F5F7FA"
-             Loaded="Window_Loaded"
+        mc:Ignorable="d" 
+        Loaded="Window_Loaded"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        TextElement.FontWeight="Regular"
+        TextElement.FontSize="13"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="Auto"
+        Background="{DynamicResource MaterialDesignPaper}"
+        FontFamily="{DynamicResource MaterialDesignFont}"
         >
      
        
@@ -170,7 +178,9 @@
                             <DatePicker x:Name="dt記帳日迄"/>
                         </StackPanel>
 
-                        <StackPanel Grid.Column="4" VerticalAlignment="Bottom">
+                    <StackPanel Grid.Column="4" Margin="0,0,12,0" 
+                             >
+                         <TextBlock Text="" Style="{StaticResource LabelTextStyle}"/>
                             <Button x:Name="btn搜尋" Content="搜尋" Width="100" Style="{StaticResource PrimaryButtonStyle}" Click="btn搜尋_Click"/>
                         </StackPanel>
                     </Grid>

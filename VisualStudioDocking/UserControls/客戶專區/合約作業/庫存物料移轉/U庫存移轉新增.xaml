@@ -6,8 +6,22 @@
              xmlns:local="clr-namespace:VisualStudioDocking.UserControls.客戶端作業"    
              mc:Ignorable="d"
              d:DesignWidth="1162"
-             d:DesignHeight="504">
-
+             d:DesignHeight="504"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+            TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+            TextElement.FontWeight="Regular"
+            TextElement.FontSize="13"
+            TextOptions.TextFormattingMode="Ideal"
+            TextOptions.TextRenderingMode="Auto"
+            Background="{DynamicResource MaterialDesignPaper}"
+            FontFamily="{DynamicResource MaterialDesignFont}">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/WarehouseSharedStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
         <Grid Margin="10">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -74,6 +88,7 @@
                       ResizeBehavior="PreviousAndNext"/>
 
             <!-- 上半：庫存物料 -->
+        <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Margin="0">
             <Grid Grid.Row="2">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -129,8 +144,9 @@
                         Content="選擇新合約"/>
                 </StackPanel>
             </Grid>
-
-            <GridSplitter Grid.Row="3"
+        </Border>
+            
+        <GridSplitter Grid.Row="3"
                       Height="8"
                       HorizontalAlignment="Stretch"
                       VerticalAlignment="Stretch"
@@ -138,6 +154,7 @@
                       ResizeDirection="Rows"
                       ResizeBehavior="PreviousAndNext"/>
 
+        <Border Grid.Row="4" Style="{StaticResource CardBorderStyle}" Margin="0">
             <!-- 下半：庫存移轉 -->
             <Grid Grid.Row="4">
                 <Grid.ColumnDefinitions>
@@ -207,5 +224,6 @@
                         Content="取消"/>
                 </StackPanel>
             </Grid>
-        </Grid>
+        </Border>
+    </Grid>
     </UserControl>

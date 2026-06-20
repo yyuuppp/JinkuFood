@@ -9,7 +9,15 @@
              xmlns:converter="clr-namespace:VisualStudioDocking.Converters"
              mc:Ignorable="d ØignoreØ"    
              xmlns:ØignoreØ="http://www.galasoft.ch/ignore"
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="800"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+            TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+            TextElement.FontWeight="Regular"
+            TextElement.FontSize="13"
+            TextOptions.TextFormattingMode="Ideal"
+            TextOptions.TextRenderingMode="Auto"
+            Background="{DynamicResource MaterialDesignPaper}"
+            FontFamily="{DynamicResource MaterialDesignFont}">
     <UserControl.Resources>
          
         <RoutedUICommand x:Key="確認Command" />

@@ -4,6 +4,7 @@ using Spire.Xls;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -49,130 +50,152 @@ namespace VisualStudioDocking.Model
 
             return table;
         }
-    
 
-    /*
-    public static DataTable ToDataTable<T>(this List<T> items)
-        {
-            var tb = new DataTable(typeof(T).Name);
 
-            PropertyInfo[] props = typeof(T).GetProperties(BindingFlags.Public | BindingFlags.Instance);
-
-            foreach (var prop in props)
+        /*
+        public static DataTable ToDataTable<T>(this List<T> items)
             {
-                Type myDataType; 
-                if (prop.PropertyType.Name.Contains("Nullable"))
-                    myDataType = typeof(String);
-                else
-                    myDataType = prop.PropertyType;
+                var tb = new DataTable(typeof(T).Name);
 
-                tb.Columns.Add(prop.Name, myDataType);
-            }
+                PropertyInfo[] props = typeof(T).GetProperties(BindingFlags.Public | BindingFlags.Instance);
 
-            foreach (var item in items)
-            {
-                var values = new object[props.Length];
-                for (var i = 0; i < props.Length; i++)
+                foreach (var prop in props)
                 {
-                    values[i] = props[i].GetValue(item, null);
+                    Type myDataType; 
+                    if (prop.PropertyType.Name.Contains("Nullable"))
+                        myDataType = typeof(String);
+                    else
+                        myDataType = prop.PropertyType;
+
+                    tb.Columns.Add(prop.Name, myDataType);
                 }
 
-                tb.Rows.Add(values);
+                foreach (var item in items)
+                {
+                    var values = new object[props.Length];
+                    for (var i = 0; i < props.Length; i++)
+                    {
+                        values[i] = props[i].GetValue(item, null);
+                    }
+
+                    tb.Rows.Add(values);
+                }
+
+                return tb;
             }
 
-            return tb;
-        }
-
-    */
-        public static void ExportToExcel(DataTable table, String shtName) //IEnumerable<T> objects )
+        */
+        public static void ExportToExcel(DataTable table, String shtName)
         {
-
             try
             {
-
-                //ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial;
                 ExcelPackage.License.SetNonCommercialOrganization("yyuuppp");
 
                 SaveFileDialog saveFileDialog1 = new SaveFileDialog();
-                saveFileDialog1.Filter = "xls files (*.*)|*.xlsx";
+                saveFileDialog1.Filter = "Excel 檔案 (*.xlsx)|*.xlsx";
                 saveFileDialog1.Title = "Save an excel File";
+                saveFileDialog1.FileName = shtName + "_" + DateTime.Now.ToString("yyyyMMddHHmmss") + ".xlsx";
+
                 saveFileDialog1.ShowDialog();
+
                 if (saveFileDialog1.FileName != "")
                 {
-                    // Saves the Image via a FileStream created by the OpenFile method.  
-
-                    //載入Excel檔案
                     using (ExcelPackage ep = new ExcelPackage())
                     {
-                        ExcelWorksheet sheet = ep.Workbook.Worksheets.Add(shtName);//取得Sheet1
-
-                        ////寫入標題文字
+                        ExcelWorksheet sheet = ep.Workbook.Worksheets.Add(shtName);
 
                         DataTable dtCloned = table.Clone();
+
                         if (dtCloned.Columns.Contains("數量"))
                         {
                             dtCloned.Columns["數量"].DataType = typeof(double);
-                            
                         }
+
                         if (dtCloned.Columns.Contains("總數量"))
                         {
                             dtCloned.Columns["總數量"].DataType = typeof(double);
-                          
                         }
+
                         if (dtCloned.Columns.Contains("列印次數"))
                         {
-                            dtCloned.Columns["列印次數"].DataType = typeof(double);                           
+                            dtCloned.Columns["列印次數"].DataType = typeof(double);
                         }
 
                         foreach (DataRow row in table.Rows)
                         {
                             dtCloned.ImportRow(row);
                         }
+
                         sheet.Cells[1, 1].LoadFromDataTable(dtCloned, true);
 
-                        var rowCnt = sheet.Dimension.End.Row;
-                        var colCnt = sheet.Dimension.End.Column;
-                        /*
-                        for (int i = 0; i< dtCloned.Columns.Count ; i++)
+                        if (sheet.Dimension != null)
                         {
-                            var column = dtCloned.Columns[i];                            
-                            if (column.ColumnName == "數量")
-                            //if (column.DataType == typeof(double) || column.DataType == typeof(float) || column.DataType == typeof(int))
-                            {
-                                sheet.Column(i+1).Style.Numberformat.Format = "#";
-                                sheet.Column(i+1).Style.Fill.PatternType = OfficeOpenXml.Style.ExcelFillStyle.Solid;
-                                sheet.Column(i+1).Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightYellow);
-                                //sheet.Cells[1, i + 1, rowCnt, i + 1].Style.Numberformat.Format = "0.00";
-                                //sheet.Cells[1, i + 1, rowCnt, i + 1].Style.Fill.PatternType = OfficeOpenXml.Style.ExcelFillStyle.Solid;
-                                //sheet.Cells[1, i + 1, rowCnt, i + 1].Style.Fill.BackgroundColor.SetColor(System.Drawing.Color.LightYellow);
-                            }
-                        } */
+                            var rowCnt = sheet.Dimension.End.Row;
+                            var colCnt = sheet.Dimension.End.Column;
 
-                        //建立檔案
-                        using (FileStream createStream = new FileStream(saveFileDialog1.FileName, FileMode.Create, FileAccess.Write, FileShare.ReadWrite))
+                            // 日期欄位格式
+                            for (int i = 0; i < dtCloned.Columns.Count; i++)
+                            {
+                                DataColumn column = dtCloned.Columns[i];
+
+                                if (column.DataType == typeof(DateTime))
+                                {
+                                    sheet.Column(i + 1).Style.Numberformat.Format = "yyyy/mm/dd hh:mm:ss";
+                                }
+                            }
+
+                            // 自動欄寬，但最大不超過 150
+                            sheet.Cells[sheet.Dimension.Address].AutoFitColumns();
+
+                            for (int col = 1; col <= colCnt; col++)
+                            {
+                                if (sheet.Column(col).Width < 10)
+                                {
+                                    sheet.Column(col).Width = 10;
+                                }
+
+                                if (sheet.Column(col).Width > 150)
+                                {
+                                    sheet.Column(col).Width = 150;
+                                }
+                            }
+
+                            sheet.Cells[1, 1, 1, colCnt].AutoFilter = true;
+                        }
+
+                        using (FileStream createStream = new FileStream(
+                            saveFileDialog1.FileName,
+                            FileMode.Create,
+                            FileAccess.Write,
+                            FileShare.ReadWrite))
                         {
-                            try
-                            {
-                                ep.SaveAs(createStream);//存檔
-                                MaterialMessageBox.Show("存檔成功!");
-                            }
-                            catch (Exception ex)
-                            {
-                                MaterialMessageBox.ShowError(ex.Message);
-                                MaterialMessageBox.Show("存檔失敗!");
-                            }
+                            ep.SaveAs(createStream);
+                        }
+                    }
 
-                        }//end using 
-                    }//end   using 
-
+                    OpenExcelFileOrShowSaved(saveFileDialog1.FileName);
                 }
             }
             catch (Exception ex)
             {
                 MaterialMessageBox.ShowError(ex.Message);
-
             }
+        }
 
+        private static void OpenExcelFileOrShowSaved(string filePath)
+        {
+            try
+            {
+                ProcessStartInfo psi = new ProcessStartInfo();
+                psi.FileName = filePath;
+                psi.UseShellExecute = true;
+
+                Process.Start(psi);
+            }
+            catch
+            {
+                MaterialMessageBox.Show("存檔成功!");
+            }
         }
         /// <summary>
         /// Takes a List of objects objects and converts the objects and their properties into a rectangular array of objects

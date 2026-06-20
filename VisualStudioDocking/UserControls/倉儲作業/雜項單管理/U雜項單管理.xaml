@@ -5,8 +5,22 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:VisualStudioDocking.UserControls.雜項單管理"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-
+             d:DesignHeight="450" d:DesignWidth="800"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+            TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+            TextElement.FontWeight="Regular"
+            TextElement.FontSize="13"
+            TextOptions.TextFormattingMode="Ideal"
+            TextOptions.TextRenderingMode="Auto"
+            Background="{DynamicResource MaterialDesignPaper}"
+            FontFamily="{DynamicResource MaterialDesignFont}">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/WarehouseSharedStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="30"/>
@@ -83,9 +97,9 @@
                         Click="btn匯出_Click"/>
             </WrapPanel>
         </Border>
-
-        <!-- 資料表 -->
-        <DataGrid x:Name="grid雜項單列表"
+        <Border Grid.Row="5" Style="{StaticResource CardBorderStyle}" Margin="0">
+            <!-- 資料表 -->
+            <DataGrid x:Name="grid雜項單列表"
                   Grid.Row="5"
                   ColumnWidth="Auto"
                   AutoGenerateColumns="True"
@@ -95,5 +109,6 @@
                   CanUserAddRows="False"
                   CanUserDeleteRows="False"
                   AutoGeneratingColumn="grid雜項單列表_AutoGeneratingColumn"/>
+        </Border>
     </Grid>
 </UserControl>

@@ -1,0 +1,54 @@
+﻿<UserControl x:Class="VisualStudioDocking.UserControls.基本資料設定.公司管理.UC_01設定_公司功能設定"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:telerik="http://schemas.telerik.com/2008/xaml/presentation"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+             TextElement.FontWeight="Regular"
+             TextElement.FontSize="13"
+             TextOptions.TextFormattingMode="Ideal"
+             TextOptions.TextRenderingMode="Auto"
+             Background="{DynamicResource MaterialDesignPaper}"
+             FontFamily="{DynamicResource MaterialDesignFont}">
+
+    <UserControl.Resources>
+        <HierarchicalDataTemplate x:Key="CheckBoxItemTemplate"
+                                  ItemsSource="{Binding Items}">
+            <CheckBox Content="{Binding Name}"
+                      IsChecked="{Binding IsChecked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        </HierarchicalDataTemplate>
+    </UserControl.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="選擇公司：" VerticalAlignment="Center"/>
+            <ComboBox Width="220"
+                      ItemsSource="{Binding CompanyData}"
+                      DisplayMemberPath="CompanyName"
+                      SelectedItem="{Binding SelectedCompany, Mode=TwoWay}"
+                      SelectionChanged="ComboBox公司_SelectionChanged"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Auto">
+            <telerik:RadTreeView ItemsSource="{Binding CompanyPrivilegeData}"
+                                 ItemTemplate="{StaticResource CheckBoxItemTemplate}"
+                                 IsExpandOnSingleClickEnabled="True"/>
+        </ScrollViewer>
+
+        <Button Grid.Row="2"
+                Content="儲存公司功能設定"
+                Width="150"
+                Height="32"
+                HorizontalAlignment="Right"
+                Margin="0,10,0,0"
+                Click="BtnSave_Click"/>
+    </Grid>
+</UserControl>

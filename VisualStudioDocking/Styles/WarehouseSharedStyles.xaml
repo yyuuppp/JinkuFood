@@ -317,6 +317,7 @@
     </Style>
 
     <!-- DataGrid -->
+    <!--
     <Style x:Key="ForceCenterCellStyle" TargetType="DataGridCell">
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
@@ -344,6 +345,7 @@
         <Setter Property="Padding" Value="8,0,8,0"/>
     </Style>
 
+   
     <Style TargetType="DataGrid">
         <Setter Property="Background" Value="White"/>
         <Setter Property="BorderBrush" Value="{StaticResource DataGridGridBrush}"/>
@@ -384,6 +386,6 @@
                 <Setter Property="BorderBrush" Value="{StaticResource DataGridSelectedBorderBrush}"/>
             </Trigger>
         </Style.Triggers>
-    </Style>
+    </Style> -->
 
 </ResourceDictionary>

@@ -22,26 +22,31 @@
              FontFamily="{DynamicResource MaterialDesignFont}">
 
     <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/WarehouseSharedStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <converters:支援客戶_Visibility_Converter x:Key="支援客戶_Visibility_Converter" />
+            <converters:支援供應商_Visibility_Converter x:Key="支援供應商_Visibility_Converter" />
 
-        <converters:支援客戶_Visibility_Converter x:Key="支援客戶_Visibility_Converter" />
-        <converters:支援供應商_Visibility_Converter x:Key="支援供應商_Visibility_Converter" />
+            <CollectionViewSource x:Key="materialInfoViewSource"
+                      d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:MaterialInfo}}" />
+
+            <RoutedUICommand x:Key="DeleteCommand"
+                 Text="Delete" />
+            <RoutedUICommand x:Key="UpdateCommand"
+                 Text="Update" />
+            <RoutedUICommand x:Key="AddCommand"
+                 Text="Add" />
+            <RoutedUICommand x:Key="AddFromFileCommand"
+                 Text="AddFromFile" />
+            <RoutedUICommand x:Key="ReloadCommand"
+                 Text="Reload" />
+
+            <RoutedUICommand x:Key="SaveDisabledCommand"
+          Text="Reload" />
+        </ResourceDictionary>
         
-        <CollectionViewSource x:Key="materialInfoViewSource"
-                              d:DesignSource="{d:DesignInstance {x:Type VisualStudioDocking:MaterialInfo}}" />
-
-        <RoutedUICommand x:Key="DeleteCommand"
-                         Text="Delete" />
-        <RoutedUICommand x:Key="UpdateCommand"
-                         Text="Update" />
-        <RoutedUICommand x:Key="AddCommand"
-                         Text="Add" />
-        <RoutedUICommand x:Key="AddFromFileCommand"
-                         Text="AddFromFile" />
-        <RoutedUICommand x:Key="ReloadCommand"
-                         Text="Reload" />
-
-        <RoutedUICommand x:Key="SaveDisabledCommand"
-                  Text="Reload" />
 
     </UserControl.Resources>
 
@@ -128,7 +133,9 @@
                     Background="#4da7e3" />
         </StackPanel>
         <!--  -->
-        <control:FilterDataGrid x:Name="materialInfoDataGrid"
+
+        <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}" Margin="0">
+            <control:FilterDataGrid x:Name="materialInfoDataGrid"
                   Grid.Row="1"
                   CellStyle="{StaticResource Body_Content_DataGrid_Centering}"
                   ColumnWidth="Auto"
@@ -146,25 +153,25 @@
                   ItemsSource="{Binding Source={StaticResource materialInfoViewSource}}"
                   RowDetailsVisibilityMode="VisibleWhenSelected"
                   >
-            <DataGrid.Columns>
+                <DataGrid.Columns>
 
-                <!--<DataGridTextColumn Binding="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, 
+                    <!--<DataGridTextColumn Binding="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, 
                         Converter={converter:RowToIndexConverter}}" />-->
 
-                <control:DataGridTextColumn x:Name="物料編號Column"
+                    <control:DataGridTextColumn x:Name="物料編號Column"
                                     Binding="{Binding 物料編號}"
                                     Header="物料編號"     
                                     IsColumnFiltered="True"
                                     IsReadOnly="true"
                                      />
-                <control:DataGridTextColumn x:Name="物料品名Column"
+                    <control:DataGridTextColumn x:Name="物料品名Column"
                                     Binding="{Binding 物料品名}"
                                     Header="物料品名"
                                     IsColumnFiltered="True"        
                                     IsReadOnly="true"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}" />
 
-                <control:DataGridTextColumn x:Name="客戶編號Column"
+                    <control:DataGridTextColumn x:Name="客戶編號Column"
                                     Binding="{Binding 客戶編號}"
                                     Header="客戶編號"
                                     IsReadOnly="true"
@@ -172,7 +179,7 @@
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}" 
                                      Visibility="{Binding Source={x:Static model:MyStaticValues.支援客戶} , Converter= {StaticResource 支援客戶_Visibility_Converter} }"/>
 
-                <control:DataGridTextColumn x:Name="客戶名稱Column"
+                    <control:DataGridTextColumn x:Name="客戶名稱Column"
                                     Binding="{Binding 客戶名稱}"
                                     IsColumnFiltered="True"        
                                     Header="客戶名稱"
@@ -180,55 +187,63 @@
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}" 
                                     Visibility="{Binding Source={x:Static model:MyStaticValues.支援客戶} , Converter= {StaticResource 支援客戶_Visibility_Converter} }"/>
 
-                <control:DataGridTextColumn x:Name="供應商編號Column"
+                    <control:DataGridTextColumn x:Name="供應商編號Column"
                      Binding="{Binding 供應商編號}"
                      Header="供應商編號" IsColumnFiltered="True"
                                     IsReadOnly="true"
                      HeaderStyle="{StaticResource OrderListGridHeaderStyle}"
                      Visibility="{Binding Source={x:Static model:MyStaticValues.支援供應商} , Converter= {StaticResource 支援供應商_Visibility_Converter} }"/>
 
-                <control:DataGridTextColumn x:Name="供應商名稱Column"
+                    <control:DataGridTextColumn x:Name="供應商名稱Column"
                      Binding="{Binding 供應商名稱}" IsColumnFiltered="True"
                      Header="供應商名稱"
                                     IsReadOnly="true"
                      HeaderStyle="{StaticResource OrderListGridHeaderStyle}" 
                      Visibility="{Binding Source={x:Static model:MyStaticValues.支援供應商} , Converter= {StaticResource 支援供應商_Visibility_Converter} }"/>
 
-                <control:DataGridTextColumn x:Name="原料分類Column"
+
+                    <control:DataGridTextColumn x:Name="成分Column"
+                                    Binding="{Binding 成分}"
+                                    Header="成分" IsColumnFiltered="True"
+                                    IsReadOnly="true"
+                                    HeaderStyle="{StaticResource OrderListGridHeaderStyle}" />
+
+                    
+                    <control:DataGridTextColumn x:Name="原料分類Column"
                                     Binding="{Binding 原料分類}"
                                     Header="原料分類" IsColumnFiltered="True"
                                     IsReadOnly="true"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}" />
 
-                <control:DataGridTextColumn x:Name="貨品分類Column"
+                    <control:DataGridTextColumn x:Name="貨品分類Column"
                                     Binding="{Binding 貨品分類}"
                                     Header="貨品分類" IsColumnFiltered="True"
                                     IsReadOnly="true"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}" />
 
-                <control:DataGridTextColumn x:Name="單位Column"
+                    <control:DataGridTextColumn x:Name="單位Column"
                                     Binding="{Binding 單位}"
                                     Header="單位"  IsColumnFiltered="True"
                                     IsReadOnly="true"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}" />
 
-                <control:DataGridTextColumn x:Name="備註Column"
+                    <control:DataGridTextColumn x:Name="備註Column"
                                     Binding="{Binding 備註}" IsColumnFiltered="True"
                                     Header="備註"
                                     IsReadOnly="true"
                                     HeaderStyle="{StaticResource OrderListGridHeaderStyle}" />
 
-                <!--<control:DataGridTextColumn x:Name="停用Column"
+                    <!--<control:DataGridTextColumn x:Name="停用Column"
                                         Binding="{Binding 停用, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                         Header="停用"              IsColumnFiltered="True"
                                         IsReadOnly="false"
                                         HeaderStyle="{StaticResource OrderListGridHeaderStyle}" />-->
-                <DataGridCheckBoxColumn x:Name="停用Column"
+                    <DataGridCheckBoxColumn x:Name="停用Column"
                     Binding="{Binding 停用, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, TargetNullValue=False}"
                     Header="停用"  
                     IsReadOnly="false" HeaderStyle="{StaticResource OrderListGridHeaderStyle}"/>
-            </DataGrid.Columns>
-        </control:FilterDataGrid>
-
+                </DataGrid.Columns>
+            </control:FilterDataGrid>
+        </Border>
     </Grid>
 </UserControl>

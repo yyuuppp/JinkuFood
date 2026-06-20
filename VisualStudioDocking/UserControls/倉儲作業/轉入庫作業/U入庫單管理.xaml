@@ -7,7 +7,14 @@
              mc:Ignorable="d"
              d:DesignHeight="1500"
              d:DesignWidth="1400"
-             Background="#F5F7FA">
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+            TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+            TextElement.FontWeight="Regular"
+            TextElement.FontSize="13"
+            TextOptions.TextFormattingMode="Ideal"
+            TextOptions.TextRenderingMode="Auto"
+            Background="{DynamicResource MaterialDesignPaper}"
+            FontFamily="{DynamicResource MaterialDesignFont}">
 
     <UserControl.Resources>
         <ResourceDictionary>
@@ -43,7 +50,7 @@
 
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <TextBlock Text="{Binding Title}" Style="{StaticResource SectionTitleStyle}"/>
-                            <TextBlock Text="管理" Style="{StaticResource SectionTitleStyle}"/>
+                            <TextBlock Text="" Style="{StaticResource SectionTitleStyle}"/>
                         </StackPanel>
 
                         <TextBlock Grid.Column="1"
@@ -69,8 +76,13 @@
 
                         <Button x:Name="btn匯出簽收單"
                                 Content="匯出簽收單"
-                                Style="{StaticResource ActionButtonStyle}"
+                                Style="{StaticResource PrimaryButtonStyle}"
                                 Click="btn匯出簽收單_Click"/>
+
+                        <Button x:Name="btn樣板匯出"
+                                Content="樣板匯出"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Click="btn樣板匯出_Click"/>
                     </WrapPanel>
 
                     <WrapPanel Grid.Row="2" VerticalAlignment="Center">
@@ -122,6 +134,7 @@
 
                     <DataGrid x:Name="gridResult"
                               Grid.Row="1"
+                               
                               AutoGenerateColumns="True"
                               IsReadOnly="True"
                               CanUserAddRows="False"
@@ -171,6 +184,7 @@
                                   VerticalAlignment="Top"
                                   MaxHeight="560"
                                   MinHeight="280"
+                                  AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"
                                   ScrollViewer.VerticalScrollBarVisibility="Auto"
                                   ScrollViewer.CanContentScroll="True"/>
 
@@ -196,10 +210,10 @@
                                     Click="btn修改說明_Click"/>
 
                             <Button x:Name="btn刪除此單"
-                                    Content="刪除此單"
+                                    Content="刪除選取子單"
                                     Style="{StaticResource DangerButtonStyle}"
                                     Margin="0,0,0,12"
-                                    Click="btn刪除此單_Click"/>
+                                    Click="btn刪除選取子單_Click"/>
 
                             <Button x:Name="btn刪除全部"
                                     Content="刪除全部子單"

@@ -292,7 +292,7 @@
                               MinRowHeight="30"
                               MinHeight="520"
                               AlternatingRowBackground="LightSteelBlue"
-                              CellStyle="{StaticResource ForceLeftCellStyle}">
+                               >
 
                         <i:Interaction.Behaviors>
                             <mybehaviors:SaveDatagridColumnOrderBehaviour SettingName="挪位單歷史資料欄位順序" />

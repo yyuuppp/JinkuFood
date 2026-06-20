@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BespokeFusion;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -7,6 +8,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.IO.IsolatedStorage;
+using System.Linq;
 using System.Net.Sockets;
 using System.Reflection;
 using System.Runtime.Remoting.Messaging;
@@ -19,7 +21,7 @@ using System.Xml.Serialization;
 using Telerik.Windows.Controls;
 using Telerik.Windows.Controls.Docking;
 using VisualStudioDocking.Model;
- 
+
 using VisualStudioDocking.UserControls;
 using VisualStudioDocking.UserControls.人員群組管理;
 using VisualStudioDocking.UserControls.修改作業;
@@ -30,9 +32,11 @@ using VisualStudioDocking.UserControls.儲位管理;
 using VisualStudioDocking.UserControls.儲位管理.後退式料架;
 using VisualStudioDocking.UserControls.入庫單狀態.SplitVersion;
 using VisualStudioDocking.UserControls.出庫單狀態.SplitVersion;
+using VisualStudioDocking.UserControls.基本資料設定;
+using VisualStudioDocking.UserControls.基本資料設定.公司管理;
 using VisualStudioDocking.UserControls.客戶端作業;
 using VisualStudioDocking.UserControls.客戶管理;
-using VisualStudioDocking.UserControls.建立入庫單; 
+using VisualStudioDocking.UserControls.建立入庫單;
 using VisualStudioDocking.UserControls.新建出庫單;
 using VisualStudioDocking.UserControls.棧板作業;
 using VisualStudioDocking.UserControls.物料管理;
@@ -42,9 +46,10 @@ using VisualStudioDocking.UserControls.轉出庫作業;
 using VisualStudioDocking.UserControls.雜項單管理;
 using VisualStudioDocking.View;
 
+
 namespace VisualStudioDocking
 {
-    public class MainWindowViewModel : ViewModelBase 
+    public class MainWindowViewModel : ViewModelBase
     {
 
         private const string dockingLayoutFileName = "Layout.xml";
@@ -53,7 +58,7 @@ namespace VisualStudioDocking
         private DelegateCommand saveCommand;
         private DelegateCommand loadCommand;
 
-       // myTreeViewItems
+        // myTreeViewItems
 
         private String m_selectedItem = null;
         public String SelectedItem
@@ -67,9 +72,9 @@ namespace VisualStudioDocking
         }
 
 
-        
 
-       
+
+
         private Visibility visibility = Visibility.Collapsed;
         public Visibility ConnectVisibility
         {
@@ -85,7 +90,7 @@ namespace VisualStudioDocking
                 OnPropertyChanged("DisConnectVisibility");
                 OnPropertyChanged("連線狀況");
                 OnPropertyChanged("連線顏色");
-                
+
             }
         }
         public Visibility DisConnectVisibility
@@ -93,10 +98,10 @@ namespace VisualStudioDocking
             get
             {
                 if (visibility == Visibility.Collapsed)
-                    return Visibility.Visible; 
-                else 
+                    return Visibility.Visible;
+                else
                     return Visibility.Collapsed;
-            }            
+            }
         }
 
         public String 連線狀況
@@ -117,25 +122,26 @@ namespace VisualStudioDocking
                 if (visibility == Visibility.Collapsed)
                     return System.Windows.Media.Brushes.Red;
                 else
-                    return System.Windows.Media.Brushes.Green; 
+                    return System.Windows.Media.Brushes.Green;
             }
-            
+
         }
 
         public MainWindowViewModel()
         {
+
             this.Panes = new ObservableCollection<PaneViewModel>();
             this.SelectionChangedCommand = new DelegateCommand(OnSelectionChanged);
             // Attach EventHandler
             //SelectedItem. += PlayerModel_PropertyChanged;
             //  UC_00建立入庫單.AddCloseBtnHandle(  )
 
-            //10.16 step 1 
-            CheckConnection(); 
+            InitDocumentMap();
+            CheckConnection();
         }
         private void CheckConnection()
         {
-            
+
             Thread thread = new Thread(async () =>
             {
                 while (true)
@@ -146,14 +152,14 @@ namespace VisualStudioDocking
                     //some process 
                     Boolean connected = Tools.IsPortOpen(MyStaticValues.連線主機, MyStaticValues.連線埠口, TimeSpan.FromSeconds(5));
 
-                    MyStaticValues.WriteConnection(connected); 
+                    MyStaticValues.WriteConnection(connected);
 
                     if (connected)
                     {
-                        ConnectVisibility = Visibility.Visible; 
+                        ConnectVisibility = Visibility.Visible;
                     }
                     else
-                    {                        
+                    {
                         ConnectVisibility = Visibility.Collapsed;
                     }
 
@@ -164,11 +170,11 @@ namespace VisualStudioDocking
         }
         //Uri iconUri = new Uri("pack://application:,,,/Images/icons/24.ico", UriKind.RelativeOrAbsolute);
 
-      
+
         public void PlayerModel_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-           // if (e.PropertyName == "SomeProperty")
-           //     RaisePropertyChanged("ViewModelCopyOfSomeProperty");
+            // if (e.PropertyName == "SomeProperty")
+            //     RaisePropertyChanged("ViewModelCopyOfSomeProperty");
         }
 
         public ObservableCollection<PaneViewModel> Panes
@@ -189,7 +195,7 @@ namespace VisualStudioDocking
         }
 
         public Action<Stream> SaveAction { get; set; }
-        
+
         public Action<Stream> LoadAction { get; set; }
 
         public ICommand SaveCommand
@@ -214,10 +220,10 @@ namespace VisualStudioDocking
             }
         }
 
-      
+
         public void Load(object param)
         {
-           
+
 
             //C:\ProgramData\IsolatedStorage\k0ipcpsw.qr1\ict01cmq.sgg\Url.4vp4ns1glzhv1sqew1usboozpts5cbeb\AssemFiles
             using (IsolatedStorageFile storage = IsolatedStorageFile.GetMachineStoreForAssembly())
@@ -242,10 +248,10 @@ namespace VisualStudioDocking
                 {
                     // Initial layout in Docking
                     //this.Panes.Add(new PaneViewModel(typeof(ErrorList)) { Header = "Error List", InitialPosition = DockState.DockedBottom });
-                   // this.Panes.Add(new PaneViewModel(typeof(PropertiesPane)) { Header = "Properties", InitialPosition = DockState.DockedRight });
-                    
+                    // this.Panes.Add(new PaneViewModel(typeof(PropertiesPane)) { Header = "Properties", InitialPosition = DockState.DockedRight });
+
                     //this.Panes.Add(new PaneViewModel(typeof(ServerExplorer)) {  Header = "Server Explorer", InitialPosition = DockState.DockedLeft, });// ViewModel= (MainWindowViewModel)this
-                    
+
                     //this.Panes.Add(new PaneViewModel(typeof(Output)) { Header = "Output", InitialPosition = DockState.DockedBottom });
                     //this.Panes.Add(new PaneViewModel(typeof(SolutionExplorer)) { Header = "Solution Explorer", InitialPosition = DockState.DockedRight });
                     //this.Panes.Add(new PaneViewModel(typeof(ToolBox)) { Header = "ToolBox", InitialPosition = DockState.DockedLeft });
@@ -266,7 +272,7 @@ namespace VisualStudioDocking
 
         public void Save(object param)
         {
-            if (param == null) return; 
+            if (param == null) return;
             using (IsolatedStorageFile storage = IsolatedStorageFile.GetMachineStoreForAssembly())
             {
                 using (var isoStream = storage.OpenFile(newDocumentsFileName, FileMode.Create))
@@ -283,28 +289,114 @@ namespace VisualStudioDocking
             }
         }
 
+        #region 修改CreateNewDocument
+
+
+        private Dictionary<string, Type> _documentMap;
+
+        private void InitDocumentMap()
+        {
+            _documentMap = new Dictionary<string, Type>
+            {
+                { "tvitem建立入庫單", typeof(U入庫單建立) },
+                { "tvitem入庫單管理", typeof(U入庫單管理) },
+                { "tvitem入庫單查詢", typeof(U入庫單歷史) },
+
+                { "tvitem建立出庫單", typeof(U出庫單建立) },
+                { "tvitem出庫單管理", typeof(U入庫單管理) },
+                { "tvitem出庫單歷史資料", typeof(U入庫單歷史) },
+
+                { "tvitem庫存資料", typeof(UC_01查詢_庫存需求) },
+
+                { "tvitem挪位單作業", typeof(U挪位單作業) },
+                { "tvitem挪位單狀態", typeof(U挪位單狀態) },
+                { "tvitem挪位單歷史資料", typeof(U挪位單歷史資料) },
+
+                { "tvitem進出庫總表", typeof(U查進出庫總表) },
+                { "tvitem儲位總表", typeof(U查顯示儲位總表) },
+
+                { "tvitem供應商管理", typeof(UC_01設定_供應商管理) },
+                { "tvitem客戶管理", typeof(UC_01設定_客戶管理) },
+                { "tvitem人員管理", typeof(UC_01設定_人員管理) },
+                { "tvitem人員群組管理", typeof(UC_01設定_人員群組管理) },
+
+                { "tvitem公司資料管理", typeof(UC_01設定_公司資料管理) },
+                { "tvitem公司功能設定", typeof(UC_01設定_公司功能設定) },
+
+                { "tvitem物料建構", typeof(UC_01設定_物料管理) },
+                { "tvitem物料建構更改紀錄", typeof(UC_01物料建構更改紀錄) },
+                { "tvitem物料棧板設定", typeof(UC_01物料棧板設定) },
+
+                { "tvitem儲位建構", typeof(UC_02設定_後退式料架儲位管理) },
+                { "tvitem列印模板設定", typeof(U設定_列印模板設定) },
+                { "tvitem資料庫設定", typeof(UC_01設定_資料庫設定) },
+                { "tvitem系統參數設定", typeof(UC_01設定_系統參數設定) },
+
+                { "tvitem合約管理", typeof(U合約管理) },
+                { "tvitem新建合約", typeof(U合約管理) },
+                { "tvitem合約歷史清單", typeof(U合約管理) },
+
+                { "tvitem棧板合約管理", typeof(U棧板合約管理) },
+                { "tvitem雜項名稱建構", typeof(U雜項名稱建構) },
+                { "tvitem雜項單合約管理", typeof(U雜項單合約管理) },
+
+                { "tvitem新增合約移轉", typeof(U合約移轉新增) },
+                { "tvitem合約移轉管理", typeof(U合約移轉管理) },
+
+                { "tvitem新增庫存移轉", typeof(U庫存移轉新增) },
+                { "tvitem庫存移轉管理", typeof(U庫存移轉管理) },
+
+                { "tvitem結帳單管理", typeof(U結帳單管理) },
+                { "tvitem雜項單明細", typeof(U雜項單明細) },
+
+                { "tvitem貨品庫存", typeof(UC_倉租統計_貨品庫存) },
+                { "tvitem合約庫存", typeof(UC_倉租統計_合約庫存) },
+                { "tvitem歷史庫存", typeof(UC_倉租統計_歷史庫存) },
+                { "tvitem棧板出入庫統計", typeof(UC_倉租統計_棧板出入庫統計) },
+
+                { "tvitem即期物料列表", typeof(U查即期物料列表) },
+
+                { "tvitem儲位變更", typeof(U儲位變更) },
+                { "tvitem儲位變更歷史資料", typeof(U儲位變更歷史資料) },
+
+                { "tvitem雜項單管理", typeof(U雜項單管理) },
+                { "tvitem雜項單歷史", typeof(U雜項單管理) },
+
+                { "tvitem棧板租單管理", typeof(U棧板租單管理) },
+                { "tvitem棧板租單歷史資料", typeof(U棧板租單管理) },
+                { "tvitem棧板租單每日統計", typeof(U棧板租單每日統計) },
+
+                { "tvitem修改庫存", typeof(UC_倉儲作業_修改庫存) },
+                { "tvitem日出入明細", typeof(U日出入明細) },
+                { "tvitem庫存明細", typeof(U庫存明細) },
+
+                { "tvitem查詢庫存物料", typeof(U查庫存) },
+            };
+        }
+
+        /*
         private void CreateNewDocument(object param)
-        { 
+        {
             foreach (PaneViewModel model in this.Panes)
             {
-                if (/*model.TypeName.Contains(((String)param)) &&*/ (model.Header.Contains(((String)param))))
+                if (  (model.Header.Equals(((String)param))))
                 {
                     model.IsActive = true; return;
                 }
-                
-            }  
-            
-            
+
+            }
+
+
             if (((String)param).Equals("建立入庫單"))
             {
-                PaneViewModel pvm = new PaneViewModel(typeof(U入庫單建立), this)                
+                PaneViewModel pvm = new PaneViewModel(typeof(U入庫單建立), this)
                 //PaneViewModel pvm = new PaneViewModel(typeof(UC_00建立入庫單), this)
                 {
                     Header = "建立入庫單",
                     IsDocument = true,
                 };
-               
-                this.Panes.Add(pvm); 
+
+                this.Panes.Add(pvm);
             }
             else if (((String)param).Equals("入庫單管理"))
             {
@@ -336,7 +428,7 @@ namespace VisualStudioDocking
 
                 this.Panes.Add(pvm);
             }
-          
+
             else if (((String)param).Equals("出庫單管理"))
             {
                 this.Panes.Add(new PaneViewModel(typeof(U入庫單管理), this)
@@ -355,7 +447,7 @@ namespace VisualStudioDocking
                     IsDocument = true,
                 });
             }
-          
+
             else if (((String)param).Equals("庫存資料"))
             {
                 this.Panes.Add(new PaneViewModel(typeof(UC_01查詢_庫存需求), this)
@@ -385,7 +477,7 @@ namespace VisualStudioDocking
 
                 this.Panes.Add(pvm);
             }
-            else if (((String)param).Equals("挪位歷史資料"))
+            else if (((String)param).Equals("挪位單歷史資料"))
             {
                 PaneViewModel pvm = new PaneViewModel(typeof(U挪位單歷史資料), this)
                 {
@@ -414,7 +506,8 @@ namespace VisualStudioDocking
                         Header = "查詢庫存物料",
                         IsDocument = true,
                     });
-                } else
+                }
+                else
                 {
                     this.Panes.Add(new PaneViewModel(typeof(UC_01查詢_庫存需求), this)
                     {
@@ -433,7 +526,7 @@ namespace VisualStudioDocking
             }
             else if (((String)param).Equals("客戶管理"))
             {
-               
+
                 this.Panes.Add(new PaneViewModel(typeof(UC_01設定_客戶管理), this)
                 {
                     Header = "客戶管理",
@@ -491,12 +584,20 @@ namespace VisualStudioDocking
                 });
             }
 
+            else if (((String)param).Equals("列印模板設定"))
+            {
+                this.Panes.Add(new PaneViewModel(typeof(U設定_列印模板設定), this)
+                {
+                    Header = "列印模板設定",
+                    IsDocument = true,
+                });
+            }
             else if (((String)param).Equals("資料庫設定"))
             {
                 this.Panes.Add(new PaneViewModel(typeof(UC_01設定_資料庫設定), this)
                 {
                     Header = "資料庫設定",
-                    IsDocument = true,                   
+                    IsDocument = true,
                 });
             } //UC_01設定_資料庫設定
             else if (((String)param).Equals("儲位總表"))
@@ -526,7 +627,8 @@ namespace VisualStudioDocking
                 });
             }
             else if (((String)param).Equals("新建合約"))
-            { this.Panes.Add(new PaneViewModel(typeof(U合約管理), this)
+            {
+                this.Panes.Add(new PaneViewModel(typeof(U合約管理), this)
                 {
                     Header = "新建合約",
                     IsDocument = true,
@@ -636,7 +738,7 @@ namespace VisualStudioDocking
                     Header = "歷史庫存",
                     IsDocument = true,
                 });
-            }             
+            }
             else if (((String)param).Contains("棧板出入庫統計"))
             {
                 this.Panes.Add(new PaneViewModel(typeof(UC_倉租統計_棧板出入庫統計), this)
@@ -645,7 +747,7 @@ namespace VisualStudioDocking
                     IsDocument = true,
                 });
             }
-           
+
             else if (((String)param).Contains("即期物料列表"))
             {
                 this.Panes.Add(new PaneViewModel(typeof(U查即期物料列表), this)
@@ -704,7 +806,7 @@ namespace VisualStudioDocking
                     IsDocument = true,
                 });
             }
-            
+
             else if (((String)param).Contains("棧板租單每日統計"))
             {
                 this.Panes.Add(new PaneViewModel(typeof(U棧板租單每日統計), this)
@@ -738,7 +840,63 @@ namespace VisualStudioDocking
                 });
             }
         }
+        */
 
+        private void CreateNewDocument(object param)
+        {
+            string itemName = param as string;
+
+            if (string.IsNullOrWhiteSpace(itemName))
+                return;
+
+            string header = GetHeaderTextFromTreeViewItemInfos(itemName);
+
+            var existedPane = this.Panes
+                .FirstOrDefault(x => x.Header != null && x.Header.Equals(header));
+
+            if (existedPane != null)
+            {
+                existedPane.IsActive = true;
+                return;
+            }
+
+            if (_documentMap.ContainsKey(itemName))
+            {
+                this.Panes.Add(CreatePane(header, _documentMap[itemName]));
+                return;
+            }
+
+            //MaterialMessageBox.ShowWarning("尚未設定此選單開啟頁面：" + itemName);
+        }
+        private string GetHeaderTextFromTreeViewItemInfos(string itemName)
+        {
+            using (TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString()))
+            {
+                var item = db.Database.SqlQuery<TreeViewItemInfoDto>(@"
+                    SELECT ItemName, HeaderText
+                    FROM TreeViewItemInfos
+                    WHERE ItemName = @ItemName
+                    ",
+                    new System.Data.SqlClient.SqlParameter("@ItemName", itemName)
+                ).FirstOrDefault();
+
+                return item == null ? itemName : item.HeaderText;
+            }
+        }
+        public class TreeViewItemInfoDto
+        {
+            public string ItemName { get; set; }
+            public string HeaderText { get; set; }
+        }
+        private PaneViewModel CreatePane(string header, Type viewType)
+        {
+            return new PaneViewModel(viewType, this)
+            {
+                Header = header,
+                IsDocument = true,
+            };
+        }
+        #endregion
         public ICommand SelectionChangedCommand { get; set; }
         private void OnSelectionChanged(object parameter)
         {
@@ -748,14 +906,15 @@ namespace VisualStudioDocking
                 foreach (var item in args.AddedItems)
                 {
                     var newItem = (RadTreeViewItem)item;
-                    string title = (string)newItem.Header;
-                    CreateNewDocument(title);
+                    //string title = (string)newItem.Header;
+                    //CreateNewDocument(title);
+                    CreateNewDocument(newItem.Name);
                 }
-            }            
+            }
         }
 
         public void RemovePane(PaneViewModel pane)
-        {           
+        {
             this.Panes.Remove(pane);
         }
 
@@ -779,8 +938,8 @@ namespace VisualStudioDocking
             foreach (RadTreeViewItem item in addedItems)
             {
                 string title = (string)item.Header;
-               // MainWindowViewModel dc = (MainWindowViewModel)this.DataContext;
-               // dc.SelectedItem = (String)title;
+                // MainWindowViewModel dc = (MainWindowViewModel)this.DataContext;
+                // dc.SelectedItem = (String)title;
                 break;
             }
 

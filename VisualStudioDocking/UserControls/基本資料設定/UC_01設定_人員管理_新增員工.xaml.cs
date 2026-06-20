@@ -63,11 +63,11 @@ namespace VisualStudioDocking.UserControls
 
         public UC_01設定_人員管理_新增員工(String 工號)
         {
-            var groups = db.EmployeeGroups.ToList();
+            var groups = db.EmployeeGroups.Select(s=>s.群組名稱).Distinct().ToList();
             權限列表 = new ObservableCollection<String>(); 
             foreach (var group in groups)
             {
-                權限列表.Add(group.群組名稱.ToString()); 
+                權限列表.Add(group.ToString()); 
             }; 
             
 
@@ -78,7 +78,8 @@ namespace VisualStudioDocking.UserControls
             {
                 Employee = db.Employees.Where(s => s.工號.Equals(工號)).FirstOrDefault();
                 LocalPasswordBox.Password = Employee.密碼; 
-                工號TextBox.IsReadOnly = true;
+                工號TextBox.IsReadOnly = true; 工號TextBox.IsEnabled = false; 
+                姓名TextBox.IsReadOnly = true; 姓名TextBox.IsEnabled = false;
                 //2023.07.15
                 //工號TextBox.Background = new Brush(Color.FromRgb(10, 10, 10));  //From RGB 
 

@@ -8,7 +8,15 @@
              d:DesignHeight="1500"
              d:DesignWidth="1400"
              Loaded="UserControl_Loaded"
-             Background="#F5F7FA">
+             
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+            TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+            TextElement.FontWeight="Regular"
+            TextElement.FontSize="13"
+            TextOptions.TextFormattingMode="Ideal"
+            TextOptions.TextRenderingMode="Auto"
+            Background="{DynamicResource MaterialDesignPaper}"
+            FontFamily="{DynamicResource MaterialDesignFont}">
 
     <UserControl.Resources>
         <ResourceDictionary>
@@ -132,8 +140,8 @@
                         <TextBlock Text="主表資料" Foreground="{StaticResource SubtleForegroundBrush}" FontSize="12" VerticalAlignment="Center"/>
                     </DockPanel>
 
-                    <DataGrid x:Name="dg入庫單"
-                          Grid.Row="1"
+                    <DataGrid x:Name="dg入庫單"                              
+                          Grid.Row="1"                          
                           AutoGenerateColumns="False"
                           IsReadOnly="True"
                           CanUserAddRows="False"
@@ -145,26 +153,29 @@
                           VerticalAlignment="Top"
                           MaxHeight="680"
                           MinHeight="280"
+                          PreviewMouseWheel="DataGrid_PreviewMouseWheel"     
                           ScrollViewer.VerticalScrollBarVisibility="Auto"
                           ScrollViewer.CanContentScroll="True">
                         <DataGrid.Columns>
+                            <DataGridTemplateColumn x:Name="col添加物料" Header="操作" Width="128">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="添加物料"
+                                        Style="{StaticResource GridActionButtonStyle}"
+                                        Click="Btn添加物料_Click"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            
                             <DataGridTextColumn Header="單號" Binding="{Binding [單號]}" Width="160" ElementStyle="{StaticResource DataGridTextLeftStyle}"/>
                             <DataGridTextColumn Header="客戶編號" Binding="{Binding [客戶編號]}" Width="110" ElementStyle="{StaticResource DataGridTextLeftStyle}"/>
-                            <DataGridTextColumn Header="客戶名" Binding="{Binding [客戶名]}" Width="160" ElementStyle="{StaticResource DataGridTextLeftStyle}"/>
+                            <DataGridTextColumn Header="客戶名稱" Binding="{Binding [客戶名稱]}" Width="160" ElementStyle="{StaticResource DataGridTextLeftStyle}"/>
                             <DataGridTextColumn Header="合約編號" Binding="{Binding [合約編號]}" Width="120" ElementStyle="{StaticResource DataGridTextLeftStyle}"/>
                             <DataGridTextColumn Header="創建人員" Binding="{Binding [創建人員]}" Width="100" ElementStyle="{StaticResource DataGridTextLeftStyle}"/>
                             <DataGridTextColumn Header="收貨日期" Binding="{Binding [收貨日期], StringFormat=yyyy/MM/dd}" Width="110" ElementStyle="{StaticResource DataGridTextLeftStyle}"/>
                             <DataGridTextColumn Header="入庫日期" Binding="{Binding [入庫日期], StringFormat=yyyy/MM/dd}" Width="110" ElementStyle="{StaticResource DataGridTextLeftStyle}"/>
                             <DataGridTextColumn Header="狀態" Binding="{Binding [狀態]}" Width="100" ElementStyle="{StaticResource DataGridTextLeftStyle}"/>
-                            <DataGridTemplateColumn x:Name="col添加物料" Header="操作" Width="128">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <Button Content="添加物料"
-                                            Style="{StaticResource GridActionButtonStyle}"
-                                            Click="Btn添加物料_Click"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </DataGridTemplateColumn>
+                            
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>
@@ -192,7 +203,7 @@
                           SelectionUnit="FullRow"
                           SelectionChanged="dg入庫單內容_SelectionChanged"
                           AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"
-                         
+                          PreviewMouseWheel="DataGrid_PreviewMouseWheel" 
                           VerticalAlignment="Top"
                           MaxHeight="560"
                           MinHeight="280"    
@@ -248,7 +259,7 @@
                           SelectionMode="Single"
                           SelectionUnit="FullRow"
                           AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"
-                          
+                          PreviewMouseWheel="DataGrid_PreviewMouseWheel" 
                           VerticalAlignment="Top"
                           MaxHeight="460"
                           ColumnWidth="Auto"    

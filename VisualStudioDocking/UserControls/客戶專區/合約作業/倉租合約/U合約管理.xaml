@@ -16,6 +16,16 @@
              FontFamily="{DynamicResource MaterialDesignFont}"
             >
     <UserControl.Resources>
+        <Style x:Key="GridIconButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="42"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="MinHeight" Value="0"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Background" Value="#EAF3FF"/>
+            <Setter Property="BorderBrush" Value="#7FB3E6"/>
+            <Setter Property="Foreground" Value="Black"/>
+        </Style>
         <Style x:Key="SimpleTextBlock" TargetType="TextBlock">
             <Setter Property="FontSize" Value="15"/>
             <Setter Property="FontWeight" Value="DemiBold"/>
@@ -36,7 +46,7 @@
                                 <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
 
-                            <Border Background="#4da7e3"
+                            <Border  Background="{TemplateBinding Background}"
                                 Padding="8,4">
                                 <ContentPresenter ContentSource="Header"/>
                             </Border>
@@ -64,8 +74,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="2*"/>
-            <RowDefinition Height="2*"/>
+            <RowDefinition Height="2*"   />
             <RowDefinition Height="2*"/>
         </Grid.RowDefinitions>
 
@@ -98,7 +107,7 @@
                     </DataTemplate>
                 </ComboBox.ItemTemplate>
             </ComboBox>
-            
+
             <TextBlock Text="狀態：" VerticalAlignment="Center" Margin="0,0,6,0"/>
             <ComboBox x:Name="cbo狀態"
                       Width="150"
@@ -112,9 +121,9 @@
 
         <!-- 功能按鈕 -->
         <WrapPanel Grid.Row="1" Margin="0,0,0,8">
-            
-           
-           
+
+
+
             <Button x:Name="btn執行合約" Content="執行合約" Width="90" Style="{StaticResource BlueButtonStyle}" Click="btn執行合約_Click"/>
             <Button x:Name="btn修改合約" Content="修改合約" Width="90" Style="{StaticResource BlueButtonStyle}" Click="btn修改合約_Click"/>
             <Button x:Name="btn刪除合約" Content="刪除合約" Width="90" Style="{StaticResource BlueButtonStyle}" Click="btn刪除合約_Click"/>
@@ -122,24 +131,26 @@
         </WrapPanel>
 
         <!-- 合約列表 -->
-        <GroupBox Grid.Row="2"   Margin="0,0,0,8" Style="{StaticResource SimpleBlueGroupBoxStyle}" >
+        <GroupBox Grid.Row="2"   
+                  Background="#FF99B3E2"
+                  Margin="0,0,0,8" Style="{StaticResource SimpleBlueGroupBoxStyle}" >
             <GroupBox.Header>
-                <Border Background="#4da7e3" Padding="8,4">
-                <Grid>
-                    <StackPanel Orientation="Horizontal">
+                <Border Background="#FF99B3E2" Padding="8,4">
+                    <Grid>
+                        <StackPanel Orientation="Horizontal">
 
-                    <TextBlock Grid.Column="0"
+                            <TextBlock Grid.Column="0"
                            Text="合約列表"
                            Style="{StaticResource SimpleTextBlock}"                         
                            VerticalAlignment="Center"/>
 
-                    <Button Grid.Column="1"
-                        x:Name="btm新增合約"
-                        Content="新增合約"
-                        Width="110"
-                        Style="{StaticResource BlueButtonStyle}"    
-                        Margin="20,0,0,0"  
-                                Background="#FFD8D01C"                                
+                            <Button Grid.Column="1"
+                            x:Name="btm新增合約"
+                            Content="新增合約"
+                            Width="110"
+                            Style="{StaticResource BlueButtonStyle}"    
+                            Margin="20,0,0,0"  
+                                Background="#FF3943B9"                                
                                 Foreground="FloralWhite"                              
                         Click="btm新增合約_Click"/>
                         </StackPanel>
@@ -152,34 +163,53 @@
                       IsReadOnly="True"
                       SelectionMode="Single"
                       SelectionUnit="FullRow"
-                     
+                       RowHeight="42"
+                       ColumnHeaderHeight="42"
                        HeadersVisibility="All"
                       LoadingRow="DataGrid_LoadingRow"
-                      SelectionChanged="grid合約列表_SelectionChanged"
+                      SelectionChanged="grid合約列表_SelectionChanged" 
                       >
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#F3E8FF"/>
+                                <Setter Property="Foreground" Value="Black"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.RowStyle>
+                <DataGrid.CellStyle>
+                    <Style TargetType="DataGridCell">
+                        <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#F3E8FF"/>
+                                <Setter Property="Foreground" Value="Black"/>
+                                <Setter Property="BorderBrush" Value="#F3E8FF"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.CellStyle>
                 <DataGrid.Columns>
-                    <DataGridTemplateColumn Header="修改" Width="80">
+                    <DataGridTemplateColumn Header="修改">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <Button Content="✏ 修改"
-                        Background="#EAF3FF"
-                        BorderBrush="#7FB3E6"
-                        Foreground="Black"
-                    Tag="{Binding}"
-                    Click="btn合約修改_Click"/>
+                                <Button Content="✏"                     
+                                    Tag="{Binding}"
+                                    Style="{StaticResource GridIconButtonStyle}"
+                                    Click="btn合約修改_Click"  />
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
 
-                    <DataGridTemplateColumn Header="刪除" Width="80">
+                    <DataGridTemplateColumn Header="刪除" >
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <Button Content="✖ 刪除"
-                        Background="#EAF3FF"
-                        BorderBrush="#7FB3E6"
-                        Foreground="Black"
+                                <Button Content="✖"
+                       Style="{StaticResource GridIconButtonStyle}"
                     Tag="{Binding}"
-                    Click="btn合約刪除_Click"/>
+                    Click="btn合約刪除_Click" 
+                           />
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
@@ -200,142 +230,197 @@
             </DataGrid>
         </GroupBox>
 
-        <!-- 合約明細 -->
-        <GroupBox Grid.Row="3" Margin="0,0,0,8" Style="{StaticResource SimpleBlueGroupBoxStyle}">
-            <GroupBox.Header>
-                <Border Background="#4da7e3" Padding="8,4">
-                    <Grid>
-                        <StackPanel Orientation="Horizontal">
+        <!-- 合約明細 / 合約物品 -->
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
-                            <TextBlock Grid.Column="0"
+            <!-- 合約明細 -->
+            <GroupBox Grid.Column="0" Margin="0,0,8,0" Style="{StaticResource SimpleBlueGroupBoxStyle}">
+                <GroupBox.Header>
+                    <Border Background="#FF99B3E2" Padding="8,4">
+                        <Grid>
+                            <StackPanel Orientation="Horizontal">
+
+                                <TextBlock Grid.Column="0"
                                Text="合約明細列表"
                                Style="{StaticResource SimpleTextBlock}"             
                                VerticalAlignment="Center"/>
 
-                            <Button Grid.Column="1"
+                                <Button Grid.Column="1"
                                 x:Name="btn新增合約明細列表"
                                 Content="新增合約明細列表"
                                 Width="Auto"
                                 Margin="20,0,0,0"       
-                                Background="#FFD8D01C"  
+                                Background="#FF3943B9"  
                                 
                                 Foreground="FloralWhite"     
-                                Click="btn新增合約明細列表_Click"/>
+                                Click="btn新增合約明細列表_Click" />
 
- 
-                            
-                        </StackPanel>
-                    </Grid>
-                    
-                     
-                </Border>
-            </GroupBox.Header>
-            <DataGrid x:Name="grid合約明細列表"
+
+
+                            </StackPanel>
+                        </Grid>
+
+
+                    </Border>
+                </GroupBox.Header>
+                <DataGrid x:Name="grid合約明細列表"
+                      RowHeight="42"
+                      ColumnHeaderHeight="42"
                       AutoGenerateColumns="False"
                       IsReadOnly="True"
                       SelectionMode="Single"
                       SelectionUnit="FullRow"                       
                       LoadingRow="DataGrid_LoadingRow"
                       HeadersVisibility="All"
-                      SelectionChanged="grid合約明細列表_SelectionChanged">
-                <DataGrid.Columns>
-                    <DataGridTemplateColumn Header="修改" Width="80">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <Button Content="✏ 修改"
-                        Background="#EAF3FF"
-                        BorderBrush="#7FB3E6"
-                        Foreground="Black"
+                      SelectionChanged="grid合約明細列表_SelectionChanged"
+                      ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                      ScrollViewer.VerticalScrollBarVisibility="Auto">
+
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="#F3E8FF"/>
+                                    <Setter Property="Foreground" Value="Black"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>
+                    <DataGrid.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="#F3E8FF"/>
+                                    <Setter Property="Foreground" Value="Black"/>
+                                    <Setter Property="BorderBrush" Value="#F3E8FF"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.CellStyle>
+
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Header="修改" >
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="✏"
+                        Style="{StaticResource GridIconButtonStyle}"
                         Tag="{Binding}"
                         Click="btn明細修改_Click"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                    </DataGridTemplateColumn>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
 
-                    <DataGridTemplateColumn Header="刪除" Width="80">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <Button  
-                        Content="✖ 刪除"
-                        Background="#EAF3FF"
-                        BorderBrush="#7FB3E6"
-                        Foreground="Black"
-                    Tag="{Binding}"
-                    Click="btn明細刪除_Click"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                    </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="刪除" >
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button  
+                                        Content="✖"
+                                        Style="{StaticResource GridIconButtonStyle}"
+                                    Tag="{Binding}"
+                                    Click="btn明細刪除_Click"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
 
-                    <DataGridTextColumn Header="合約編號" Binding="{Binding [合約編號]}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
-                    <DataGridTextColumn Header="合約名稱" Binding="{Binding [合約名稱]}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
-                    <DataGridTextColumn Header="合約明細名稱" Binding="{Binding [合約明細名稱]}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
-                    <DataGridTextColumn Header="倉租計量單位" Binding="{Binding [倉租計量單位]}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
-                    <DataGridTextColumn Header="貨幣編號" Binding="{Binding [貨幣編號]}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
-                    <DataGridTextColumn Header="倉租單價" Binding="{Binding [倉租單價]}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
-                    <DataGridTextColumn Header="入庫單價" Binding="{Binding [入庫單價]}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
-                    <DataGridTextColumn Header="出庫單價" Binding="{Binding [出庫單價]}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
-                    <DataGridTextColumn Header="備註" Binding="{Binding [備註]}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
-                </DataGrid.Columns>
-            </DataGrid>
-        </GroupBox>
+                        <DataGridTextColumn Header="合約編號" Binding="{Binding [合約編號]}" Width="110" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
+                        <DataGridTextColumn Header="合約名稱" Binding="{Binding [合約名稱]}" Width="120" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
+                        <DataGridTextColumn Header="合約明細名稱" Binding="{Binding [合約明細名稱]}" Width="150" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
+                        <DataGridTextColumn Header="倉租計量單位" Binding="{Binding [倉租計量單位]}" Width="120" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
+                        <DataGridTextColumn Header="貨幣編號" Binding="{Binding [貨幣編號]}" Width="90" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
+                        <DataGridTextColumn Header="倉租單價" Binding="{Binding [倉租單價]}" Width="90" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
+                        <DataGridTextColumn Header="入庫單價" Binding="{Binding [入庫單價]}" Width="90" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
+                        <DataGridTextColumn Header="出庫單價" Binding="{Binding [出庫單價]}" Width="90" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
+                        <DataGridTextColumn Header="備註" Binding="{Binding [備註]}" Width="150" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </GroupBox>
 
-        <!-- 合約物品 -->
-        <GroupBox Grid.Row="4" Foreground="White"  Style="{StaticResource SimpleBlueGroupBoxStyle}">
-            <GroupBox.Header>
-                <Border Background="#4da7e3" Padding="8,4">
-                    <Grid>
-                        <StackPanel Orientation="Horizontal">
+            <!-- 合約物品 -->
+            <GroupBox Grid.Column="1" Margin="8,0,0,0" Foreground="White" Style="{StaticResource SimpleBlueGroupBoxStyle}">
+                <GroupBox.Header>
+                    <Border Background="#FF99B3E2" Padding="8,4">
+                        <Grid>
+                            <StackPanel Orientation="Horizontal">
 
-                            <TextBlock Grid.Column="0"
+                                <TextBlock Grid.Column="0"
                                 Text="合約物品列表"
                                 Style="{StaticResource SimpleTextBlock}"           
                                 VerticalAlignment="Center"/>
 
-                            <Button Grid.Column="1"
+                                <Button Grid.Column="1"
                                  x:Name="btn新增商品"
                                  Content="新增商品"
                                  Width="Auto"
                                  Margin="20,0,0,0"       
-                                 Background="#FFD8D01C"                 
+                                 Background="#FF3943B9"                 
                                  Foreground="FloralWhite"     
                                  Click="btn新增商品_Click"/>
 
 
 
-                        </StackPanel>
-                    </Grid>
-                    
-                </Border>
-            </GroupBox.Header>
-            <DataGrid x:Name="grid合約物品列表"
+                            </StackPanel>
+                        </Grid>
+
+                    </Border>
+                </GroupBox.Header>
+                <DataGrid x:Name="grid合約物品列表"
                       AutoGenerateColumns="False"
                       IsReadOnly="True"
+                      RowHeight="42"
+                      ColumnHeaderHeight="42"
                       SelectionMode="Single"
                       SelectionUnit="FullRow"
                       HeadersVisibility="All"
-                      LoadingRow="DataGrid_LoadingRow">
-                <DataGrid.Columns>
-                    <DataGridTemplateColumn Header="修改" Width="80">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <Button Content="✏ 修改"
-                        Background="#EAF3FF"
-                        BorderBrush="#7FB3E6"
-                        Foreground="Black"
+                      LoadingRow="DataGrid_LoadingRow"
+                      ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                      ScrollViewer.VerticalScrollBarVisibility="Auto">
+
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="#F3E8FF"/>
+                                    <Setter Property="Foreground" Value="Black"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>
+                    <DataGrid.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="#F3E8FF"/>
+                                    <Setter Property="Foreground" Value="Black"/>
+                                    <Setter Property="BorderBrush" Value="#F3E8FF"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.CellStyle>
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Header="修改" >
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="✏"
+                                        Style="{StaticResource GridIconButtonStyle}"
                                         Tag="{Binding}"
                                         Click="btn商品修改_Click"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                    </DataGridTemplateColumn>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
 
-                    <DataGridTextColumn Header="物料編號" Binding="{Binding [物料編號]}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
-                    <DataGridTextColumn Header="物料名稱" Binding="{Binding [物料品名]}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
-                    <DataGridTextColumn Header="合約編號" Binding="{Binding [合約編號]}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
-                    <DataGridTextColumn Header="合約名稱" Binding="{Binding [合約名稱]}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
-                    <DataGridTextColumn Header="合約明細名稱" Binding="{Binding [合約明細名稱]}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
-                    <DataGridTextColumn Header="客戶編號" Binding="{Binding [客戶編號]}" Width="*" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
-                </DataGrid.Columns>
-            </DataGrid>
-        </GroupBox>
+                        <DataGridTextColumn Header="物料編號" Binding="{Binding [物料編號]}" Width="120" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
+                        <DataGridTextColumn Header="物料名稱" Binding="{Binding [物料品名]}" Width="150" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
+                        <DataGridTextColumn Header="合約編號" Binding="{Binding [合約編號]}" Width="120" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
+                        <DataGridTextColumn Header="合約名稱" Binding="{Binding [合約名稱]}" Width="120" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
+                        <DataGridTextColumn Header="合約明細名稱" Binding="{Binding [合約明細名稱]}" Width="150" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
+                        <DataGridTextColumn Header="客戶編號" Binding="{Binding [客戶編號]}" Width="120" ElementStyle="{StaticResource DataGridTextCenterStyle}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </GroupBox>
+        </Grid>
     </Grid>
 </UserControl>

@@ -6,9 +6,23 @@
              xmlns:local="clr-namespace:VisualStudioDocking.UserControls.客戶端作業"
              mc:Ignorable="d" 
              d:DesignHeight="571"
-             d:DesignWidth="995">
-  
-        <Grid Margin="10">
+             d:DesignWidth="995"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+            TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+            TextElement.FontWeight="Regular"
+            TextElement.FontSize="13"
+            TextOptions.TextFormattingMode="Ideal"
+            TextOptions.TextRenderingMode="Auto"
+            Background="{DynamicResource MaterialDesignPaper}"
+            FontFamily="{DynamicResource MaterialDesignFont}">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/WarehouseSharedStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid Margin="10">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="8"/>
@@ -62,7 +76,7 @@
 
                     <DatePicker x:Name="dtpicker庫存日期"
                             Grid.Column="4"
-                            Height="30"/>
+                            Height="36"/>
 
                     <Button x:Name="btn搜尋"
                         Grid.Column="6"

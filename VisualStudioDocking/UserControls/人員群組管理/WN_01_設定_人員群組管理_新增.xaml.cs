@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -14,6 +15,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using VisualStudioDocking.Model;
 
 namespace VisualStudioDocking.UserControls.人員群組管理
 {
@@ -68,27 +70,40 @@ namespace VisualStudioDocking.UserControls.人員群組管理
                 MaterialMessageBox.ShowError("此群組名稱已存在");
                 return; 
             }
-            var 功能清單 = new[]
-            {
-                "儲位管理",
-                "入庫單歷史資料",
-                "入庫單狀態",
-                "出庫單歷史資料",
-                "出庫單狀態",
-                "員工管理",
-                "客戶管理",
-                "供應商管理",
-                "建立入庫單",
-                "建立出庫單",
-                "挪位單作業",
-                "挪位單歷史資料",
-                "挪位單狀態",
-                "查詢庫存物料",
-                "物料管理",
-                "資料庫設定",
-                "進出庫總表",
-                "儲位總表"
-            };
+            //var 功能清單 = new[]
+            //{
+            //    "儲位管理",
+            //    "入庫單歷史資料",
+            //    "入庫單狀態",
+            //    "出庫單歷史資料",
+            //    "出庫單狀態",
+            //    "員工管理",
+            //    "客戶管理",
+            //    "供應商管理",
+            //    "建立入庫單",
+            //    "建立出庫單",
+            //    "挪位單作業",
+            //    "挪位單歷史資料",
+            //    "挪位單狀態",
+            //    "查詢庫存物料",
+            //    "物料管理",
+            //    "資料庫設定",
+            //    "進出庫總表",
+            //    "儲位總表"
+            //};
+            string companyCode = MyStaticValues.資料庫名稱;
+
+            var 功能清單 = db.Database.SqlQuery<string>(@"
+                SELECT t.HeaderText
+                FROM TreeViewItemInfos t
+                INNER JOIN CompanyTreeViewPrivileges c
+                    ON t.ItemName = c.ItemName
+                WHERE c.CompanyCode = @CompanyCode
+                AND c.IsEnabled = 1
+                ",
+            new SqlParameter("@CompanyCode", companyCode)
+            ).ToList();
+
             foreach (var 功能 in 功能清單)
             {
                 db.EmployeeGroups.Add(new EmployeeGroup

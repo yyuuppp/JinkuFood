@@ -5,8 +5,22 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:VisualStudioDocking.UserControls.倉租統計"
              mc:Ignorable="d" 
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+            TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+            TextElement.FontWeight="Regular"
+            TextElement.FontSize="13"
+            TextOptions.TextFormattingMode="Ideal"
+            TextOptions.TextRenderingMode="Auto"
+            Background="{DynamicResource MaterialDesignPaper}"
+            FontFamily="{DynamicResource MaterialDesignFont}"
         >
-
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/WarehouseSharedStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -50,8 +64,8 @@
                 <TextBlock x:Name="txt總板租數量"/>
             </StackPanel>
         </Border>
-
-        <!-- 表格 -->
+        <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Margin="0">
+            <!-- 表格 -->
         <DataGrid x:Name="grid合約庫存"
                   Grid.Row="2"
                   Margin="12,0,12,12"
@@ -63,5 +77,6 @@
                   SelectionUnit="FullRow"
                   HeadersVisibility="Column"
                   GridLinesVisibility="All"/>
+        </Border>
     </Grid>
 </UserControl>

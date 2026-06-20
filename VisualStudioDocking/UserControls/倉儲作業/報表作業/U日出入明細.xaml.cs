@@ -63,7 +63,7 @@ namespace VisualStudioDocking.UserControls.客戶端作業
             cbo客戶編號.SelectedValuePath = "客戶編號";
             cbo客戶編號.ItemsSource = dt客戶名.DefaultView.ToTable(true, "客戶編號", "客戶名").DefaultView;
             cbo客戶編號.SelectedIndex = -1;
-            cbo客戶編號.Text = "";
+            //cbo客戶編號.Text = "";
 
             CollectionView view = (CollectionView)CollectionViewSource.GetDefaultView(cbo客戶編號.ItemsSource);
             if (view != null)
@@ -558,6 +558,11 @@ namespace VisualStudioDocking.UserControls.客戶端作業
             {
                 LogWriter.ShowErrMsg(ex);
             }
+        }
+
+        private void grid出入庫統計_AutoGeneratingColumn(object sender, DataGridAutoGeneratingColumnEventArgs e)
+        {
+            e.Column.MinWidth = 100;
         }
     }
 }

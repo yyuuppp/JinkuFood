@@ -73,200 +73,180 @@
                                Style="{StaticResource SectionTitleStyle}"
                                Margin="0,0,0,12" />
 
-                    <!-- 保留名稱 -->
-                    <Grid x:Name="gridSearchField"
-                          Grid.Row="1"
-                          Margin="0,0,0,12">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="90" />
-                            <ColumnDefinition Width="220" />
-                            <ColumnDefinition Width="90" />
-                            <ColumnDefinition Width="220" />
-                            <ColumnDefinition Width="90" />
-                            <ColumnDefinition Width="220" />
-                            <ColumnDefinition Width="90" />
-                            <ColumnDefinition Width="220" />
-                        </Grid.ColumnDefinitions>
+                    <!-- 搜尋條件 -->
+                    <StackPanel Grid.Row="1" Margin="0,0,0,12">
 
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="10" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="10" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
+                        <!-- 常用搜尋 -->
+                        <Grid x:Name="gridSearchField">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="90" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="90" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="90" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="90" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
 
-                        <!-- 第1列 -->
-                        <TextBlock Grid.Row="0"
-                                   Grid.Column="0"
-                                   Text="入庫編號"
-                                   Style="{StaticResource FieldLabelStyle}"
-                                   HorizontalAlignment="Right" />
-                        <TextBox x:Name="txt入庫編號"
-                                 Grid.Row="0"
-                                 Grid.Column="1"
-                                 Text="{Binding 入庫編號}" />
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="2" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
 
-                        <TextBlock Grid.Row="0"
-                                   Grid.Column="2"
-                                   Text="物料編號"
-                                   Style="{StaticResource FieldLabelStyle}"
-                                   HorizontalAlignment="Right" />
-                        <TextBox x:Name="txt物料編號"
-                                 Grid.Row="0"
-                                 Grid.Column="3"
-                                 Text="{Binding 物料編號}" />
+                            <!-- 第1列 -->
+                            <TextBlock Grid.Row="0" Grid.Column="0"
+                   Text="入庫編號"
+                   Style="{StaticResource FieldLabelStyle}"
+                   HorizontalAlignment="Right" />
+                            <TextBox Grid.Row="0" Grid.Column="1"
+                 Text="{Binding 入庫編號}" />
 
-                        <TextBlock Grid.Row="0"
-                                   Grid.Column="4"
-                                   Text="物料品名"
-                                   Style="{StaticResource FieldLabelStyle}"
-                                   HorizontalAlignment="Right" />
-                        <TextBox x:Name="txt物料品名"
-                                 Grid.Row="0"
-                                 Grid.Column="5"
-                                 Text="{Binding 物料品名}" />
+                            <TextBlock Grid.Row="0" Grid.Column="2"
+                   Text="物料編號"
+                   Style="{StaticResource FieldLabelStyle}"
+                   HorizontalAlignment="Right" />
+                            <TextBox Grid.Row="0" Grid.Column="3"
+                 Text="{Binding 物料編號}" />
 
-                        <TextBlock Grid.Row="0"
-                                   Grid.Column="6"
-                                   Text="客戶編號"
-                                   Style="{StaticResource FieldLabelStyle}"
-                                   HorizontalAlignment="Right" />
-                        <TextBox x:Name="txt客戶編號"
-                                 Grid.Row="0"
-                                 Grid.Column="7"
-                                 Text="{Binding 客戶編號}" />
+                            <TextBlock Grid.Row="0" Grid.Column="4"
+                   Text="物料品名"
+                   Style="{StaticResource FieldLabelStyle}"
+                   HorizontalAlignment="Right" />
+                            <TextBox Grid.Row="0" Grid.Column="5"
+                 Text="{Binding 物料品名}" />
 
-                        <!-- 第2列 -->
-                        <TextBlock Grid.Row="2"
-                                   Grid.Column="0"
-                                   Text="客戶名稱"
-                                   Style="{StaticResource FieldLabelStyle}"
-                                   HorizontalAlignment="Right" />
-                        <TextBox x:Name="txt客戶名稱"
-                                 Grid.Row="2"
-                                 Grid.Column="1"
-                                 Text="{Binding 客戶名稱}" />
+                            <TextBlock Grid.Row="0" Grid.Column="6"
+                   Text="客戶編號"
+                   Style="{StaticResource FieldLabelStyle}"
+                   HorizontalAlignment="Right" />
+                            <TextBox Grid.Row="0" Grid.Column="7"
+                 Text="{Binding 客戶編號}" />
 
-                        <TextBlock Grid.Row="2"
-                                   Grid.Column="2"
-                                   Text="創建人員"
-                                   Style="{StaticResource FieldLabelStyle}"
-                                   HorizontalAlignment="Right" />
-                        <TextBox Grid.Row="2"
-                                 Grid.Column="3"
-                                 Text="{Binding 創建人員}" />
+                            <!-- 第2列 -->
+                            <TextBlock Grid.Row="2" Grid.Column="0"
+                   Text="客戶名稱"
+                   Style="{StaticResource FieldLabelStyle}"
+                   HorizontalAlignment="Right" />
+                            <TextBox Grid.Row="2" Grid.Column="1"
+                 Text="{Binding 客戶名稱}" />
 
-                        <TextBlock Grid.Row="2"
-                                   Grid.Column="4"
-                                   Text="供應商編號"
-                                   Style="{StaticResource FieldLabelStyle}"
-                                   HorizontalAlignment="Right" />
-                        <TextBox x:Name="txt供應商編號"
-                                 Grid.Row="2"
-                                 Grid.Column="5"
-                                 Text="{Binding 供應商編號}" />
+                            <TextBlock Grid.Row="2" Grid.Column="2"
+                   Text="位置"
+                   Style="{StaticResource FieldLabelStyle}"
+                   HorizontalAlignment="Right" />
+                            <TextBox Grid.Row="2" Grid.Column="3"
+                 Text="{Binding 位置}" />
 
-                        <TextBlock Grid.Row="2"
-                                   Grid.Column="6"
-                                   Text="供應商名稱"
-                                   Style="{StaticResource FieldLabelStyle}"
-                                   HorizontalAlignment="Right" />
-                        <TextBox x:Name="txt供應商名稱"
-                                 Grid.Row="2"
-                                 Grid.Column="7"
-                                 Text="{Binding 供應商名稱}" />
+                            <StackPanel Orientation="Horizontal" Grid.Row="2" Grid.Column="4" Grid.ColumnSpan="3" >
+                            <Button x:Name="btn搜尋"  
+                                    Margin="15,0,15,0"
+                                     Content="搜尋"
+                                     Width="80"
+                                     Style="{StaticResource PrimaryButtonStyle}"
+                                     Command="{StaticResource searchCommand}" />
 
-                        <!-- 第3列 -->
-                        <TextBlock Grid.Row="4"
-                                   Grid.Column="0"
-                                   Text="狀態"
-                                   Style="{StaticResource FieldLabelStyle}"
-                                   HorizontalAlignment="Right" />
-                        <TextBox x:Name="txt狀態"
-                                 Grid.Row="4"
-                                 Grid.Column="1"
-                                 Text="{Binding 狀態}" />
+                            <Button x:Name="btn挪位"  
+                                     Content="新增挪位單"
+                                     Width="100"
+                                     Style="{StaticResource PrimaryButtonStyle}"
+                                     Command="{StaticResource changeLocCommand}" />
+                            </StackPanel>
+                        </Grid>
 
-                        <TextBlock Grid.Row="4"
-                                   Grid.Column="2"
-                                   Text="備註"
-                                   Style="{StaticResource FieldLabelStyle}"
-                                   HorizontalAlignment="Right" />
-                        <TextBox x:Name="txt備註"
-                                 Grid.Row="4"
-                                 Grid.Column="3"
-                                 Text="{Binding 備註}"
-                                 MaxLength="25" />
+                        <!-- 進階搜尋 -->
+                        <Expander Header="進階搜尋"
+                          Margin="0,5,0,0"
+                          IsExpanded="False">
+                            <Grid Margin="0,5,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
 
-                        <TextBlock Grid.Row="4"
-                                   Grid.Column="4"
-                                   Text="位置"
-                                   Style="{StaticResource FieldLabelStyle}"
-                                   HorizontalAlignment="Right" />
-                        <TextBox x:Name="txt位置"
-                                 Grid.Row="4"
-                                 Grid.Column="5"
-                                 Text="{Binding 位置}" />
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="2" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="2" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
 
-                        <TextBlock Grid.Row="4"
-                                   Grid.Column="6"
-                                   Text="單號"
-                                   Style="{StaticResource FieldLabelStyle}"
-                                   HorizontalAlignment="Right" />
-                        <TextBox x:Name="txt單號"
-                                 Grid.Row="4"
-                                 Grid.Column="7"
-                                 Text="{Binding 單號}" />
-                    </Grid>
+                                <TextBlock Grid.Row="0" Grid.Column="0"
+                       Text="創建人員"
+                       Style="{StaticResource FieldLabelStyle}"
+                       HorizontalAlignment="Right" />
+                                <TextBox Grid.Row="0" Grid.Column="1"
+                     Text="{Binding 創建人員}" />
 
-                    <!-- 日期 + 按鈕 -->
-                    <Grid Grid.Row="2">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="90" />
-                            <ColumnDefinition Width="180" />
-                            <ColumnDefinition Width="90" />
-                            <ColumnDefinition Width="180" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Row="0" Grid.Column="2"
+                       Text="狀態"
+                       Style="{StaticResource FieldLabelStyle}"
+                       HorizontalAlignment="Right" />
+                                <TextBox Grid.Row="0" Grid.Column="3"
+                     Text="{Binding 狀態}" />
 
-                        <TextBlock Grid.Column="0"
-                                   Text="入庫日期起"
-                                   Style="{StaticResource FieldLabelStyle}"
-                                   HorizontalAlignment="Right" />
+                                <TextBlock Grid.Row="0" Grid.Column="4"
+                       Text="備註"
+                       Style="{StaticResource FieldLabelStyle}"
+                       HorizontalAlignment="Right" />
+                                <TextBox Grid.Row="0" Grid.Column="5"
+                                         Text="{Binding 備註}"
+                                         MaxLength="25" />
 
-                        <DatePicker x:Name="dp入庫日期起"
-                                    Grid.Column="1"
-                                    Text="{Binding 入庫日期起, Mode=TwoWay, TargetNullValue='', UpdateSourceTrigger=PropertyChanged}"
-                                    Style="{StaticResource CenteredDatePickerStyle}"
-                                    HorizontalContentAlignment="Right" />
+                                <TextBlock Grid.Row="2" Grid.Column="0"
+                                       Text="單號"
+                                       Style="{StaticResource FieldLabelStyle}"
+                                       HorizontalAlignment="Right" />
+                                <TextBox Grid.Row="2" Grid.Column="1"
+                                        Text="{Binding 單號}" />
 
-                        <TextBlock Grid.Column="2"
-                                   Text="入庫日期迄"
-                                   Style="{StaticResource FieldLabelStyle}"
-                                   HorizontalAlignment="Right" />
+                                <TextBlock Grid.Row="2" Grid.Column="2"
+                                       Text="供應商編號"
+                                       Style="{StaticResource FieldLabelStyle}"
+                                       HorizontalAlignment="Right" />
+                                <TextBox Grid.Row="2" Grid.Column="3"
+                                        Text="{Binding 供應商編號}" />
 
-                        <DatePicker x:Name="dp入庫日期迄"
-                                    Grid.Column="3"
-                                    Text="{Binding 入庫日期迄, Mode=TwoWay, TargetNullValue='', UpdateSourceTrigger=PropertyChanged}"
-                                    Style="{StaticResource CenteredDatePickerStyle}"
-                                    HorizontalContentAlignment="Right" />
+                                <TextBlock Grid.Row="2" Grid.Column="4"
+                                       Text="供應商名稱"
+                                       Style="{StaticResource FieldLabelStyle}"
+                                       HorizontalAlignment="Right" />
+                                <TextBox Grid.Row="2" Grid.Column="5"
+                                        Text="{Binding 供應商名稱}" />
 
-                        <WrapPanel Grid.Column="4"
-                                   HorizontalAlignment="Right">
-                            <Button x:Name="btn搜尋"
-                                    Content="搜尋"
-                                    Width="80"
-                                    Style="{StaticResource ActionButtonStyle}"
-                                    Command="{StaticResource searchCommand}" />
+                                <TextBlock  Grid.Row="4"  Grid.Column="0"
+                                     Text="入庫日期起"
+                                     Style="{StaticResource FieldLabelStyle}"
+                                     HorizontalAlignment="Right" />
 
-                            <Button x:Name="btn挪位"
-                                    Content="新增挪位單"
-                                    Width="100"
-                                    Style="{StaticResource PrimaryButtonStyle}"
-                                    Command="{StaticResource changeLocCommand}" />
-                        </WrapPanel>
-                    </Grid>
+                                <DatePicker x:Name="dp入庫日期起" Grid.Row="4" 
+                                      Grid.Column="1"
+                                      Text="{Binding 入庫日期起, Mode=TwoWay, TargetNullValue='', UpdateSourceTrigger=PropertyChanged}"
+                                      
+                                      HorizontalContentAlignment="Right" />
+
+                                <TextBlock Grid.Row="4"  Grid.Column="2"
+                                    Text="入庫日期迄"
+                                    Style="{StaticResource FieldLabelStyle}"
+                                    HorizontalAlignment="Right" />
+
+                                <DatePicker x:Name="dp入庫日期迄" Grid.Row="4" 
+                                      Grid.Column="3"
+                                      Text="{Binding 入庫日期迄, Mode=TwoWay, TargetNullValue='', UpdateSourceTrigger=PropertyChanged}"
+                                       
+                                      HorizontalContentAlignment="Right" />
+                                
+                            </Grid>
+                        </Expander>
+                    </StackPanel>
+
+                    
                 </Grid>
             </Border>
 
@@ -288,7 +268,7 @@
                               Grid.Row="1"
                               Margin="0"
                               CanUserAddRows="False"
-                              CellStyle="{StaticResource ForceLeftCellStyle}"
+                               
                               VerticalAlignment="Stretch"
                               HorizontalAlignment="Stretch"
                               EnableRowVirtualization="True"

@@ -5,7 +5,22 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:VisualStudioDocking.UserControls.客戶端作業"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="800"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+TextElement.FontWeight="Regular"
+TextElement.FontSize="13"
+TextOptions.TextFormattingMode="Ideal"
+TextOptions.TextRenderingMode="Auto"
+Background="{DynamicResource MaterialDesignPaper}"
+FontFamily="{DynamicResource MaterialDesignFont}">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/WarehouseSharedStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>    
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -104,9 +119,9 @@
                       Background="Transparent"
                       ResizeDirection="Rows"
                       ResizeBehavior="PreviousAndNext"/>
-
-        <!-- 合約列表 -->
-        <DataGrid x:Name="grid合約列表"
+        <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Margin="0">
+            <!-- 合約列表 -->
+            <DataGrid x:Name="grid合約列表"
                   Grid.Row="2"
                   AutoGenerateColumns="False"
                   IsReadOnly="True"
@@ -115,15 +130,15 @@
                   SelectionChanged="grid合約列表_SelectionChanged"
                   CanUserAddRows="False"
                   Margin="0,0,0,4">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="客戶編號" Binding="{Binding 客戶編號}" Width="*"/>
-                <DataGridTextColumn Header="客戶簡稱" Binding="{Binding 客戶簡稱}" Width="*"/>
-                <DataGridTextColumn Header="舊合約編號" Binding="{Binding 舊合約編號}" Width="*"/>
-                <DataGridTextColumn Header="舊合約明細名稱" Binding="{Binding 舊合約明細名稱}" Width="*"/>
-                <DataGridTextColumn Header="舊合約結束日" Binding="{Binding 舊合約結束日, StringFormat=yyyy-MM-dd}" Width="*"/>
-            </DataGrid.Columns>
-        </DataGrid>
-
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="客戶編號" Binding="{Binding 客戶編號}" Width="*"/>
+                    <DataGridTextColumn Header="客戶簡稱" Binding="{Binding 客戶簡稱}" Width="*"/>
+                    <DataGridTextColumn Header="舊合約編號" Binding="{Binding 舊合約編號}" Width="*"/>
+                    <DataGridTextColumn Header="舊合約明細名稱" Binding="{Binding 舊合約明細名稱}" Width="*"/>
+                    <DataGridTextColumn Header="舊合約結束日" Binding="{Binding 舊合約結束日, StringFormat=yyyy-MM-dd}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
         <GridSplitter Grid.Row="3"
                       Height="8"
                       HorizontalAlignment="Stretch"
@@ -132,8 +147,9 @@
                       ResizeDirection="Rows"
                       ResizeBehavior="PreviousAndNext"/>
 
-        <!-- 物料列表 -->
-        <DataGrid x:Name="grid物料列表"
+        <Border Grid.Row="4" Style="{StaticResource CardBorderStyle}" Margin="0">
+            <!-- 物料列表 -->
+            <DataGrid x:Name="grid物料列表"
                   Grid.Row="4"
                   AutoGenerateColumns="False"
                   IsReadOnly="True"
@@ -141,14 +157,15 @@
                   SelectionUnit="FullRow"
                   CanUserAddRows="False"
                   Margin="0,4,0,0">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="狀態" Binding="{Binding 狀態}" Width="*"/>
-                <DataGridTextColumn Header="物料編號" Binding="{Binding 物料編號}" Width="*"/>
-                <DataGridTextColumn Header="物料品名" Binding="{Binding 物料品名}" Width="*"/>
-                <DataGridTextColumn Header="新合約編號" Binding="{Binding 新合約編號}" Width="*"/>
-                <DataGridTextColumn Header="新合約明細名稱" Binding="{Binding 新合約明細名稱}" Width="*"/>
-                <DataGridTextColumn Header="新合約起始日" Binding="{Binding 新合約起始日, StringFormat=yyyy-MM-dd}" Width="*"/>
-            </DataGrid.Columns>
-        </DataGrid>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="狀態" Binding="{Binding 狀態}" Width="*"/>
+                    <DataGridTextColumn Header="物料編號" Binding="{Binding 物料編號}" Width="*"/>
+                    <DataGridTextColumn Header="物料品名" Binding="{Binding 物料品名}" Width="*"/>
+                    <DataGridTextColumn Header="新合約編號" Binding="{Binding 新合約編號}" Width="*"/>
+                    <DataGridTextColumn Header="新合約明細名稱" Binding="{Binding 新合約明細名稱}" Width="*"/>
+                    <DataGridTextColumn Header="新合約起始日" Binding="{Binding 新合約起始日, StringFormat=yyyy-MM-dd}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
     </Grid>
 </UserControl>

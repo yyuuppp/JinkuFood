@@ -222,8 +222,8 @@
 
                 <Label Grid.Column="0"
                            Grid.Row="2"
-                           Content="客戶名"
-                       Name="lbl客戶名"
+                           Content="客戶名稱"
+                       Name="lbl客戶名稱"
                            VerticalAlignment="Center" />
                 <!--
                 <ComboBox x:Name="cbo客戶名1"
@@ -677,14 +677,14 @@
                VerticalAlignment="Stretch"
                ResizeBehavior="PreviousAndNext"  >
         </GridSplitter>
-        <DataGrid   Grid.Row="4" 
+        <DataGrid    Name="gridPallet" Grid.Row="4" 
                             AutoGenerateColumns="False"
                               EnableRowVirtualization="True"
                               Margin="5"
                               VerticalAlignment="Top"
                               HorizontalAlignment="Left"
                               Height="Auto"
-                              Name="gridPallet"
+                             
                               CellEditEnding="DataGrid_CellEditEnding"
                               CellStyle="{StaticResource Body_Content_DataGrid_Centering}"
                               SelectedItem="{Binding  Path=SelectedPallet, Mode=TwoWay}"

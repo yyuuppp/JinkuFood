@@ -5,8 +5,22 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:VisualStudioDocking.UserControls.棧板作業"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-
+             d:DesignHeight="450" d:DesignWidth="800"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+            TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+            TextElement.FontWeight="Regular"
+            TextElement.FontSize="13"
+            TextOptions.TextFormattingMode="Ideal"
+            TextOptions.TextRenderingMode="Auto"
+            Background="{DynamicResource MaterialDesignPaper}"
+            FontFamily="{DynamicResource MaterialDesignFont}">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/WarehouseSharedStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="30"/>
@@ -60,8 +74,8 @@
                         Click="btn重新整理_Click"/>
             </WrapPanel>
         </Border>
-
-        <DataGrid x:Name="grid棧板外租"
+        <Border Grid.Row="3" Style="{StaticResource CardBorderStyle}">
+            <DataGrid x:Name="grid棧板外租"
                   Grid.Row="3"
                   AutoGenerateColumns="True"
                   IsReadOnly="True"
@@ -70,6 +84,7 @@
                   CanUserAddRows="False"
                   CanUserDeleteRows="False"
                   AutoGeneratingColumn="grid棧板外租_AutoGeneratingColumn"/>
+        </Border>
     </Grid>
 
 </UserControl>

@@ -5,7 +5,24 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:VisualStudioDocking.UserControls.倉租統計"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="800"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+            TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+            TextElement.FontWeight="Regular"
+            TextElement.FontSize="13"
+            TextOptions.TextFormattingMode="Ideal"
+            TextOptions.TextRenderingMode="Auto"
+            Background="{DynamicResource MaterialDesignPaper}"
+            FontFamily="{DynamicResource MaterialDesignFont}">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/WarehouseSharedStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    
     <Grid Margin="12">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -99,9 +116,9 @@
                         Click="btn匯出_Click"/>
             </Grid>
         </Border>
-
-        <!-- 表格 -->
-        <DataGrid x:Name="grid歷史庫存"
+        <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Margin="0">
+            <!-- 表格 -->
+            <DataGrid x:Name="grid歷史庫存"
                   Grid.Row="2"
                   AutoGenerateColumns="True"
                   IsReadOnly="True"
@@ -112,5 +129,6 @@
                   HeadersVisibility="Column"
                   GridLinesVisibility="All"
                   AutoGeneratingColumn="grid歷史庫存_AutoGeneratingColumn"/>
+        </Border>
     </Grid>
 </UserControl>

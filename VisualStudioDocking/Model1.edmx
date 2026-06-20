@@ -480,6 +480,23 @@ warning 6002: The table/view 'JinkuFood.dbo.HisMiscellaneousListOrders' does not
           <Property Name="記帳日期" Type="datetime" />
         </EntityType>
         <!--Errors Found During Generation:
+warning 6002: The table/view 'JinkuFood.dbo.HisPalletRentalOutLog' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="HisPalletRentalOutLog">
+          <Key>
+            <PropertyRef Name="狀態" />
+            <PropertyRef Name="客戶編號" />
+            <PropertyRef Name="記錄時間" />
+          </Key>
+          <Property Name="單號" Type="nvarchar" MaxLength="50" />
+          <Property Name="狀態" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="客戶編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="租賃板數" Type="int" />
+          <Property Name="退還板數" Type="int" />
+          <Property Name="記錄時間" Type="datetime" Nullable="false" />
+          <Property Name="板租單價" Type="float" />
+          <Property Name="備註" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <!--Errors Found During Generation:
 warning 6002: The table/view 'JinkuFood.dbo.HisPalletRentalOutStatistics' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="HisPalletRentalOutStatistics">
           <Key>
@@ -726,6 +743,39 @@ warning 6002: The table/view 'JinkuFood.dbo.HisStorageStatistics' does not have 
           <Property Name="入庫板數半" Type="int" />
           <Property Name="出庫板數" Type="int" />
           <Property Name="出庫板數半" Type="int" />
+          <Property Name="倉租單價" Type="float" />
+          <Property Name="入庫單價" Type="float" />
+          <Property Name="出庫單價" Type="float" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'JinkuFood.dbo.HisStorageTransactionLog' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="HisStorageTransactionLog">
+          <Key>
+            <PropertyRef Name="Id" />
+            <PropertyRef Name="客戶編號" />
+            <PropertyRef Name="入庫編號" />
+            <PropertyRef Name="物料編號" />
+            <PropertyRef Name="合約編號" />
+            <PropertyRef Name="合約明細名稱" />
+            <PropertyRef Name="紀錄時間" />
+            <PropertyRef Name="虛擬出庫滿板貨品數量" />
+            <PropertyRef Name="虛擬入庫滿板貨品數量" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="客戶編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="入庫編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="出庫編號" Type="nvarchar" MaxLength="50" />
+          <Property Name="物料編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="合約編號" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="合約明細名稱" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="紀錄時間" Type="datetime" Nullable="false" />
+          <Property Name="虛擬出庫滿板貨品數量" Type="int" Nullable="false" />
+          <Property Name="虛擬入庫滿板貨品數量" Type="int" Nullable="false" />
+          <Property Name="入庫滿板一板貨品數量" Type="int" />
+          <Property Name="出庫滿板一板貨品數量" Type="int" />
+          <Property Name="入庫不滿板貨品數量" Type="int" />
+          <Property Name="出庫不滿板貨品數量" Type="int" />
+          <Property Name="棧板租還" Type="int" />
           <Property Name="倉租單價" Type="float" />
           <Property Name="入庫單價" Type="float" />
           <Property Name="出庫單價" Type="float" />
@@ -1155,6 +1205,33 @@ warning 6002: The table/view 'JinkuFood.dbo.PalletRentalOutLog' does not have a 
           <Property Name="合約起始日" Type="datetime" />
           <Property Name="合約結束日" Type="datetime" />
           <Property Name="狀態" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PrintTemplate">
+          <Key>
+            <PropertyRef Name="TemplateId" />
+          </Key>
+          <Property Name="TemplateId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TemplateName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="SourceTableName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Remark" Type="nvarchar" MaxLength="500" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="CreatedAt" Type="datetime" Nullable="false" />
+          <Property Name="CreatedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="UpdatedAt" Type="datetime" />
+          <Property Name="UpdatedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="PrintTemplateColumn">
+          <Key>
+            <PropertyRef Name="TemplateColumnId" />
+          </Key>
+          <Property Name="TemplateColumnId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TemplateId" Type="int" Nullable="false" />
+          <Property Name="ColumnName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="DisplayName" Type="nvarchar" MaxLength="100" />
+          <Property Name="SortOrder" Type="int" Nullable="false" />
+          <Property Name="ColumnWidth" Type="int" />
+          <Property Name="IsVisible" Type="bit" Nullable="false" />
+          <Property Name="CreatedAt" Type="datetime" Nullable="false" />
         </EntityType>
         <EntityType Name="SerialNo">
           <Key>
@@ -2083,6 +2160,20 @@ warning 6002: The table/view 'JinkuFood.dbo.ViewForStockOutListMaterialHistory' 
           <Property Name="備註" Type="nvarchar" MaxLength="50" />
           <Property Name="客戶編號" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
+        <Association Name="FK_PrintTemplateColumn_PrintTemplate">
+          <End Role="PrintTemplate" Type="Self.PrintTemplate" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="PrintTemplateColumn" Type="Self.PrintTemplateColumn" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PrintTemplate">
+              <PropertyRef Name="TemplateId" />
+            </Principal>
+            <Dependent Role="PrintTemplateColumn">
+              <PropertyRef Name="TemplateId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Function Name="DailyProcedure產生到今日的30天歷史庫存統計表" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <Function Name="Daily檢查合約效期" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <Function Name="Daily檢查庫存物料合約效期" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
@@ -2133,6 +2224,8 @@ warning 6002: The table/view 'JinkuFood.dbo.ViewForStockOutListMaterialHistory' 
           <EntitySet Name="PalletQuantity" EntityType="Self.PalletQuantity" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PalletRentalOutStatistics" EntityType="Self.PalletRentalOutStatistics" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PalletRentContract" EntityType="Self.PalletRentContract" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PrintTemplate" EntityType="Self.PrintTemplate" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PrintTemplateColumn" EntityType="Self.PrintTemplateColumn" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SerialNo" EntityType="Self.SerialNo" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="StockInList" EntityType="Self.StockInList" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="StockInListHistory" EntityType="Self.StockInListHistory" Schema="dbo" store:Type="Tables" />
@@ -2359,6 +2452,18 @@ warning 6002: The table/view 'JinkuFood.dbo.ViewForStockOutListMaterialHistory' 
     [HisMiscellaneousListOrders].[記帳日期] AS [記帳日期]
     FROM [dbo].[HisMiscellaneousListOrders] AS [HisMiscellaneousListOrders]</DefiningQuery>
           </EntitySet>
+          <EntitySet Name="HisPalletRentalOutLog" EntityType="Self.HisPalletRentalOutLog" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [HisPalletRentalOutLog].[單號] AS [單號], 
+    [HisPalletRentalOutLog].[狀態] AS [狀態], 
+    [HisPalletRentalOutLog].[客戶編號] AS [客戶編號], 
+    [HisPalletRentalOutLog].[租賃板數] AS [租賃板數], 
+    [HisPalletRentalOutLog].[退還板數] AS [退還板數], 
+    [HisPalletRentalOutLog].[記錄時間] AS [記錄時間], 
+    [HisPalletRentalOutLog].[板租單價] AS [板租單價], 
+    [HisPalletRentalOutLog].[備註] AS [備註]
+    FROM [dbo].[HisPalletRentalOutLog] AS [HisPalletRentalOutLog]</DefiningQuery>
+          </EntitySet>
           <EntitySet Name="HisPalletRentalOutStatistics" EntityType="Self.HisPalletRentalOutStatistics" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [HisPalletRentalOutStatistics].[記帳日] AS [記帳日], 
@@ -2545,6 +2650,28 @@ warning 6002: The table/view 'JinkuFood.dbo.ViewForStockOutListMaterialHistory' 
     [HisStorageStatistics].[入庫單價] AS [入庫單價], 
     [HisStorageStatistics].[出庫單價] AS [出庫單價]
     FROM [dbo].[HisStorageStatistics] AS [HisStorageStatistics]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="HisStorageTransactionLog" EntityType="Self.HisStorageTransactionLog" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [HisStorageTransactionLog].[Id] AS [Id], 
+    [HisStorageTransactionLog].[客戶編號] AS [客戶編號], 
+    [HisStorageTransactionLog].[入庫編號] AS [入庫編號], 
+    [HisStorageTransactionLog].[出庫編號] AS [出庫編號], 
+    [HisStorageTransactionLog].[物料編號] AS [物料編號], 
+    [HisStorageTransactionLog].[合約編號] AS [合約編號], 
+    [HisStorageTransactionLog].[合約明細名稱] AS [合約明細名稱], 
+    [HisStorageTransactionLog].[紀錄時間] AS [紀錄時間], 
+    [HisStorageTransactionLog].[虛擬出庫滿板貨品數量] AS [虛擬出庫滿板貨品數量], 
+    [HisStorageTransactionLog].[虛擬入庫滿板貨品數量] AS [虛擬入庫滿板貨品數量], 
+    [HisStorageTransactionLog].[入庫滿板一板貨品數量] AS [入庫滿板一板貨品數量], 
+    [HisStorageTransactionLog].[出庫滿板一板貨品數量] AS [出庫滿板一板貨品數量], 
+    [HisStorageTransactionLog].[入庫不滿板貨品數量] AS [入庫不滿板貨品數量], 
+    [HisStorageTransactionLog].[出庫不滿板貨品數量] AS [出庫不滿板貨品數量], 
+    [HisStorageTransactionLog].[棧板租還] AS [棧板租還], 
+    [HisStorageTransactionLog].[倉租單價] AS [倉租單價], 
+    [HisStorageTransactionLog].[入庫單價] AS [入庫單價], 
+    [HisStorageTransactionLog].[出庫單價] AS [出庫單價]
+    FROM [dbo].[HisStorageTransactionLog] AS [HisStorageTransactionLog]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="InventoryList" EntityType="Self.InventoryList" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -2936,6 +3063,10 @@ warning 6002: The table/view 'JinkuFood.dbo.ViewForStockOutListMaterialHistory' 
     [ViewForStockOutListMaterialHistory].[客戶編號] AS [客戶編號]
     FROM [dbo].[ViewForStockOutListMaterialHistory] AS [ViewForStockOutListMaterialHistory]</DefiningQuery>
           </EntitySet>
+          <AssociationSet Name="FK_PrintTemplateColumn_PrintTemplate" Association="Self.FK_PrintTemplateColumn_PrintTemplate">
+            <End Role="PrintTemplate" EntitySet="PrintTemplate" />
+            <End Role="PrintTemplateColumn" EntitySet="PrintTemplateColumn" />
+          </AssociationSet>
         </EntityContainer>
       </Schema></edmx:StorageModels>
     <!-- CSDL content -->
@@ -3012,7 +3143,6 @@ warning 6002: The table/view 'JinkuFood.dbo.ViewForStockOutListMaterialHistory' 
           <EntitySet Name="StockOutRequestListPalletHistories" EntityType="FisherModel.StockOutRequestListPalletHistory" />
           <EntitySet Name="StorageStatistics" EntityType="FisherModel.StorageStatistic" />
           <EntitySet Name="StorageTransactionLogs" EntityType="FisherModel.StorageTransactionLog" />
-          <EntitySet Name="Units" EntityType="FisherModel.Unit" />
           <EntitySet Name="Vendors" EntityType="FisherModel.Vendor" />
           <EntitySet Name="Versions" EntityType="FisherModel.Version" />
           <EntitySet Name="BillingListDetails_Mis" EntityType="FisherModel.BillingListDetails_Mis" />
@@ -3054,6 +3184,15 @@ warning 6002: The table/view 'JinkuFood.dbo.ViewForStockOutListMaterialHistory' 
           <EntitySet Name="ViewForStockInListMaterialHistories" EntityType="FisherModel.ViewForStockInListMaterialHistory" />
           <EntitySet Name="ViewForStockOutListMaterials" EntityType="FisherModel.ViewForStockOutListMaterial" />
           <EntitySet Name="ViewForStockOutListMaterialHistories" EntityType="FisherModel.ViewForStockOutListMaterialHistory" />
+          <EntitySet Name="HisPalletRentalOutLogs" EntityType="FisherModel.HisPalletRentalOutLog" />
+          <EntitySet Name="HisStorageTransactionLogs" EntityType="FisherModel.HisStorageTransactionLog" />
+          <EntitySet Name="Units" EntityType="FisherModel.Unit" />
+          <EntitySet Name="PrintTemplates" EntityType="FisherModel.PrintTemplate" />
+          <EntitySet Name="PrintTemplateColumns" EntityType="FisherModel.PrintTemplateColumn" />
+          <AssociationSet Name="FK_PrintTemplateColumn_PrintTemplate" Association="FisherModel.FK_PrintTemplateColumn_PrintTemplate">
+            <End Role="PrintTemplate" EntitySet="PrintTemplates" />
+            <End Role="PrintTemplateColumn" EntitySet="PrintTemplateColumns" />
+          </AssociationSet>
         </EntityContainer>
         <ComplexType Name="Daily檢查合約效期_Result">
           <Property Type="Int32" Name="c_rn" Nullable="true" />
@@ -4047,15 +4186,6 @@ warning 6002: The table/view 'JinkuFood.dbo.ViewForStockOutListMaterialHistory' 
           <Property Name="倉租單價" Type="Double" />
           <Property Name="入庫單價" Type="Double" />
           <Property Name="出庫單價" Type="Double" />
-        </EntityType>
-        <EntityType Name="Unit">
-          <Key>
-            <PropertyRef Name="單位" />
-            <PropertyRef Name="單位總重" />
-          </Key>
-          <Property Name="單位" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="單位總重" Type="Double" Nullable="false" />
-          <Property Name="最小庫存單位" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="Vendor">
           <Key>
@@ -5080,6 +5210,104 @@ warning 6002: The table/view 'JinkuFood.dbo.ViewForStockOutListMaterialHistory' 
           <Property Name="備註" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="客戶編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
+        <EntityType Name="HisPalletRentalOutLog">
+          <Key>
+            <PropertyRef Name="狀態" />
+            <PropertyRef Name="客戶編號" />
+            <PropertyRef Name="記錄時間" />
+          </Key>
+          <Property Name="單號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="狀態" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="客戶編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="租賃板數" Type="Int32" />
+          <Property Name="退還板數" Type="Int32" />
+          <Property Name="記錄時間" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="板租單價" Type="Double" />
+          <Property Name="備註" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="HisStorageTransactionLog">
+          <Key>
+            <PropertyRef Name="Id" />
+            <PropertyRef Name="客戶編號" />
+            <PropertyRef Name="入庫編號" />
+            <PropertyRef Name="物料編號" />
+            <PropertyRef Name="合約編號" />
+            <PropertyRef Name="合約明細名稱" />
+            <PropertyRef Name="紀錄時間" />
+            <PropertyRef Name="虛擬出庫滿板貨品數量" />
+            <PropertyRef Name="虛擬入庫滿板貨品數量" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="客戶編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="入庫編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="出庫編號" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="物料編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約編號" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="合約明細名稱" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="紀錄時間" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="虛擬出庫滿板貨品數量" Type="Int32" Nullable="false" />
+          <Property Name="虛擬入庫滿板貨品數量" Type="Int32" Nullable="false" />
+          <Property Name="入庫滿板一板貨品數量" Type="Int32" />
+          <Property Name="出庫滿板一板貨品數量" Type="Int32" />
+          <Property Name="入庫不滿板貨品數量" Type="Int32" />
+          <Property Name="出庫不滿板貨品數量" Type="Int32" />
+          <Property Name="棧板租還" Type="Int32" />
+          <Property Name="倉租單價" Type="Double" />
+          <Property Name="入庫單價" Type="Double" />
+          <Property Name="出庫單價" Type="Double" />
+        </EntityType>
+        <EntityType Name="Unit">
+          <Key>
+            <PropertyRef Name="單位" />
+            <PropertyRef Name="單位總重" />
+          </Key>
+          <Property Name="單位" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="單位總重" Type="Double" Nullable="false" />
+          <Property Name="最小庫存單位" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="PrintTemplate">
+          <Key>
+            <PropertyRef Name="TemplateId" />
+          </Key>
+          <Property Name="TemplateId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TemplateName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SourceTableName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Remark" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CreatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UpdatedAt" Type="DateTime" Precision="3" />
+          <Property Name="UpdatedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="PrintTemplateColumns" Relationship="FisherModel.FK_PrintTemplateColumn_PrintTemplate" FromRole="PrintTemplate" ToRole="PrintTemplateColumn" />
+        </EntityType>
+        <EntityType Name="PrintTemplateColumn">
+          <Key>
+            <PropertyRef Name="TemplateColumnId" />
+          </Key>
+          <Property Name="TemplateColumnId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TemplateId" Type="Int32" Nullable="false" />
+          <Property Name="ColumnName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="DisplayName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SortOrder" Type="Int32" Nullable="false" />
+          <Property Name="ColumnWidth" Type="Int32" />
+          <Property Name="IsVisible" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="PrintTemplate" Relationship="FisherModel.FK_PrintTemplateColumn_PrintTemplate" FromRole="PrintTemplateColumn" ToRole="PrintTemplate" />
+        </EntityType>
+        <Association Name="FK_PrintTemplateColumn_PrintTemplate">
+          <End Type="FisherModel.PrintTemplate" Role="PrintTemplate" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="FisherModel.PrintTemplateColumn" Role="PrintTemplateColumn" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PrintTemplate">
+              <PropertyRef Name="TemplateId" />
+            </Principal>
+            <Dependent Role="PrintTemplateColumn">
+              <PropertyRef Name="TemplateId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -6110,15 +6338,6 @@ warning 6002: The table/view 'JinkuFood.dbo.ViewForStockOutListMaterialHistory' 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="Units">
-            <EntityTypeMapping TypeName="FisherModel.Unit">
-              <MappingFragment StoreEntitySet="Unit">
-                <ScalarProperty Name="最小庫存單位" ColumnName="最小庫存單位" />
-                <ScalarProperty Name="單位總重" ColumnName="單位總重" />
-                <ScalarProperty Name="單位" ColumnName="單位" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="Vendors">
             <EntityTypeMapping TypeName="FisherModel.Vendor">
               <MappingFragment StoreEntitySet="Vendor">
@@ -6995,6 +7214,82 @@ warning 6002: The table/view 'JinkuFood.dbo.ViewForStockOutListMaterialHistory' 
                 <ScalarProperty Name="物料編號" ColumnName="物料編號" />
                 <ScalarProperty Name="序號" ColumnName="序號" />
                 <ScalarProperty Name="單號" ColumnName="單號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HisPalletRentalOutLogs">
+            <EntityTypeMapping TypeName="FisherModel.HisPalletRentalOutLog">
+              <MappingFragment StoreEntitySet="HisPalletRentalOutLog">
+                <ScalarProperty Name="備註" ColumnName="備註" />
+                <ScalarProperty Name="板租單價" ColumnName="板租單價" />
+                <ScalarProperty Name="記錄時間" ColumnName="記錄時間" />
+                <ScalarProperty Name="退還板數" ColumnName="退還板數" />
+                <ScalarProperty Name="租賃板數" ColumnName="租賃板數" />
+                <ScalarProperty Name="客戶編號" ColumnName="客戶編號" />
+                <ScalarProperty Name="狀態" ColumnName="狀態" />
+                <ScalarProperty Name="單號" ColumnName="單號" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HisStorageTransactionLogs">
+            <EntityTypeMapping TypeName="FisherModel.HisStorageTransactionLog">
+              <MappingFragment StoreEntitySet="HisStorageTransactionLog">
+                <ScalarProperty Name="出庫單價" ColumnName="出庫單價" />
+                <ScalarProperty Name="入庫單價" ColumnName="入庫單價" />
+                <ScalarProperty Name="倉租單價" ColumnName="倉租單價" />
+                <ScalarProperty Name="棧板租還" ColumnName="棧板租還" />
+                <ScalarProperty Name="出庫不滿板貨品數量" ColumnName="出庫不滿板貨品數量" />
+                <ScalarProperty Name="入庫不滿板貨品數量" ColumnName="入庫不滿板貨品數量" />
+                <ScalarProperty Name="出庫滿板一板貨品數量" ColumnName="出庫滿板一板貨品數量" />
+                <ScalarProperty Name="入庫滿板一板貨品數量" ColumnName="入庫滿板一板貨品數量" />
+                <ScalarProperty Name="虛擬入庫滿板貨品數量" ColumnName="虛擬入庫滿板貨品數量" />
+                <ScalarProperty Name="虛擬出庫滿板貨品數量" ColumnName="虛擬出庫滿板貨品數量" />
+                <ScalarProperty Name="紀錄時間" ColumnName="紀錄時間" />
+                <ScalarProperty Name="合約明細名稱" ColumnName="合約明細名稱" />
+                <ScalarProperty Name="合約編號" ColumnName="合約編號" />
+                <ScalarProperty Name="物料編號" ColumnName="物料編號" />
+                <ScalarProperty Name="出庫編號" ColumnName="出庫編號" />
+                <ScalarProperty Name="入庫編號" ColumnName="入庫編號" />
+                <ScalarProperty Name="客戶編號" ColumnName="客戶編號" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Units">
+            <EntityTypeMapping TypeName="FisherModel.Unit">
+              <MappingFragment StoreEntitySet="Unit">
+                <ScalarProperty Name="最小庫存單位" ColumnName="最小庫存單位" />
+                <ScalarProperty Name="單位總重" ColumnName="單位總重" />
+                <ScalarProperty Name="單位" ColumnName="單位" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PrintTemplates">
+            <EntityTypeMapping TypeName="FisherModel.PrintTemplate">
+              <MappingFragment StoreEntitySet="PrintTemplate">
+                <ScalarProperty Name="UpdatedBy" ColumnName="UpdatedBy" />
+                <ScalarProperty Name="UpdatedAt" ColumnName="UpdatedAt" />
+                <ScalarProperty Name="CreatedBy" ColumnName="CreatedBy" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="Remark" ColumnName="Remark" />
+                <ScalarProperty Name="SourceTableName" ColumnName="SourceTableName" />
+                <ScalarProperty Name="TemplateName" ColumnName="TemplateName" />
+                <ScalarProperty Name="TemplateId" ColumnName="TemplateId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PrintTemplateColumns">
+            <EntityTypeMapping TypeName="FisherModel.PrintTemplateColumn">
+              <MappingFragment StoreEntitySet="PrintTemplateColumn">
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="IsVisible" ColumnName="IsVisible" />
+                <ScalarProperty Name="ColumnWidth" ColumnName="ColumnWidth" />
+                <ScalarProperty Name="SortOrder" ColumnName="SortOrder" />
+                <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+                <ScalarProperty Name="ColumnName" ColumnName="ColumnName" />
+                <ScalarProperty Name="TemplateId" ColumnName="TemplateId" />
+                <ScalarProperty Name="TemplateColumnId" ColumnName="TemplateColumnId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

@@ -11,8 +11,14 @@
         Title="入庫單選擇多儲位"
        
         Loaded="W入庫單選擇多儲位_Load"
-        FontFamily="Segoe UI"
-        FontSize="14">
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        TextElement.FontWeight="Regular"
+        TextElement.FontSize="13"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="Auto"
+        Background="{DynamicResource MaterialDesignPaper}"
+        FontFamily="{DynamicResource MaterialDesignFont}">
 
         <Grid Margin="10">
             <Grid.RowDefinitions>
@@ -49,8 +55,11 @@
                             <DataTemplate>
                                 <Button Content="選擇"
                                     Tag="{Binding}"
+                                    Background="#FF673AB7"   
+                                    Foreground="White"    
+                                    Height="36"    
                                     Click="btn選擇儲位_Click"
-                                    Padding="6,2"/>
+                                     />
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>

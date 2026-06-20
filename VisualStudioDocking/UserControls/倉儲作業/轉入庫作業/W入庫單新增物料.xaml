@@ -7,7 +7,15 @@
         mc:Ignorable="d"
         WindowStartupLocation="CenterScreen"
         Title="入庫單新增物料" Height="330"
-        Width="560">
+        Width="560"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        TextElement.FontWeight="Regular"
+        TextElement.FontSize="13"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="Auto"
+        Background="{DynamicResource MaterialDesignPaper}"
+        FontFamily="{DynamicResource MaterialDesignFont}">
     <Grid Margin="25">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -26,11 +34,21 @@
         <TextBlock Grid.Row="0" Grid.Column="0" Text="物料編號" VerticalAlignment="Center"/>
         <ComboBox x:Name="cbo物料編號"
                   Grid.Row="0" Grid.Column="1"
-                  Height="30"
-                  DisplayMemberPath="物料編號"
+                  Height="30"                  
                   SelectedValuePath="物料編號"
                   IsEditable="True"
-                  IsTextSearchEnabled="True"/>
+                  IsTextSearchEnabled="True"
+                  TextSearch.TextPath="物料編號">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock>
+                <Run Text="{Binding 物料編號}" />
+                <Run Text=" - " />
+                <Run Text="{Binding 物料品名}" />
+                    </TextBlock>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
 
         <TextBlock Grid.Row="1" Grid.Column="0" Text="總數量" VerticalAlignment="Center" Margin="0,15,0,0"/>
         <TextBox x:Name="txt總數量"

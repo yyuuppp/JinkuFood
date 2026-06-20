@@ -918,10 +918,31 @@ namespace VisualStudioDocking.UserControls.轉入庫作業
             workbook.SaveToFile(saveFile, ExcelVersion.Version2016);
             Process.Start(saveFile);
         }
+        private void DataGrid_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+        {
+            e.Handled = true;
 
+            var eventArg = new MouseWheelEventArgs(
+                e.MouseDevice,
+                e.Timestamp,
+                e.Delta);
+
+            eventArg.RoutedEvent = UIElement.MouseWheelEvent;
+            eventArg.Source = sender;
+
+            if (Parent is UIElement parent)
+            {
+                parent.RaiseEvent(eventArg);
+            }
+        }
         private void DataGrid_AutoGeneratingColumn(object sender, DataGridAutoGeneratingColumnEventArgs e)
         {
             string header = e.PropertyName ?? string.Empty;
+
+            if (header == "PDA掃描上傳" || header == "派送日期" || header == "派送人員")
+            {
+                e.Cancel = true;
+            }
             if (header == "收貨日期" || header == "入庫日期" || header == "出庫日期" || header == "有效期限" || header == "製造日期" || header == "有限期限")
             {
                 if (e.Column is DataGridTextColumn textColumn && textColumn.Binding is Binding binding)
@@ -930,12 +951,12 @@ namespace VisualStudioDocking.UserControls.轉入庫作業
             // 只處理 dg入庫單內容
             if (sender is DataGrid dg && dg.Name == "dg入庫單內容")
             {
-                e.Column.CellStyle = (Style)FindResource("ForceCenterCellStyle");
+                //e.Column.CellStyle = (Style)FindResource("ForceCenterCellStyle");
 
-                if (e.Column is DataGridBoundColumn boundColumn)
-                {
-                    boundColumn.ElementStyle = (Style)FindResource("DataGridTextCenterStyle");
-                }
+                //if (e.Column is DataGridBoundColumn boundColumn)
+                //{
+                //    boundColumn.ElementStyle = (Style)FindResource("DataGridTextCenterStyle");
+                //}
             }
         }
 

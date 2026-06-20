@@ -52,7 +52,6 @@
         <EntityTypeShape EntityType="FisherModel.StockOutRequestListPalletHistory" Width="1.5" PointX="16.75" PointY="20.75" />
         <EntityTypeShape EntityType="FisherModel.StorageStatistic" Width="1.5" PointX="20.75" PointY="18.75" />
         <EntityTypeShape EntityType="FisherModel.StorageTransactionLog" Width="1.5" PointX="2.75" PointY="21.75" />
-        <EntityTypeShape EntityType="FisherModel.Unit" Width="1.5" PointX="22.75" PointY="0.75" />
         <EntityTypeShape EntityType="FisherModel.Vendor" Width="1.5" PointX="22.75" PointY="3.75" />
         <EntityTypeShape EntityType="FisherModel.Version" Width="1.5" PointX="4.75" PointY="22.75" />
         <EntityTypeShape EntityType="FisherModel.BillingListDetails_Mis" Width="1.5" PointX="22.75" PointY="7.75" />
@@ -94,6 +93,12 @@
         <EntityTypeShape EntityType="FisherModel.ViewForStockInListMaterialHistory" Width="1.5" PointX="30.75" PointY="11.75" />
         <EntityTypeShape EntityType="FisherModel.ViewForStockOutListMaterial" Width="1.5" PointX="12.75" PointY="30.75" />
         <EntityTypeShape EntityType="FisherModel.ViewForStockOutListMaterialHistory" Width="1.5" PointX="14.75" PointY="30.75" />
+        <EntityTypeShape EntityType="FisherModel.HisPalletRentalOutLog" Width="1.5" PointX="17.375" PointY="30.75" />
+        <EntityTypeShape EntityType="FisherModel.HisStorageTransactionLog" Width="1.5" PointX="31.375" PointY="16.75" />
+        <EntityTypeShape EntityType="FisherModel.Unit" Width="1.5" PointX="31.375" PointY="22.75" />
+        <EntityTypeShape EntityType="FisherModel.PrintTemplate" Width="1.5" PointX="29.375" PointY="31" />
+        <EntityTypeShape EntityType="FisherModel.PrintTemplateColumn" Width="1.5" PointX="31.625" PointY="31" />
+        <AssociationConnector Association="FisherModel.FK_PrintTemplateColumn_PrintTemplate" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

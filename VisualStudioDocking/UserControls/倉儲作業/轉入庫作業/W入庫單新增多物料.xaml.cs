@@ -90,7 +90,7 @@ namespace VisualStudioDocking.UserControls.轉入庫作業
                     bool existed = db.MaterialInfoes.Any(s => s.物料編號.Equals(f.物料編號) && s.客戶編號.Equals(客戶編號));
                     if (!existed)
                     {
-                        MessageBox.Show("物料編號已不存在![" + f.物料編號 + "]", "錯誤", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        MessageBox.Show("物料編號已不存在於物料建構![" + f.物料編號 + "]", "錯誤", MessageBoxButton.OK, MessageBoxImage.Warning);
                         return;
                     }
 

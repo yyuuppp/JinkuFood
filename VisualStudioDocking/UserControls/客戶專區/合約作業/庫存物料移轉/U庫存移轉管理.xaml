@@ -4,8 +4,22 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:VisualStudioDocking.UserControls.客戶端作業"
-             mc:Ignorable="d" 
-              >
+             mc:Ignorable="d"  xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+            TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+            TextElement.FontWeight="Regular"
+            TextElement.FontSize="13"
+            TextOptions.TextFormattingMode="Ideal"
+            TextOptions.TextRenderingMode="Auto"
+            Background="{DynamicResource MaterialDesignPaper}"
+            FontFamily="{DynamicResource MaterialDesignFont}" >
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Styles/WarehouseSharedStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -83,15 +97,15 @@
                 <RowDefinition Height="8"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
+            <Border Grid.Row="0" Style="{StaticResource CardBorderStyle}" Margin="0">
+                <!-- 上方主單 -->
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="170"/>
+                    </Grid.ColumnDefinitions>
 
-            <!-- 上方主單 -->
-            <Grid Grid.Row="0">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="170"/>
-                </Grid.ColumnDefinitions>
-
-                <DataGrid x:Name="grid庫存物料移轉"
+                    <DataGrid x:Name="grid庫存物料移轉"
                           Grid.Column="0"
                           AutoGenerateColumns="True"
                           IsReadOnly="True"
@@ -99,49 +113,52 @@
                           SelectionUnit="FullRow"
                           SelectionChanged="grid庫存物料移轉_SelectionChanged"/>
 
-                <StackPanel Grid.Column="1" Margin="10,0,0,0">
-                    <Button x:Name="btn刪除移轉單"
+                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                        <Button x:Name="btn刪除移轉單"
                             Height="32"
                             Margin="0,10,0,0"
                             Content="刪除移轉單"
                             Click="btn刪除_Click"/>
-                    <Button x:Name="btn新增庫存移轉"
+                        <Button x:Name="btn新增庫存移轉"
                             Height="32"
                             Margin="0,10,0,0"
                             Content="新增庫存移轉"
                             Click="btn新增庫存移轉_Click"/>
-                    <Button x:Name="btn執行庫存移轉"
+                        <Button x:Name="btn執行庫存移轉"
                             Height="32"
                             Margin="0,10,0,0"
                             Content="執行庫存移轉"
                             Click="btn執行庫存移轉_Click"/>
-                </StackPanel>
-            </Grid>
-
+                    </StackPanel>
+                </Grid>
+            </Border>
             <GridSplitter Grid.Row="1" Height="8" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#E5E5E5"/>
 
-            <!-- 下方明細 -->
-            <Grid Grid.Row="2">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="170"/>
-                </Grid.ColumnDefinitions>
 
-                <DataGrid x:Name="grid庫存物料移轉明細"
+            <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Margin="0">
+                <!-- 下方明細 -->
+                <Grid Grid.Row="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="170"/>
+                    </Grid.ColumnDefinitions>
+
+                    <DataGrid x:Name="grid庫存物料移轉明細"
                           Grid.Column="0"
                           AutoGenerateColumns="True"
                           IsReadOnly="True"
                           SelectionMode="Single"
                           SelectionUnit="FullRow"/>
 
-                <StackPanel Grid.Column="1" Margin="10,0,0,0">
-                    <Button x:Name="btn刪除物料移轉"
+                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                        <Button x:Name="btn刪除物料移轉"
                             Height="32"
                             Margin="0,10,0,0"
                             Content="刪除物料移轉"
                             Click="btn刪除物料移轉_Click"/>
-                </StackPanel>
-            </Grid>
+                    </StackPanel>
+                </Grid>
+            </Border>
         </Grid>
     </Grid>
 </UserControl>

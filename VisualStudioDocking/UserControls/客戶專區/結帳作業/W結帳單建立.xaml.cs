@@ -660,7 +660,7 @@ namespace VisualStudioDocking.UserControls.客戶端作業
                             DataRow row = dt板租.Rows[i];
 
                             mysql.InsertBillingListDetails_PalletRent(
-                                txt結帳單編號.Text,
+                                結帳單號,
                                 DateTime.Parse(row["記帳日"].ToString()).ToString("yyyy-MM-dd HH:mm:ss"),
                                 row["客戶編號"].ToString(),
                                 row["當日外租板數"].ToString(),
@@ -680,7 +680,7 @@ namespace VisualStudioDocking.UserControls.客戶端作業
                             DataRow row = dt雜項單.Rows[i];
 
                             mysql.InsertBillingListDetails_Mis(
-                                txt結帳單編號.Text,
+                                結帳單號,
                                 row["單號"].ToString(),
                                 DateTime.Parse(row["記帳日期"].ToString()).ToString("yyyy-MM-dd HH:mm:ss"),
                                 row["客戶編號"].ToString(),
