@@ -29,9 +29,11 @@
         <Border Grid.Row="0" BorderBrush="#DDD" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,10">
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition Width="90"/>
                     <ColumnDefinition Width="220"/>
-                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition Width="75"/>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="50"/>
                     <ColumnDefinition Width="220"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
@@ -105,6 +107,10 @@
                              PreviewTextInput="txt數字_PreviewTextInput"/>
                     <TextBlock Text="天前" VerticalAlignment="Center" Margin="8,0,0,0"/>
                 </StackPanel>
+
+                <TextBlock Grid.Row="0" Grid.Column="4" Text="批號" VerticalAlignment="Center" Margin="20,12,0,0"/>
+                <TextBox x:Name="txt批號" Grid.Row="0" Grid.Column="5" Height="30" Margin="20,12,0,0"/>
+
             </Grid>
         </Border>
 

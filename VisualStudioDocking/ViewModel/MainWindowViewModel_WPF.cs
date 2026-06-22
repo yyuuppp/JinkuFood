@@ -300,7 +300,7 @@ namespace VisualStudioDocking
             {
                 { "tvitem建立入庫單", typeof(U入庫單建立) },
                 { "tvitem入庫單管理", typeof(U入庫單管理) },
-                { "tvitem入庫單查詢", typeof(U入庫單歷史) },
+                { "tvitem入庫單歷史資料", typeof(U入庫單歷史) },
 
                 { "tvitem建立出庫單", typeof(U出庫單建立) },
                 { "tvitem出庫單管理", typeof(U入庫單管理) },

@@ -101,100 +101,78 @@
             </Border>
 
             <!-- 入庫單列表 -->
-            <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
 
-                    <DockPanel Grid.Row="0" Margin="0,0,0,12">
-                        <TextBlock Text="{Binding Title}" Style="{StaticResource SectionTitleStyle}" DockPanel.Dock="Left"/>
-                        <TextBlock Text="列表" Style="{StaticResource SectionTitleStyle}" DockPanel.Dock="Left"/>
-                        <TextBlock Text="主表資料" Foreground="{StaticResource SubtleForegroundBrush}" FontSize="12" VerticalAlignment="Center"/>
-                    </DockPanel>
+            <Grid Grid.Row="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="260"/>
+                </Grid.RowDefinitions>
 
-                    <DataGrid x:Name="gridResult"
-                              Grid.Row="1"
-                              AutoGenerateColumns="True"
-                              IsReadOnly="True"
-                              CanUserAddRows="False"
-                              SelectionMode="Single"
-                              SelectionUnit="FullRow"
-                              SelectionChanged="gridResult_SelectionChanged"
-                              AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"
-                              VerticalAlignment="Top"
-                              MaxHeight="680"
-                              MinHeight="280"
-                              ScrollViewer.VerticalScrollBarVisibility="Auto"
-                              ScrollViewer.CanContentScroll="True"/>
-                </Grid>
-            </Border>
+                <!-- 查詢結果 -->
+                <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
 
-            <!-- 棧板內容 -->
-            <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
+                        <DockPanel Grid.Row="0" Margin="0,0,0,12">
+                            <TextBlock Text="棧板歷史列表"
+                       Style="{StaticResource SectionTitleStyle}"
+                       DockPanel.Dock="Left"/>
 
-                    <DockPanel Grid.Row="0" Margin="0,0,0,12">
-                        <TextBlock Text="棧板內容" Style="{StaticResource SectionTitleStyle}" DockPanel.Dock="Left"/>
-                        <TextBlock Text="明細資料" Foreground="{StaticResource SubtleForegroundBrush}" FontSize="12" VerticalAlignment="Center"/>
-                    </DockPanel>
+                            <TextBlock Text="點選資料後，下方會顯示異動紀錄"
+                       Foreground="{StaticResource SubtleForegroundBrush}"
+                       FontSize="12"
+                       VerticalAlignment="Center"/>
+                        </DockPanel>
 
-                    <DataGrid x:Name="gridDetails"
-                              Grid.Row="1"
-                              AutoGenerateColumns="True"
-                              IsReadOnly="True"
-                              CanUserAddRows="False"
-                              SelectionMode="Single"
-                              SelectionUnit="FullRow"
-                              AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"
-                              VerticalAlignment="Top"
-                              MaxHeight="560"
-                              MinHeight="280"
-                              ScrollViewer.VerticalScrollBarVisibility="Auto"
-                              ScrollViewer.CanContentScroll="True"/>
-                </Grid>
-            </Border>
+                        <DataGrid x:Name="gridResult"
+                  Grid.Row="1"
+                  AutoGenerateColumns="True"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  SelectionChanged="gridResult_SelectionChanged"
+                  AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"
+                  VerticalAlignment="Stretch"
+                  ScrollViewer.VerticalScrollBarVisibility="Auto"
+                  ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                  ScrollViewer.CanContentScroll="True"/>
+                    </Grid>
+                </Border>
 
-            <!-- 異動紀錄 -->
-            <Border Grid.Row="3" Style="{StaticResource CardBorderStyle}" Margin="0">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
+                <!-- 異動紀錄 -->
+                <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Margin="0,12,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
 
-                    <DockPanel Grid.Row="0" Margin="0,0,0,12">
-                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                        <DockPanel Grid.Row="0" Margin="0,0,0,12">
                             <TextBlock x:Name="lbl異動紀錄"
-                                       Text="異動紀錄:0筆"
-                                       Style="{StaticResource SectionTitleStyle}"/>
-                        </StackPanel>
-                        <TextBlock Text="歷程資料"
-                                   Foreground="{StaticResource SubtleForegroundBrush}"
-                                   FontSize="12"
-                                   VerticalAlignment="Center"/>
-                    </DockPanel>
+                       Text="異動紀錄:0筆"
+                       Style="{StaticResource SectionTitleStyle}"
+                       DockPanel.Dock="Left"/>
+                        </DockPanel>
 
-                    <DataGrid x:Name="grid異動"
-                              Grid.Row="1"
-                              AutoGenerateColumns="True"
-                              IsReadOnly="True"
-                              CanUserAddRows="False"
-                              SelectionMode="Single"
-                              SelectionUnit="FullRow"
-                              AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"
-                              VerticalAlignment="Top"
-                              MaxHeight="460"
-                              MinHeight="260"
-                              ScrollViewer.VerticalScrollBarVisibility="Auto"
-                              ScrollViewer.CanContentScroll="True"/>
-                </Grid>
-            </Border>
+                        <DataGrid x:Name="grid異動"
+                  Grid.Row="1"
+                  AutoGenerateColumns="True"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  AutoGeneratingColumn="DataGrid_AutoGeneratingColumn"
+                  ScrollViewer.VerticalScrollBarVisibility="Auto"
+                  ScrollViewer.HorizontalScrollBarVisibility="Auto"/>
+                    </Grid>
+                </Border>
+
+            </Grid>
         </Grid>
     </ScrollViewer>
 </UserControl>

@@ -19,6 +19,36 @@ namespace VisualStudioDocking.View
     /// </summary>
     public partial class MessageBoxCustom : Window
     {
+        private void btnCopy_Click(object sender, RoutedEventArgs e)
+        {
+            Clipboard.SetText(txtMessage.Text);
+        }
+        public static bool? Show(string message, MessageButtons buttons, MessageType type)
+        {
+            MessageBoxCustom win = new MessageBoxCustom(message, buttons, type);
+
+            Window owner = Application.Current.Windows
+                .OfType<Window>()
+                .FirstOrDefault(x => x.IsActive);
+
+            if (owner != null && owner != win)
+                win.Owner = owner;
+
+            return win.ShowDialog();
+        }
+        public static bool? Show(string message)
+        {
+            return Show(
+                message,
+                MessageButtons.Ok,
+                MessageType.Info);
+        }
+        public static bool? Show(string message, MessageButtons buttons)
+        {
+            return Show(message,
+                buttons,
+                MessageType.Info);
+        }
         public MessageBoxCustom(string Message, MessageButtons Buttons, MessageType Type)
         {
             InitializeComponent();
@@ -46,22 +76,29 @@ namespace VisualStudioDocking.View
                     }
                     break;
             }
+            btnOk.Visibility = Visibility.Collapsed;
+            btnCancel.Visibility = Visibility.Collapsed;
+            btnYes.Visibility = Visibility.Collapsed;
+            btnNo.Visibility = Visibility.Collapsed;
+
             switch (Buttons)
             {
                 case MessageButtons.OkCancel:
-                    btnYes.Visibility = Visibility.Collapsed; btnNo.Visibility = Visibility.Collapsed;
+                    btnOk.Visibility = Visibility.Visible;
+                    btnCancel.Visibility = Visibility.Visible;
                     break;
+
                 case MessageButtons.YesNo:
-                    btnOk.Visibility = Visibility.Collapsed; btnCancel.Visibility = Visibility.Collapsed;
+                    btnYes.Visibility = Visibility.Visible;
+                    btnNo.Visibility = Visibility.Visible;
                     break;
+
                 case MessageButtons.Ok:
                     btnOk.Visibility = Visibility.Visible;
-                    btnCancel.Visibility = Visibility.Collapsed;
-                    btnYes.Visibility = Visibility.Collapsed; btnNo.Visibility = Visibility.Collapsed;
                     break;
             }
         }
-
+       
         private void btnYes_Click(object sender, RoutedEventArgs e)
         {
             this.DialogResult = true;

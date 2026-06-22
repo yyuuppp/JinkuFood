@@ -92,10 +92,10 @@ namespace VisualStudioDocking.UserControls.客戶端作業
 
         private void FormatMainGridColumns()
         {
-            foreach (var column in grid雜項單列表.Columns)
-            {
-                column.Width = new DataGridLength(1, DataGridLengthUnitType.Star);
-            }
+            //foreach (var column in grid雜項單列表.Columns)
+            //{
+            //    column.Width = new DataGridLength(1, DataGridLengthUnitType.Star);
+            //}
 
             if (grid雜項單列表.Columns.Count > 0)
             {

@@ -25,6 +25,7 @@ namespace VisualStudioDocking.UserControls.轉入庫作業
     /// </summary>
     public partial class U入庫單歷史 : UserControl, INotifyPropertyChanged
     {
+        private DataTable dtResult = new DataTable();
         private string _title = "";
 
         public string Title
@@ -131,10 +132,7 @@ namespace VisualStudioDocking.UserControls.轉入庫作業
                     return;
                 }
 
-                TimeSpan difference = dt結束時間.SelectedDate.Value.Date - dt開始時間.SelectedDate.Value.Date;
-                int differenceInDays = difference.Days;
-
-                if (differenceInDays < 0)
+                if (dt結束時間.SelectedDate.Value.Date < dt開始時間.SelectedDate.Value.Date)
                 {
                     MessageBox.Show("結束時間需大於開始時間!", "通知", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
@@ -143,110 +141,81 @@ namespace VisualStudioDocking.UserControls.轉入庫作業
                 DateTime new記帳日起 = dt開始時間.SelectedDate.Value.Date;
                 DateTime new記帳日迄 = dt結束時間.SelectedDate.Value.Date.AddDays(1).AddSeconds(-1);
 
-                string 客戶編號 = cbo客戶編號.SelectedValue == null ? cbo客戶編號.Text.Trim() : cbo客戶編號.SelectedValue.ToString();
+                string 客戶編號 = cbo客戶編號.SelectedValue == null
+                    ? cbo客戶編號.Text.Trim()
+                    : cbo客戶編號.SelectedValue.ToString();
+
                 string 入庫單號 = txt入庫單號.Text.Trim();
                 string 入庫編號 = txt入庫編號.Text.Trim();
                 string 物料編號 = txt物料編號.Text.Trim();
 
-                TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString());
-
-                if (mRCMD == RCMD.STKIN)
+                using (TaiJinnEntities db = new TaiJinnEntities(new Model1_Func().BuildConnectionString()))
                 {
-                    List<StockInListHistory> list = db.StockInListHistories
-                        .Where(s => s.入庫日期 >= new記帳日起 && s.入庫日期 <= new記帳日迄)
-                        .ToList();
-
-                    if (!string.IsNullOrEmpty(客戶編號))
-                        list = list.Where(s => s.客戶編號.Equals(客戶編號)).ToList();
-
-                    if (!string.IsNullOrEmpty(入庫單號))
-                        list = list.Where(s => s.單號.Equals(入庫單號)).ToList();
-
-                    List<StockInListPalletHistory> pallets = db.StockInListPalletHistories
-                        .Where(s => s.入庫日期 >= new記帳日起 && s.入庫日期 <= new記帳日迄)
-                        .ToList();
-
-                    if (!string.IsNullOrEmpty(物料編號))
-                        pallets = pallets.Where(s => s.物料編號.Equals(物料編號)).ToList();
-
-                    if (!string.IsNullOrEmpty(入庫編號))
-                        pallets = pallets.Where(s => s.入庫編號.Equals(入庫編號)).ToList();
-
-                    var pallet單號Set = new HashSet<string>(pallets.Select(p => p.單號));
-                    list = list.Where(l => pallet單號Set.Contains(l.單號)).ToList();
-
-                    if (list.Count <= 0)
+                    if (mRCMD == RCMD.STKIN)
                     {
-                        gridResult.ItemsSource = null;
-                        MessageBox.Show("查無資料", "通知", MessageBoxButton.OK, MessageBoxImage.Information);
+                        var query = db.StockInListPalletHistories
+                            .Where(s => s.入庫日期 >= new記帳日起 && s.入庫日期 <= new記帳日迄);
+
+                        if (!string.IsNullOrEmpty(客戶編號))
+                            query = query.Where(s => s.客戶編號 == 客戶編號);
+
+                        if (!string.IsNullOrEmpty(入庫單號))
+                            query = query.Where(s => s.單號 == 入庫單號);
+
+                        if (!string.IsNullOrEmpty(入庫編號))
+                            query = query.Where(s => s.入庫編號 == 入庫編號);
+
+                        if (!string.IsNullOrEmpty(物料編號))
+                            query = query.Where(s => s.物料編號 == 物料編號);
+
+                        var list = query
+                            .OrderByDescending(s => s.入庫日期)
+                            .ThenBy(s => s.單號)
+                            .ThenBy(s => s.入庫編號)
+                            .ToList();
+
+                        dtResult = list.ToDataTable();
                     }
                     else
                     {
-                        gridResult.ItemsSource = list
-                            .Select(s => new
-                            {
-                                s.單號,
-                                s.客戶編號,
-                                s.合約編號,
-                                s.狀態,
-                                s.創建人員,
-                                s.收貨日期,
-                                s.入庫日期,
-                                s.備註
-                            })
-                            .Distinct()
+                        var query = db.StockOutListPalletHistories
+                            .Where(s => s.出庫日期 >= new記帳日起 && s.出庫日期 <= new記帳日迄);
+
+                        if (!string.IsNullOrEmpty(客戶編號))
+                            query = query.Where(s => s.客戶編號 == 客戶編號);
+
+                        if (!string.IsNullOrEmpty(入庫單號))
+                            query = query.Where(s => s.單號 == 入庫單號);
+
+                        if (!string.IsNullOrEmpty(入庫編號))
+                            query = query.Where(s => s.入庫編號 == 入庫編號);
+
+                        if (!string.IsNullOrEmpty(物料編號))
+                            query = query.Where(s => s.物料編號 == 物料編號);
+
+                        var list = query
+                            .OrderByDescending(s => s.出庫日期)
+                            .ThenBy(s => s.單號)
+                            .ThenBy(s => s.入庫編號)
                             .ToList();
+
+                        dtResult = list.ToDataTable();
                     }
                 }
-                else if (mRCMD == RCMD.STKOT)
+
+                if (dtResult == null || dtResult.Rows.Count <= 0)
                 {
-                    List<StockOutListHistory> list = db.StockOutListHistories
-                        .Where(s => s.出庫日期 >= new記帳日起 && s.出庫日期 <= new記帳日迄)
-                        .ToList();
+                    gridResult.ItemsSource = null;
+                    grid異動.ItemsSource = null;
+                    lbl異動紀錄.Text = "異動紀錄:0筆";
 
-                    if (!string.IsNullOrEmpty(客戶編號))
-                        list = list.Where(s => s.客戶編號.Equals(客戶編號)).ToList();
-
-                    if (!string.IsNullOrEmpty(入庫單號))
-                        list = list.Where(s => s.單號.Equals(入庫單號)).ToList();
-
-                    List<StockOutListPalletHistory> pallets = db.StockOutListPalletHistories
-                        .Where(s => s.出庫日期 >= new記帳日起 && s.出庫日期 <= new記帳日迄)
-                        .ToList();
-
-                    if (!string.IsNullOrEmpty(物料編號))
-                        pallets = pallets.Where(s => s.物料編號.Equals(物料編號)).ToList();
-
-                    if (!string.IsNullOrEmpty(入庫編號))
-                        pallets = pallets.Where(s => s.入庫編號.Equals(入庫編號)).ToList();
-
-                    var pallet單號Set = new HashSet<string>(pallets.Select(p => p.單號));
-                    list = list.Where(l => pallet單號Set.Contains(l.單號)).ToList();
-
-                    if (list.Count <= 0)
-                    {
-                        gridResult.ItemsSource = null;
-                        MessageBox.Show("查無資料", "通知", MessageBoxButton.OK, MessageBoxImage.Information);
-                    }
-                    else
-                    {
-                        gridResult.ItemsSource = list
-                            .Select(s => new
-                            {
-                                s.單號,
-                                s.客戶編號,
-                                s.狀態,
-                                s.創建人員,
-                                s.出庫日期,
-                                s.備註
-                            })
-                            .Distinct()
-                            .ToList();
-                    }
+                    MessageBox.Show("查無資料", "通知", MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
                 }
 
-                UpdateGridDetails();
-                UpdateGrid異動();
+                gridResult.ItemsSource = dtResult.DefaultView;
+                grid異動.ItemsSource = null;
+                lbl異動紀錄.Text = "異動紀錄:0筆";
             }
             catch (Exception ex)
             {
@@ -284,52 +253,59 @@ namespace VisualStudioDocking.UserControls.轉入庫作業
 
         private void gridResult_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            UpdateGridDetails();
             UpdateGrid異動();
         }
 
-        private void UpdateGridDetails()
-        {
-            try
-            {
-                var row = gridResult.SelectedItem;
-                if (row == null)
-                {
-                    gridDetails.ItemsSource = null;
-                    grid異動.ItemsSource = null;
-                    lbl異動紀錄.Text = "異動紀錄:0筆";
-                    return;
-                }
+        //private void UpdateGridDetails()
+        //{
+        //    try
+        //    {
+        //        var row = gridResult.SelectedItem;
+        //        if (row == null)
+        //        {
+        //            gridDetails.ItemsSource = null;
+        //            grid異動.ItemsSource = null;
+        //            lbl異動紀錄.Text = "異動紀錄:0筆";
+        //            return;
+        //        }
 
-                string 單號 = GetPropertyValue(row, "單號");
-                if (string.IsNullOrWhiteSpace(單號))
-                {
-                    gridDetails.ItemsSource = null;
-                    return;
-                }
+        //        string 單號 = GetPropertyValue(row, "單號");
+        //        if (string.IsNullOrWhiteSpace(單號))
+        //        {
+        //            gridDetails.ItemsSource = null;
+        //            return;
+        //        }
 
-                if (mRCMD == RCMD.STKIN)
-                {
-                    DataTable dtDetails = mysql.GetStockInListPalletHistory(單號);
-                    gridDetails.ItemsSource = dtDetails.DefaultView;
-                }
-                else
-                {
-                    DataTable dtDetails = mysql.GetStockOutListPalletHistory(單號);
-                    gridDetails.ItemsSource = dtDetails.DefaultView;
-                }
-            }
-            catch (Exception ex)
-            {
-                LogWriter.ShowErrMsg(ex);
-            }
-        }
+        //        if (mRCMD == RCMD.STKIN)
+        //        {
+        //            DataTable dtDetails = mysql.GetStockInListPalletHistory(單號);
+        //            gridDetails.ItemsSource = dtDetails.DefaultView;
+        //        }
+        //        else
+        //        {
+        //            DataTable dtDetails = mysql.GetStockOutListPalletHistory(單號);
+        //            gridDetails.ItemsSource = dtDetails.DefaultView;
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        LogWriter.ShowErrMsg(ex);
+        //    }
+        //}
 
         private void UpdateGrid異動()
         {
             try
             {
-                var row = gridResult.SelectedItem;
+                if (gridResult.SelectedItem == null)
+                {
+                    grid異動.ItemsSource = null;
+                    lbl異動紀錄.Text = "異動紀錄:0筆";
+                    return;
+                }
+
+                DataRowView row = gridResult.SelectedItem as DataRowView;
+
                 if (row == null)
                 {
                     grid異動.ItemsSource = null;
@@ -337,7 +313,10 @@ namespace VisualStudioDocking.UserControls.轉入庫作業
                     return;
                 }
 
-                string 單號 = GetPropertyValue(row, "單號");
+                string 單號 = row.Row.Table.Columns.Contains("單號")
+                    ? row["單號"]?.ToString() ?? ""
+                    : "";
+
                 if (string.IsNullOrWhiteSpace(單號))
                 {
                     grid異動.ItemsSource = null;
@@ -346,6 +325,7 @@ namespace VisualStudioDocking.UserControls.轉入庫作業
                 }
 
                 DataTable dt = mysql.GetChgLogTable(mRCMD, "", null, null, 單號);
+
                 lbl異動紀錄.Text = "異動紀錄:" + dt.Rows.Count + "筆";
                 grid異動.ItemsSource = dt.DefaultView;
             }
@@ -433,15 +413,13 @@ namespace VisualStudioDocking.UserControls.轉入庫作業
         {
             try
             {
-                DataView view = gridDetails.ItemsSource as DataView;
-
-                if (view == null || view.Count <= 0)
+                if (dtResult == null || dtResult.Rows.Count <= 0)
                 {
-                    MessageBox.Show("沒有明細資料可以匯出!", "通知", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show("沒有資料可以匯出!", "通知", MessageBoxButton.OK, MessageBoxImage.Information);
                     return;
                 }
 
-                DataTable sourceTable = view.ToTable();
+                DataTable sourceTable = dtResult.Copy();
 
                 string sourceTableName = mRCMD == RCMD.STKIN
                     ? "StockInListPalletHistory"
@@ -450,12 +428,11 @@ namespace VisualStudioDocking.UserControls.轉入庫作業
                 W選擇列印模板 win = new W選擇列印模板(sourceTableName);
                 win.Owner = Window.GetWindow(this);
 
-                bool? result = win.ShowDialog();
-
-                if (result != true)
+                if (win.ShowDialog() != true)
                     return;
 
-                List<ExportTemplateColumnInfo> templateColumns = ExportTemplateHelper.GetTemplateColumns(win.SelectedTemplateId);
+                List<ExportTemplateColumnInfo> templateColumns =
+                    ExportTemplateHelper.GetTemplateColumns(win.SelectedTemplateId);
 
                 if (templateColumns == null || templateColumns.Count == 0)
                 {
@@ -463,11 +440,12 @@ namespace VisualStudioDocking.UserControls.轉入庫作業
                     return;
                 }
 
-                DataTable exportTable = ExportTemplateHelper.BuildExportTableByTemplate(sourceTable, templateColumns);
+                DataTable exportTable =
+                    ExportTemplateHelper.BuildExportTableByTemplate(sourceTable, templateColumns);
 
                 if (exportTable.Columns.Count == 0)
                 {
-                    MessageBox.Show("模板欄位與明細資料欄位不相符，無法匯出!", "通知", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show("模板欄位與查詢資料欄位不相符，無法匯出!", "通知", MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
 

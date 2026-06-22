@@ -558,9 +558,17 @@ namespace VisualStudioDocking.UserControls.轉入庫作業
                     return false;
                 }
 
+                
                 Dictionary<string, string> dic位置 = new Dictionary<string, string>();
                 DataTable dt入庫單內容 = mysql.GetStockInListMaterial(單號);
 
+                if (dt入庫單內容.Rows.Count == 0)
+                {
+                    Dispatcher.Invoke(() => MessageBox.Show("入庫單內容為空!", "錯誤!", MessageBoxButton.OK, MessageBoxImage.Error));
+                    return false;
+                }
+
+              
                 for (int i = 0; i < dt入庫單內容.Rows.Count; i++)
                 {
                     string 物料編號 = dt入庫單內容.Rows[i]["物料編號"].ToString();
@@ -585,6 +593,11 @@ namespace VisualStudioDocking.UserControls.轉入庫作業
                     if (dt棧板.Rows.Count != 總板數)
                     {
                         Dispatcher.Invoke(() => MessageBox.Show($"物料編號[{物料編號}]的棧板數不相符!總板數=[{總板數}],實際棧板數=[{dt棧板.Rows.Count}]", "警告!", MessageBoxButton.OK, MessageBoxImage.Warning));
+                        return false;
+                    }
+                    if (dt棧板.Rows.Count ==0 )
+                    {
+                        Dispatcher.Invoke(() => MessageBox.Show($"物料編號[{物料編號}]的棧板數為0", "警告!", MessageBoxButton.OK, MessageBoxImage.Warning));
                         return false;
                     }
 

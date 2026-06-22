@@ -1,12 +1,20 @@
 ﻿using System;
+using System;
+using System.Collections.Generic;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.ComponentModel;
 using System.Data.SqlClient;
+using System.Data.SqlClient;
+using System.Linq;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Documents;
@@ -15,14 +23,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.ComponentModel;
-using System.Data.SqlClient;
-using System.Linq;
-using System.Windows;
-using System.Windows.Controls;
+using VisualStudioDocking.View;
 namespace VisualStudioDocking.UserControls.基本資料設定
 {
 
@@ -70,7 +71,16 @@ namespace VisualStudioDocking.UserControls.基本資料設定
             }
             catch (Exception ex)
             {
-                MessageBox.Show("載入模板失敗：" + ex.Message);
+                string msg = ex.ToString();
+
+                if (ex.InnerException != null)
+                    msg += "\r\n\r\nInnerException:\r\n" + ex.InnerException.ToString();
+
+                //MessageBox.Show(msg);
+                MessageBoxCustom.Show(
+                        "載入模板失敗：" + msg,
+                        MessageButtons.Ok,
+                        MessageType.Error);
             }
         }
 

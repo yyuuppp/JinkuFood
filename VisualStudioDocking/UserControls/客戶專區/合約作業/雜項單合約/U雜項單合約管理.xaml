@@ -115,8 +115,7 @@
                   ColumnWidth="Auto"
                   AutoGenerateColumns="True"
                   CanUserAddRows="False"
-                  CanUserDeleteRows="False"
-                  
+                  CanUserDeleteRows="False"                  
                   SelectionMode="Single"
                   SelectionUnit="FullRow"
                    

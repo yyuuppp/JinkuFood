@@ -112,8 +112,8 @@
                                              Name="tvitem入庫單管理"                                         
                                              DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/ServerExplorer/00-ThListSolid.png"
                                               />
-                    <telerik:RadTreeViewItem Header="入庫單查詢"
-                                             Name="tvitem入庫單查詢"
+                    <telerik:RadTreeViewItem Header="入庫單歷史資料"
+                                             Name="tvitem入庫單歷史資料"
                                              DefaultImageSrc="/VisualStudioDocking;component/Images/Docking/ServerExplorer/00-History.png" />
                 </telerik:RadTreeViewItem>
             
